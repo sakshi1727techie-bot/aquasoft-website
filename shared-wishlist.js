@@ -1,10 +1,56 @@
 (function () {
   const STORAGE_KEY = "aquasoft_wishlist";
 
+  function normalizeWishlistImage(image) {
+    if (typeof image !== "string" || !image.trim()) return image;
+
+    let path = image.trim();
+
+    if (/^https?:\/\//i.test(path)) {
+      try {
+        path = decodeURIComponent(new URL(path).pathname);
+      } catch (error) {}
+    }
+
+    path = path.replace(/[#?].*$/, "");
+
+    const marker = "/home_aquasoft_enterprises/images/";
+    const markerIndex = path.indexOf(marker);
+    if (markerIndex !== -1) {
+      path = path.slice(markerIndex + marker.length);
+    } else {
+      path = path
+        .replace(/^(\.\.\/)+/, "")
+        .replace(/^\.?\/*/, "")
+        .replace(/^home_aquasoft_enterprises\/images\//, "")
+        .replace(/^images\//, "");
+    }
+
+    try {
+      path = decodeURIComponent(path);
+    } catch (error) {}
+
+    const filename = path.split("/").pop();
+    if (!filename) return image;
+
+    return "../home_aquasoft_enterprises/images/" + encodeURIComponent(filename).replace(/%2F/gi, "/");
+  }
+
   function getWishlist() {
     try {
       const stored = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
-      return Array.isArray(stored) ? stored : [];
+      if (!Array.isArray(stored)) return [];
+
+      let changed = false;
+      const normalized = stored.map((item) => {
+        if (!item || typeof item !== "object") return item;
+        const image = normalizeWishlistImage(item.image);
+        if (image !== item.image) changed = true;
+        return { ...item, image };
+      });
+
+      if (changed) localStorage.setItem(STORAGE_KEY, JSON.stringify(normalized));
+      return normalized;
     } catch (error) {
       return [];
     }
@@ -14,7 +60,12 @@
     const unique = [];
     items.forEach((item) => {
       if (!item || !item.id) return;
-      if (!unique.some((entry) => entry.id === item.id)) unique.push(item);
+      if (!unique.some((entry) => entry.id === item.id)) {
+        unique.push({
+          ...item,
+          image: normalizeWishlistImage(item.image)
+        });
+      }
     });
     localStorage.setItem(STORAGE_KEY, JSON.stringify(unique));
     updateWishlistUI();
