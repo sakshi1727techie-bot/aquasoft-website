@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Wishlist — AquaSoft Enterprises</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  theme: {
+    extend: {
+      colors: {
+        "light-primary": "#003562",
+        "light-secondary": "#00658A",
+        "light-on-secondary": "#FFFFFF",
+        "light-on-surface": "#171C1F",
+        "light-on-surface-variant": "#424750",
+        "light-outline-variant": "#C2C6D1",
+        "light-surface-container-lowest": "#FFFFFF",
+        "light-surface-container-low": "#F0F4F7",
+        "aqua-soft": "#E3F3FF"
+      },
+      fontFamily: {
+        headline: ['"Wix Madefor Display"', "sans-serif"],
+        body: ['"Instrument Sans"', "sans-serif"]
+      }
+    }
+  }
+};
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;family=Wix+Madefor+Display:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <link rel="stylesheet" href="../shared-navigation.css">
+  <script src="../shared-header.js" defer></script>
+  <script src="../shared-wishlist.js"></script>
+</head>
+<body class="min-h-screen flex flex-col bg-[#f6fafd] font-body text-[#171c1f]">
+  <header class="bg-white border-b border-[#c2c6d1]/60 sticky top-0 z-40 site-header">
+    <div class="max-w-[1360px] mx-auto px-4 lg:px-6 py-2 flex items-center justify-between gap-4 site-main-header-row">
+      <a href="../home_aquasoft_enterprises/code.html" class="inline-flex items-center">
+        <img src="../home_aquasoft_enterprises/images/aquasoft-logo.png" alt="AquaSoft Enterprises Logo" class="site-header-logo h-[40px] w-auto object-contain">
+      </a>
+      <div class="flex items-center gap-2 site-header-actions">
+        <a href="../shopping_cart_aquasoft_enterprises/code.html" class="relative inline-flex items-center gap-2 px-3.5 py-2 rounded bg-[#E3F3FF] text-[#00344A]">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">shopping_cart</span>
+          <span class="hidden sm:inline text-sm font-semibold">Cart</span>
+          <span data-cart-count class="inline-flex min-w-[20px] h-5 items-center justify-center rounded-full bg-[#003562] px-1.5 text-xs font-semibold text-white">0</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1">
+    <section class="mx-auto w-full max-w-[1360px] px-4 py-8 lg:px-6 md:py-10">
+      <div class="flex items-center gap-3">
+        <span class="material-symbols-outlined text-3xl text-[#BA1A1A]" aria-hidden="true">favorite</span>
+        <h1 class="text-3xl font-bold text-[#003562]">Wishlist</h1>
+      </div>
+      <div id="wishlist-grid" class="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer mt-auto border-t">
+    <div class="mx-auto flex max-w-[1360px] flex-wrap items-center justify-between gap-2 px-4 py-5 text-xs text-[#424750] lg:px-6">
+      <span>© 2026 AquaSoft Enterprises. All Rights Reserved.</span>
+      <span>Pure Hydration. Trusted Quality.</span>
+    </div>
+  </footer>
+
+  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden items-center gap-2 rounded-md bg-[#072a4a] px-4 py-3 text-sm text-white shadow-lg" role="status" aria-live="polite">
+    <span class="material-symbols-outlined text-lg text-[#00a3e0]" aria-hidden="true">check_circle</span>
+    <span id="toast-msg"></span>
+  </div>
+
+  <script>
+    function getCart() {
+      try {
+        const stored = JSON.parse(localStorage.getItem("aquasoft_cart") || "[]");
+        return Array.isArray(stored) ? stored : [];
+      } catch (error) {
+        return [];
+      }
+    }
+
+    function updateCartCount() {
+      const count = getCart().reduce((sum, item) => sum + Number(item.qty || 0), 0);
+      document.querySelectorAll("[data-cart-count]").forEach((element) => {
+        element.textContent = String(count);
+      });
+    }
+
+    function addWishlistToCart(product) {
+      const cart = getCart();
+      const existing = cart.find((item) => item.id === product.id);
+      if (existing) {
+        existing.qty = Number(existing.qty || 0) + 1;
+      } else {
+        cart.push({
+          id: product.id,
+          name: product.name,
+          price: product.price,
+          mrp: product.mrp,
+          image: product.image,
+          categoryLabel: product.categoryLabel,
+          qty: 1
+        });
+      }
+      localStorage.setItem("aquasoft_cart", JSON.stringify(cart));
+      updateCartCount();
+      const toast = document.getElementById("toast");
+      document.getElementById("toast-msg").textContent = product.name + " added to cart";
+      toast.classList.remove("hidden");
+      toast.classList.add("flex");
+      clearTimeout(window._wishlistCartToast);
+      window._wishlistCartToast = setTimeout(() => {
+        toast.classList.add("hidden");
+        toast.classList.remove("flex");
+      }, 1800);
+    }
+
+    function renderWishlist() {
+      const grid = document.getElementById("wishlist-grid");
+      const wishlist = AquaSoftWishlist.get();
+      if (!wishlist.length) {
+        grid.innerHTML = `
+          <div class="col-span-full rounded-xl border border-[#dce6ee] bg-white p-10 text-center">
+            <span class="material-symbols-outlined text-5xl text-[#C2C6D1]" aria-hidden="true">favorite</span>
+            <h2 class="mt-3 text-xl font-semibold text-[#003562]">Your wishlist is empty</h2>
+            <a href="../shop_all_aquasoft_enterprises/code.html" class="mt-4 inline-flex rounded-md bg-[#00658A] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#003562]">Browse Products</a>
+          </div>`;
+        return;
+      }
+      grid.innerHTML = wishlist.map((product) => `
+        <article class="flex h-full flex-col overflow-hidden rounded-xl border border-[#dce6ee] bg-white shadow-sm">
+          <a href="../product_details_aquasoft_enterprises/code.html?id=${encodeURIComponent(product.id)}" class="block bg-[#f6fafd] p-3">
+            <img src="${product.image}" alt="${product.name}" class="h-44 w-full object-contain">
+          </a>
+          <div class="flex flex-1 flex-col p-4">
+            <p class="text-xs font-semibold uppercase tracking-wide text-[#00658A]">${product.categoryLabel || "AquaSoft Product"}</p>
+            <a href="../product_details_aquasoft_enterprises/code.html?id=${encodeURIComponent(product.id)}" class="mt-2 text-base font-semibold leading-6 text-[#171c1f] hover:text-[#00658A]">${product.name}</a>
+            <p class="mt-auto pt-4 text-xl font-bold text-[#003562]">₹${Number(product.price).toLocaleString("en-IN")}</p>
+            <div class="mt-3 grid grid-cols-[1.35fr_1fr] gap-2">
+              <button type="button" onclick='addWishlistToCart(${JSON.stringify(product).replace(/'/g, "&#39;")})' class="h-9 rounded-md bg-[#00658A] px-2 text-xs font-semibold text-white hover:bg-[#003562]">Add to Cart</button>
+              <button type="button" onclick="AquaSoftWishlist.remove('${product.id.replace(/'/g, "\\'")}'); renderWishlist();" class="h-9 rounded-md border border-[#BA1A1A] bg-white px-2 text-xs font-semibold text-[#BA1A1A] hover:bg-[#FFDAD6]">Remove</button>
+            </div>
+          </div>
+        </article>
+      `).join("");
+      AquaSoftWishlist.update();
+    }
+
+    updateCartCount();
+    renderWishlist();
+  </script>
+</body>
+</html>

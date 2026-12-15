@@ -1,0 +1,1198 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AquaSoft Enterprises — Advanced Water Purification Solutions</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'navy-deep': '#072A4A',
+        'on-navy-deep': '#FFFFFF',
+        'aqua-bright': '#00A3E0',
+        'aqua-soft': '#E3F3FF',
+        'on-aqua-soft': '#00344A',
+        'success': '#137333',
+        'on-success': '#FFFFFF',
+        'success-soft': '#E6F4EA',
+        'on-success-soft': '#0D5224',
+        'warning': '#B06000',
+        'on-warning': '#FFFFFF',
+        'whatsapp': '#0E766A',
+        'on-whatsapp': '#FFFFFF',
+        'light-primary': '#003562',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#0A4C86',
+        'light-on-primary-container': '#FFFFFF',
+        'light-secondary': '#00658A',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#C4E7FF',
+        'light-on-secondary-container': '#00344A',
+        'light-tertiary': '#163556',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#2F4C6E',
+        'light-on-tertiary-container': '#FFFFFF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F6FAFD',
+        'light-on-background': '#171C1F',
+        'light-surface': '#F6FAFD',
+        'light-surface-dim': '#D6DBDD',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F0F4F7',
+        'light-surface-container': '#EAEEF1',
+        'light-surface-container-high': '#E5E9EC',
+        'light-surface-container-highest': '#DFE3E6',
+        'light-on-surface': '#171C1F',
+        'light-surface-variant': '#DEE2ED',
+        'light-on-surface-variant': '#424750',
+        'light-outline': '#727781',
+        'light-outline-variant': '#C2C6D1',
+        'light-inverse-surface': '#2C3134',
+        'light-inverse-on-surface': '#EDF1F4',
+        'light-inverse-primary': '#A3C9FF',
+        'light-shadow': '#000000',
+        'light-scrim': '#000000',
+        'dark-primary': '#A3C9FF',
+        'dark-on-primary': '#00315C',
+        'dark-primary-container': '#0A4C86',
+        'dark-on-primary-container': '#FFFFFF',
+        'dark-secondary': '#7CD0FF',
+        'dark-on-secondary': '#00344A',
+        'dark-secondary-container': '#2E9ACB',
+        'dark-on-secondary-container': '#001723',
+        'dark-tertiary': '#ACC9F1',
+        'dark-on-tertiary': '#123252',
+        'dark-tertiary-container': '#2F4C6E',
+        'dark-on-tertiary-container': '#FFFFFF',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#0F1416',
+        'dark-on-background': '#DFE3E6',
+        'dark-surface': '#0F1416',
+        'dark-surface-dim': '#0F1416',
+        'dark-surface-bright': '#353A3C',
+        'dark-surface-container-lowest': '#0A0F11',
+        'dark-surface-container-low': '#171C1F',
+        'dark-surface-container': '#1B2023',
+        'dark-surface-container-high': '#262B2D',
+        'dark-surface-container-highest': '#313538',
+        'dark-on-surface': '#DFE3E6',
+        'dark-surface-variant': '#424750',
+        'dark-on-surface-variant': '#C2C6D1',
+        'dark-outline': '#8C919B',
+        'dark-outline-variant': '#424750',
+        'dark-inverse-surface': '#DFE3E6',
+        'dark-inverse-on-surface': '#2C3134',
+        'dark-inverse-primary': '#2A609B',
+        'dark-shadow': '#000000',
+        'dark-scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Wix Madefor Display"', 'sans-serif'],
+        'headline': ['"Wix Madefor Display"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '50px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.15px', fontWeight: '700' }],
+        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;family=Source+Code+Pro:wght@500&amp;family=Wix+Madefor+Display:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    #hero-carousel { width: 95%; height: 285px; margin: 0 auto; aspect-ratio: auto; }
+    #hero-track {
+      display: flex;
+      gap: 12px;
+      will-change: transform;
+      transition: transform 500ms ease-in-out;
+    }
+    #hero-track.hero-track-no-transition {
+      transition: none;
+    }
+    #hero-track .hero-slide {
+      flex: 0 0 calc((100% - 12px) / 2);
+      height: 285px;
+      min-width: 0;
+    }
+    #hero-track .hero-slide a,
+    #hero-track .hero-slide img {
+      height: 285px;
+      overflow: hidden;
+      border-radius: 20px;
+    }
+    #hero-track .hero-slide img {
+      width: 100%;
+      object-fit: cover;
+      object-position: center;
+      border-radius: 20px;
+    }
+    #hero-dots {
+      display: none;
+    }
+    @media (max-width: 767px) {
+      .home-hero-section {
+        padding-left: 12px;
+        padding-right: 12px;
+      }
+
+      #hero-carousel {
+        width: 100%;
+        height: auto;
+        aspect-ratio: 8 / 3;
+        border-radius: 18px;
+      }
+
+      #hero-track {
+        height: 100%;
+        gap: 0;
+        overflow: visible;
+      }
+
+      #hero-track .hero-slide {
+        flex: 0 0 100%;
+        height: 100%;
+      }
+
+      #hero-track .hero-slide:nth-child(n + 3) {
+        display: none;
+      }
+
+      #hero-track .hero-slide a,
+      #hero-track .hero-slide img {
+        display: block;
+        width: 100%;
+        height: 100%;
+      }
+
+      #hero-track .hero-slide img {
+        object-fit: contain;
+        object-position: center;
+        border-radius: 18px;
+      }
+
+      #hero-dots {
+        display: flex;
+        position: absolute;
+        left: 50%;
+        bottom: 8px;
+        z-index: 10;
+        transform: translateX(-50%);
+        align-items: center;
+        gap: 6px;
+      }
+
+      #hero-dots button {
+        width: 7px;
+        height: 7px;
+        padding: 0;
+        border: 0;
+        border-radius: 50%;
+        background: rgba(7, 42, 74, 0.35);
+        transition: width 200ms ease, background-color 200ms ease;
+      }
+
+      #hero-dots button.is-active {
+        width: 16px;
+        border-radius: 999px;
+        background: #072A4A;
+      }
+    }
+    @media (min-width: 1024px) {
+      .home-hero-section {
+        padding-left: 0;
+        padding-right: 0;
+      }
+
+      #hero-carousel {
+        height: 285px;
+        aspect-ratio: auto;
+      }
+
+      #hero-track,
+      #hero-track .hero-slide,
+      #hero-track a,
+      #hero-track img {
+        height: 285px;
+      }
+
+      #hero-track {
+        display: flex;
+        gap: 12px;
+        will-change: transform;
+        transition: transform 500ms ease-in-out;
+      }
+
+      #hero-track.hero-track-no-transition {
+        transition: none;
+      }
+
+      #hero-track .hero-slide {
+        flex: 0 0 calc((100% - 12px) / 2);
+        min-width: 0;
+      }
+
+      #hero-track img {
+        width: 100%;
+        object-fit: contain;
+        object-position: center;
+      }
+
+      #shop-by-category {
+        padding-top: 24px;
+        padding-bottom: 4px;
+      }
+
+      #shop-by-category > div:first-child {
+        margin-bottom: 8px;
+      }
+
+      #shop-by-category > div:last-child > a {
+        gap: 6px;
+        padding: 8px;
+      }
+
+      #shop-by-category > div:last-child > a > img {
+        width: 84px;
+        height: 84px;
+      }
+    }
+
+    @media (min-width: 1024px) and (max-height: 720px) {
+      #hero-carousel {
+        height: 300px;
+      }
+
+      #shop-by-category > div:last-child > a > img {
+        width: 72px;
+        height: 72px;
+      }
+    }
+  </style>
+  <link rel="stylesheet" href="../shared-navigation.css">
+  <link rel="stylesheet" href="home-promotion.css">
+  <script src="../shared-header.js" defer></script>
+  <script src="../shared-wishlist.js"></script>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- 1. Promotional Top Announcement Bar -->
+  <div class="bg-navy-deep text-on-navy-deep py-2 px-4 site-announcement-bar">
+    <div class="max-w-[1360px] mx-auto flex flex-wrap items-center justify-between gap-2 text-body-sm site-announcement-content">
+      <div class="flex items-center gap-6">
+        <span class="inline-flex items-center gap-1.5">
+          <span class="material-symbols-outlined text-[16px] text-aqua-bright" aria-hidden="true">local_shipping</span>
+          <span>Free Shipping on Orders Above ₹999</span>
+        </span>
+        <span class="hidden sm:inline-flex items-center gap-1.5">
+          <span class="material-symbols-outlined text-[16px] text-aqua-bright" aria-hidden="true">verified</span>
+          <span>100% Genuine AquaSoft Products</span>
+        </span>
+      </div>
+      <div class="flex items-center gap-4">
+        <a href="https://wa.me/919653276353?text=Hello%20AquaSoft%20Enterprises%2C%20I%20would%20like%20to%20enquire%20about%20water%20purifiers." target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 hover:text-aqua-bright transition-colors">
+          <span class="material-symbols-outlined text-[16px] text-aqua-bright" aria-hidden="true">chat</span>
+          <span>WhatsApp Order Support: +91 96532 76353</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. Main Header with Logo and Search -->
+  <header class="bg-light-surface-container-lowest border-b border-light-outline-variant/60 sticky top-0 z-40 site-header">
+    <div class="max-w-[1360px] mx-auto px-4 lg:px-6 py-1 flex flex-wrap items-center justify-between gap-4 lg:h-10 lg:py-0 site-main-header-row">
+      <div class="flex items-center gap-3">
+        <button id="mobile-menu-btn" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-expanded="false" class="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded border border-light-outline-variant text-light-primary hover:bg-aqua-soft">
+          <span class="material-symbols-outlined text-[22px]">menu</span>
+        </button>
+        <a href="../home_aquasoft_enterprises/code.html" class="flex items-center shrink-0">
+          <img src="images/aquasoft-logo.png" alt="AquaSoft Enterprises Logo" class="site-header-logo h-[40px] w-auto object-contain">
+        </a>
+      </div>
+
+      <!-- Search Bar -->
+      <form id="header-search-form" class="order-3 lg:order-2 w-full lg:flex-1 lg:max-w-2xl flex items-stretch site-header-search">
+        <input id="header-search-input" type="search" placeholder="Search for water purifiers, filters and more..." class="flex-1 rounded-l border border-r-0 border-light-outline-variant bg-light-surface-container-low px-4 py-1.5 text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:bg-light-surface-container-lowest focus:border-light-secondary focus:ring-0 focus:outline-none">
+        <button type="submit" aria-label="Search products" class="px-5 rounded-r bg-light-secondary text-light-on-secondary hover:bg-light-primary transition-colors flex items-center justify-center cursor-pointer">
+          <span class="material-symbols-outlined text-[20px]">search</span>
+        </button>
+      </form>
+
+      <!-- Header Utility Actions -->
+      <div class="order-2 lg:order-3 flex items-center gap-2 sm:gap-3 site-header-actions">
+        <button id="account-button" type="button" onclick="openAccountModal()" class="hidden sm:inline-flex items-center gap-1.5 px-3 py-2 rounded text-light-on-surface hover:bg-aqua-soft transition-colors cursor-pointer">
+          <span class="material-symbols-outlined text-[20px] text-light-primary">person</span>
+          <span class="text-label-md">My Account</span>
+        </button>
+        <a href="https://wa.me/919653276353?text=Hello%20AquaSoft%20Enterprises%2C%20I%20need%20help%20choosing%20a%20water%20purifier." target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 px-3 py-2 rounded bg-whatsapp text-on-whatsapp hover:opacity-90 transition-opacity">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">chat</span>
+          <span class="hidden md:inline text-label-md">WhatsApp</span>
+        </a>
+        <a href="../shopping_cart_aquasoft_enterprises/code.html" class="relative inline-flex items-center gap-2 px-3.5 py-2 rounded bg-aqua-soft text-on-aqua-soft hover:bg-light-secondary-container transition-colors">
+          <span class="material-symbols-outlined text-[20px]">shopping_cart</span>
+          <span class="text-label-md hidden sm:inline">Cart</span>
+          <span data-cart-count data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" class="inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 rounded-full bg-light-primary text-light-on-primary text-label-sm tabular-nums">0</span>
+        </a>
+      </div>
+    </div>
+
+    <!-- 3. Navigation Menu -->
+    <nav class="bg-light-primary text-light-on-primary hidden lg:block site-primary-nav">
+      <div class="max-w-[1360px] mx-auto px-4 lg:px-6 flex flex-nowrap items-center gap-0 site-nav-list">
+        <a href="../home_aquasoft_enterprises/code.html" class="site-nav-link is-active">Home</a>
+        <a href="../shop_all_aquasoft_enterprises/code.html" class="site-nav-link">Shop All</a>
+        <a href="../shop_all_aquasoft_enterprises/code.html?category=home-purifiers" class="site-nav-link">Water Purifiers</a>
+        <a href="../shop_all_aquasoft_enterprises/code.html?category=commercial-ro" class="site-nav-link">Commercial RO</a>
+        <a href="../shop_all_aquasoft_enterprises/code.html?category=filters-parts" class="site-nav-link">Filters &amp; Parts</a>
+        <a href="../shop_all_aquasoft_enterprises/code.html?category=water-treatment" class="site-nav-link">Water Treatment</a>
+        <a href="../shop_all_aquasoft_enterprises/code.html?category=accessories" class="site-nav-link">Accessories</a>
+        <a href="../quick_delivery_aquasoft_enterprises/code.html" class="site-nav-link">Quick Delivery</a>
+        <a href="../contact_us_aquasoft_enterprises/code.html" class="site-nav-link">Contact Us</a>
+
+        <!-- Shop by Category Dropdown -->
+        <div class="relative group ml-auto shrink-0">
+          <button type="button" class="site-nav-dropdown">
+            <span class="material-symbols-outlined text-[16px]">apps</span>
+            <span>Shop by Category</span>
+            <span class="material-symbols-outlined text-[16px]">expand_more</span>
+          </button>
+          <div class="hidden group-hover:grid grid-cols-1 gap-1 absolute right-0 top-full w-72 bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant rounded-b-md shadow-lg p-2 z-50">
+            <a href="../shop_all_aquasoft_enterprises/code.html?category=home-purifiers" class="flex items-center justify-between px-3 py-2 rounded hover:bg-aqua-soft text-label-md">
+              <span>Water Purifiers</span><span class="text-body-sm text-light-on-surface-variant">RO, UV, Copper</span>
+            </a>
+            <a href="../shop_all_aquasoft_enterprises/code.html?category=commercial-ro" class="flex items-center justify-between px-3 py-2 rounded hover:bg-aqua-soft text-label-md">
+              <span>Commercial RO</span><span class="text-body-sm text-light-on-surface-variant">25, 50, 100 LPH</span>
+            </a>
+            <a href="../shop_all_aquasoft_enterprises/code.html?category=filters-parts" class="flex items-center justify-between px-3 py-2 rounded hover:bg-aqua-soft text-label-md">
+              <span>Filters &amp; Parts</span><span class="text-body-sm text-light-on-surface-variant">Membranes, Pumps</span>
+            </a>
+            <a href="../shop_all_aquasoft_enterprises/code.html?category=water-treatment" class="flex items-center justify-between px-3 py-2 rounded hover:bg-aqua-soft text-label-md">
+              <span>Water Treatment</span><span class="text-body-sm text-light-on-surface-variant">Softeners, DM</span>
+            </a>
+            <a href="../shop_all_aquasoft_enterprises/code.html?category=accessories" class="flex items-center justify-between px-3 py-2 rounded hover:bg-aqua-soft text-label-md">
+              <span>Accessories</span><span class="text-body-sm text-light-on-surface-variant">TDS, Faucets, Pipes</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Mobile Nav Drawer -->
+    <div id="mobile-nav" class="hidden lg:hidden bg-light-primary text-light-on-primary px-4 py-3 border-t border-light-primary-container">
+      <div class="grid grid-cols-2 gap-2 text-label-md">
+        <a href="../home_aquasoft_enterprises/code.html" class="px-3 py-2 rounded bg-light-primary-container">Home</a>
+        <a href="../shop_all_aquasoft_enterprises/code.html" class="px-3 py-2 rounded hover:bg-light-primary-container">Shop All</a>
+        <a href="../shop_all_aquasoft_enterprises/code.html?category=home-purifiers" class="px-3 py-2 rounded hover:bg-light-primary-container">Water Purifiers</a>
+        <a href="../shop_all_aquasoft_enterprises/code.html?category=commercial-ro" class="px-3 py-2 rounded hover:bg-light-primary-container">Commercial RO</a>
+        <a href="../shop_all_aquasoft_enterprises/code.html?category=filters-parts" class="px-3 py-2 rounded hover:bg-light-primary-container">Filters &amp; Parts</a>
+        <a href="../shop_all_aquasoft_enterprises/code.html?category=water-treatment" class="px-3 py-2 rounded hover:bg-light-primary-container">Water Treatment</a>
+        <a href="../shop_all_aquasoft_enterprises/code.html?category=accessories" class="px-3 py-2 rounded hover:bg-light-primary-container">Accessories</a>
+        <a href="../quick_delivery_aquasoft_enterprises/code.html" class="px-3 py-2 rounded hover:bg-light-primary-container">Quick Delivery</a>
+        <a href="../contact_us_aquasoft_enterprises/code.html" class="px-3 py-2 rounded hover:bg-light-primary-container">Contact Us</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1">
+    <!-- 4. Large Hero Banner Carousel -->
+    <section class="home-hero-section w-full px-0 pt-[2px] pb-0">
+      <div id="hero-carousel" class="relative w-full overflow-hidden rounded-[30px] bg-[#eaf6fb] group">
+        <div id="hero-track" class="relative h-[285px] overflow-visible">
+          <div class="hero-slide">
+            <a href="../shop_all_aquasoft_enterprises/code.html" aria-label="Explore pure water and modern kitchens" class="block h-[285px] w-full overflow-hidden rounded-[20px]">
+              <img src="images/Pure%20Water,%20Modern%20Kitchen%20Oasis.png" alt="Pure Water, Modern Kitchen Oasis" class="block h-[285px] w-full object-contain rounded-[20px]">
+            </a>
+          </div>
+          <div class="hero-slide">
+            <a href="../shop_all_aquasoft_enterprises/code.html" aria-label="Explore AquaSoft water purification solutions" class="block h-[285px] w-full overflow-hidden rounded-[20px]">
+              <img src="images/AquaSoft%20Water%20Purification%20Solutions.png" alt="AquaSoft Water Purification Solutions" class="block h-[285px] w-full object-contain rounded-[20px]">
+            </a>
+          </div>
+          <div class="hero-slide">
+            <a href="../shop_all_aquasoft_enterprises/code.html" aria-label="Explore pure water and modern kitchens" class="block h-[285px] w-full overflow-hidden rounded-[20px]">
+              <img src="images/Pure%20Water,%20Modern%20Kitchen%20Oasis.png" alt="Pure Water, Modern Kitchen Oasis" class="block h-[285px] w-full object-contain rounded-[20px]">
+            </a>
+          </div>
+          <div class="hero-slide">
+            <a href="../shop_all_aquasoft_enterprises/code.html" aria-label="Explore AquaSoft water purification solutions" class="block h-[285px] w-full overflow-hidden rounded-[20px]">
+              <img src="images/AquaSoft%20Water%20Purification%20Solutions.png" alt="AquaSoft Water Purification Solutions" class="block h-[285px] w-full object-contain rounded-[20px]">
+            </a>
+          </div>
+        </div>
+        <div id="hero-dots" aria-label="Choose banner">
+          <button type="button" class="is-active" aria-label="Show banner 1" aria-current="true"></button>
+          <button type="button" aria-label="Show banner 2" aria-current="false"></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Shop by Category (5 Categories Only) -->
+    <section id="shop-by-category" class="max-w-[1360px] mx-auto px-4 lg:px-6 pt-2 pb-4">
+      <div class="flex items-center justify-between gap-4 mb-2">
+        <div>
+          <h2 class="font-headline text-headline-md text-light-primary">Shop by Category</h2>
+          <p class="font-body text-body-sm text-light-on-surface-variant">Explore our five specialized water purification categories</p>
+        </div>
+        <a href="../shop_all_aquasoft_enterprises/code.html" class="inline-flex items-center gap-1 text-label-lg text-light-secondary hover:text-light-primary">
+          <span>View All</span>
+          <span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+        </a>
+      </div>
+      <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4 items-stretch">
+        <a href="../shop_all_aquasoft_enterprises/code.html?category=home-purifiers" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="bg-light-surface-container-lowest border border-light-outline-variant/60 rounded-md p-4 flex flex-col items-center text-center gap-3 hover:border-light-secondary hover:shadow-md transition-all">
+          <img src="images/Home%20Purifiers2.jpg" onerror="this.onerror=null;this.src='../image_335dfb.png/screen.png';" alt="Home Purifiers" class="w-28 h-28 object-contain">
+          <div>
+            <h3 class="font-body text-title-md text-light-on-surface" data-design-text-token="title-md">Home Purifiers</h3>
+            <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">RO, UV/UF &amp; Copper</p>
+          </div>
+        </a>
+        <a href="../shop_all_aquasoft_enterprises/code.html?category=commercial-ro" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="bg-light-surface-container-lowest border border-light-outline-variant/60 rounded-md p-4 flex flex-col items-center text-center gap-3 hover:border-light-secondary hover:shadow-md transition-all">
+          <img src="images/Commercial%20RO1.webp" onerror="this.onerror=null;this.src='../image_335dfb.png/screen.png';" alt="Commercial RO" class="w-28 h-28 object-contain">
+          <div>
+            <h3 class="font-body text-title-md text-light-on-surface" data-design-text-token="title-md">Commercial RO</h3>
+            <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">25, 50 &amp; 100 LPH Plants</p>
+          </div>
+        </a>
+        <a href="../shop_all_aquasoft_enterprises/code.html?category=filters-parts" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="bg-light-surface-container-lowest border border-light-outline-variant/60 rounded-md p-4 flex flex-col items-center text-center gap-3 hover:border-light-secondary hover:shadow-md transition-all">
+          <img src="images/Filters%20%26%20Parts1.webp" onerror="this.onerror=null;this.src='../image_335dfb.png/screen.png';" alt="Filters &amp; Parts" class="w-28 h-28 object-contain">
+          <div>
+            <h3 class="font-body text-title-md text-light-on-surface" data-design-text-token="title-md">Filters &amp; Parts</h3>
+            <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Membranes, Cartridges, Pumps</p>
+          </div>
+        </a>
+        <a href="../shop_all_aquasoft_enterprises/code.html?category=water-treatment" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="bg-light-surface-container-lowest border border-light-outline-variant/60 rounded-md p-4 flex flex-col items-center text-center gap-3 hover:border-light-secondary hover:shadow-md transition-all">
+          <img src="images/Water%20Treatment5.jpg" onerror="this.onerror=null;this.src='../image_335dfb.png/screen.png';" alt="Water Treatment" class="w-28 h-28 object-contain">
+          <div>
+            <h3 class="font-body text-title-md text-light-on-surface" data-design-text-token="title-md">Water Treatment</h3>
+            <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Softeners, DM &amp; Sand Filters</p>
+          </div>
+        </a>
+        <a href="../shop_all_aquasoft_enterprises/code.html?category=accessories" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="col-span-2 sm:col-span-1 bg-light-surface-container-lowest border border-light-outline-variant/60 rounded-md p-4 flex flex-col items-center text-center gap-3 hover:border-light-secondary hover:shadow-md transition-all">
+          <img src="images/Accessories5.webp" onerror="this.onerror=null;this.src='../image_335dfb.png/screen.png';" alt="Accessories" class="w-28 h-28 object-contain">
+          <div>
+            <h3 class="font-body text-title-md text-light-on-surface" data-design-text-token="title-md">Accessories</h3>
+            <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">TDS Meters, Faucets, Pipes</p>
+          </div>
+        </a>
+      </div>
+    </section>
+
+    <!-- 6. Promotional Offers and Special Deals -->
+    <section class="max-w-[1360px] mx-auto px-4 lg:px-6 py-4">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4 items-stretch">
+        <div class="rounded-md bg-navy-deep text-on-navy-deep p-6 flex items-center justify-between gap-4">
+          <div class="flex flex-col gap-2">
+            <span class="text-label-sm text-aqua-bright uppercase">Special Deals</span>
+            <h3 class="font-headline text-headline-md">Up to 25% OFF</h3>
+            <p class="text-body-sm text-on-navy-deep/85">On Home RO + Copper Purifiers</p>
+            <a href="../shop_all_aquasoft_enterprises/code.html?category=home-purifiers" class="mt-2 inline-flex w-fit items-center gap-1.5 px-4 py-2 rounded bg-aqua-bright text-navy-deep text-label-md hover:opacity-90">
+              <span>Shop the Deals</span>
+              <span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+            </a>
+          </div>
+          <img src="images/Home%20Purifiers9.webp" onerror="this.onerror=null;this.src='../image_335dfb.png/screen.png';" alt="Copper RO Deal" class="w-24 h-24 object-contain rounded bg-light-surface-container-lowest p-1.5 shrink-0">
+        </div>
+
+        <div class="rounded-md bg-aqua-soft text-on-aqua-soft border border-light-outline-variant/60 p-6 flex items-center justify-between gap-4">
+          <div class="flex flex-col gap-2">
+            <span class="text-label-sm text-light-secondary uppercase">Annual Maintenance</span>
+            <h3 class="font-headline text-headline-md text-navy-deep">Genuine Filter Kits</h3>
+            <p class="text-body-sm text-light-on-surface-variant">Sediment, Carbon &amp; RO Membranes</p>
+            <a href="../shop_all_aquasoft_enterprises/code.html?category=filters-parts" class="mt-2 inline-flex w-fit items-center gap-1.5 px-4 py-2 rounded bg-light-primary text-light-on-primary text-label-md hover:bg-navy-deep">
+              <span>Explore Filters</span>
+              <span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+            </a>
+          </div>
+          <img src="images/Filters%20%26%20Parts4.webp" onerror="this.onerror=null;this.src='../image_335dfb.png/screen.png';" alt="RO Membrane Kit" class="w-24 h-24 object-contain rounded bg-light-surface-container-lowest p-1.5 shrink-0">
+        </div>
+
+        <div class="rounded-md bg-light-surface-container-lowest border border-light-outline-variant/60 p-6 flex items-center justify-between gap-4">
+          <div class="flex flex-col gap-2">
+            <span class="text-label-sm text-light-secondary uppercase">Water Quality</span>
+            <h3 class="font-headline text-headline-md text-navy-deep">Whole-House Softeners</h3>
+            <p class="text-body-sm text-light-on-surface-variant">Protect appliances from hard water</p>
+            <a href="../shop_all_aquasoft_enterprises/code.html?category=water-treatment" class="mt-2 inline-flex w-fit items-center gap-1.5 px-4 py-2 rounded bg-light-secondary text-light-on-secondary text-label-md hover:bg-light-primary">
+              <span>Know More</span>
+              <span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+            </a>
+          </div>
+          <img src="images/Water%20Treatment10.jpg" onerror="this.onerror=null;this.src='../image_335dfb.png/screen.png';" alt="Water Softener" class="w-24 h-24 object-contain rounded bg-light-surface-container-low p-1.5 shrink-0">
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. Popular Products Slider -->
+    <section class="max-w-[1360px] mx-auto px-4 lg:px-6 py-6">
+      <div class="flex items-center justify-between gap-4 mb-4">
+        <div>
+          <h2 class="font-headline text-headline-md text-light-primary">Popular Products</h2>
+          <p class="font-body text-body-sm text-light-on-surface-variant">Top picks for pure, safe drinking water</p>
+        </div>
+        <div class="flex items-center gap-2">
+          <button type="button" onclick="stepSlider(&#39;popular&#39;, -1)" aria-label="Previous Popular Products" class="w-9 h-9 rounded-full border border-light-outline-variant bg-light-surface-container-lowest text-light-primary hover:bg-aqua-soft flex items-center justify-center cursor-pointer"><span class="material-symbols-outlined text-[20px]">chevron_left</span></button>
+          <button type="button" onclick="stepSlider(&#39;popular&#39;, 1)" aria-label="Next Popular Products" class="w-9 h-9 rounded-full border border-light-outline-variant bg-light-surface-container-lowest text-light-primary hover:bg-aqua-soft flex items-center justify-center cursor-pointer"><span class="material-symbols-outlined text-[20px]">chevron_right</span></button>
+          <a href="../shop_all_aquasoft_enterprises/code.html" class="ml-2 inline-flex items-center gap-1 text-label-lg text-light-secondary hover:text-light-primary"><span>View All</span><span class="material-symbols-outlined text-[18px]">arrow_forward</span></a>
+        </div>
+      </div>
+      <div id="wrap-popular" class="overflow-hidden">
+        <div id="track-popular" class="flex gap-4 transition-transform duration-700 ease-in-out"></div>
+      </div>
+    </section>
+
+    <!-- 8. Best Sellers Slider -->
+    <section class="max-w-[1360px] mx-auto px-4 lg:px-6 py-6">
+      <div class="flex items-center justify-between gap-4 mb-4">
+        <div>
+          <h2 class="font-headline text-headline-md text-light-primary">Best Sellers</h2>
+          <p class="font-body text-body-sm text-light-on-surface-variant">Our most-loved purifiers, membranes &amp; spares</p>
+        </div>
+        <div class="flex items-center gap-2">
+          <button type="button" onclick="stepSlider(&#39;bestsellers&#39;, -1)" aria-label="Previous Best Sellers" class="w-9 h-9 rounded-full border border-light-outline-variant bg-light-surface-container-lowest text-light-primary hover:bg-aqua-soft flex items-center justify-center cursor-pointer"><span class="material-symbols-outlined text-[20px]">chevron_left</span></button>
+          <button type="button" onclick="stepSlider(&#39;bestsellers&#39;, 1)" aria-label="Next Best Sellers" class="w-9 h-9 rounded-full border border-light-outline-variant bg-light-surface-container-lowest text-light-primary hover:bg-aqua-soft flex items-center justify-center cursor-pointer"><span class="material-symbols-outlined text-[20px]">chevron_right</span></button>
+          <a href="../shop_all_aquasoft_enterprises/code.html" class="ml-2 inline-flex items-center gap-1 text-label-lg text-light-secondary hover:text-light-primary"><span>View All</span><span class="material-symbols-outlined text-[18px]">arrow_forward</span></a>
+        </div>
+      </div>
+      <div id="wrap-bestsellers" class="overflow-hidden">
+        <div id="track-bestsellers" class="flex gap-4 transition-transform duration-700 ease-in-out"></div>
+      </div>
+    </section>
+
+    <!-- 9. New Arrivals Slider -->
+    <section class="max-w-[1360px] mx-auto px-4 lg:px-6 py-6">
+      <div class="flex items-center justify-between gap-4 mb-4">
+        <div>
+          <h2 class="font-headline text-headline-md text-light-primary">New Arrivals</h2>
+          <p class="font-body text-body-sm text-light-on-surface-variant">Latest filtration systems and smart accessories</p>
+        </div>
+        <div class="flex items-center gap-2">
+          <button type="button" onclick="stepSlider(&#39;newarrivals&#39;, -1)" aria-label="Previous New Arrivals" class="w-9 h-9 rounded-full border border-light-outline-variant bg-light-surface-container-lowest text-light-primary hover:bg-aqua-soft flex items-center justify-center cursor-pointer"><span class="material-symbols-outlined text-[20px]">chevron_left</span></button>
+          <button type="button" onclick="stepSlider(&#39;newarrivals&#39;, 1)" aria-label="Next New Arrivals" class="w-9 h-9 rounded-full border border-light-outline-variant bg-light-surface-container-lowest text-light-primary hover:bg-aqua-soft flex items-center justify-center cursor-pointer"><span class="material-symbols-outlined text-[20px]">chevron_right</span></button>
+          <a href="../shop_all_aquasoft_enterprises/code.html?sort=newest" class="ml-2 inline-flex items-center gap-1 text-label-lg text-light-secondary hover:text-light-primary"><span>View All</span><span class="material-symbols-outlined text-[18px]">arrow_forward</span></a>
+        </div>
+      </div>
+      <div id="wrap-newarrivals" class="overflow-hidden">
+        <div id="track-newarrivals" class="flex gap-4 transition-transform duration-700 ease-in-out"></div>
+      </div>
+    </section>
+
+    <!-- 10. Featured Products Slider -->
+    <section class="max-w-[1360px] mx-auto px-4 lg:px-6 py-6">
+      <div class="flex items-center justify-between gap-4 mb-4">
+        <div>
+          <h2 class="font-headline text-headline-md text-light-primary">Featured Products</h2>
+          <p class="font-body text-body-sm text-light-on-surface-variant">Specialist-recommended systems for high TDS &amp; commercial setups</p>
+        </div>
+        <div class="flex items-center gap-2">
+          <button type="button" onclick="stepSlider(&#39;featured&#39;, -1)" aria-label="Previous Featured Products" class="w-9 h-9 rounded-full border border-light-outline-variant bg-light-surface-container-lowest text-light-primary hover:bg-aqua-soft flex items-center justify-center cursor-pointer"><span class="material-symbols-outlined text-[20px]">chevron_left</span></button>
+          <button type="button" onclick="stepSlider(&#39;featured&#39;, 1)" aria-label="Next Featured Products" class="w-9 h-9 rounded-full border border-light-outline-variant bg-light-surface-container-lowest text-light-primary hover:bg-aqua-soft flex items-center justify-center cursor-pointer"><span class="material-symbols-outlined text-[20px]">chevron_right</span></button>
+          <a href="../shop_all_aquasoft_enterprises/code.html" class="ml-2 inline-flex items-center gap-1 text-label-lg text-light-secondary hover:text-light-primary"><span>View All</span><span class="material-symbols-outlined text-[18px]">arrow_forward</span></a>
+        </div>
+      </div>
+      <div id="wrap-featured" class="overflow-hidden">
+        <div id="track-featured" class="flex gap-4 transition-transform duration-700 ease-in-out"></div>
+      </div>
+    </section>
+
+    <!-- 11. Commercial RO Solutions Promotional Section -->
+    <section class="max-w-[1360px] mx-auto px-4 lg:px-6 py-6">
+      <div class="rounded-lg bg-navy-deep text-on-navy-deep overflow-hidden grid grid-cols-1 lg:grid-cols-12 items-center">
+        <div class="lg:col-span-7 p-8 sm:p-10 flex flex-col gap-4">
+          <span class="inline-flex w-fit items-center gap-1.5 px-3 py-1 rounded-full bg-light-primary-container text-light-on-primary-container text-label-sm">
+            <span class="material-symbols-outlined text-[16px] text-aqua-bright">factory</span>
+            <span>Commercial RO Solutions</span>
+          </span>
+          <h2 class="font-headline text-headline-lg text-on-navy-deep">Scalable 25, 50 &amp; 100 LPH RO Plants for Business</h2>
+          <p class="font-body text-body-md text-on-navy-deep/85 max-w-prose">Built with food-grade SS-304 frames, high-recovery TFC membranes, and heavy-duty booster pumps for continuous daily output.</p>
+          <div class="flex flex-wrap items-center gap-3 pt-1">
+            <a href="../shop_all_aquasoft_enterprises/code.html?category=commercial-ro" class="inline-flex items-center gap-2 px-5 py-2.5 rounded bg-aqua-bright text-navy-deep text-label-lg hover:opacity-90">
+              <span>View Commercial RO Range</span>
+              <span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+            </a>
+            <a href="https://wa.me/919653276353?text=Hello%20AquaSoft%2C%20I%20want%20a%20quote%20for%20a%20Commercial%20RO%20Plant." target="_blank" rel="noopener" class="inline-flex items-center gap-2 px-5 py-2.5 rounded bg-whatsapp text-on-whatsapp text-label-lg hover:opacity-90">
+              <span class="material-symbols-outlined text-[18px]">chat</span>
+              <span>Request Commercial Quote</span>
+            </a>
+          </div>
+        </div>
+        <div class="lg:col-span-5 h-64 lg:h-full">
+          <img src="images/Commercial%20RO8.webp" onerror="this.onerror=null;this.src='../image_335dfb.png/screen.png';" alt="Commercial RO Plants" class="w-full h-full object-cover">
+        </div>
+      </div>
+    </section>
+
+    <!-- 12. Why Choose AquaSoft? -->
+    <section class="max-w-[1360px] mx-auto px-4 lg:px-6 py-6">
+      <div class="rounded-lg bg-light-surface-container-lowest border border-light-outline-variant/60 overflow-hidden grid grid-cols-1 lg:grid-cols-12 items-center">
+        <div class="lg:col-span-8 p-6 sm:p-8 flex flex-col gap-6">
+          <div>
+            <h2 class="font-headline text-headline-md text-light-primary">Why Choose AquaSoft?</h2>
+            <p class="font-body text-body-md text-light-on-surface-variant">Your trusted partner for pure drinking water &amp; reliable filtration hardware</p>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+            <div class="flex flex-col gap-2">
+              <div class="w-11 h-11 rounded-md bg-aqua-soft text-light-secondary flex items-center justify-center">
+                <span class="material-symbols-outlined text-[24px]">verified_user</span>
+              </div>
+              <h3 class="font-body text-title-md text-light-on-surface">Quality Products</h3>
+              <p class="font-body text-body-sm text-light-on-surface-variant">Food-grade components and tested membranes for consistent TDS control.</p>
+            </div>
+            <div class="flex flex-col gap-2">
+              <div class="w-11 h-11 rounded-md bg-aqua-soft text-light-secondary flex items-center justify-center">
+                <span class="material-symbols-outlined text-[24px]">science</span>
+              </div>
+              <h3 class="font-body text-title-md text-light-on-surface">Product Guidance</h3>
+              <p class="font-body text-body-sm text-light-on-surface-variant">Honest recommendations matched to your raw water TDS and daily usage.</p>
+            </div>
+            <div class="flex flex-col gap-2">
+              <div class="w-11 h-11 rounded-md bg-aqua-soft text-light-secondary flex items-center justify-center">
+                <span class="material-symbols-outlined text-[24px]">support_agent</span>
+              </div>
+              <h3 class="font-body text-title-md text-light-on-surface">Customer Support</h3>
+              <p class="font-body text-body-sm text-light-on-surface-variant">Direct WhatsApp &amp; phone assistance for orders, spares, and sizing.</p>
+            </div>
+            <div class="flex flex-col gap-2">
+              <div class="w-11 h-11 rounded-md bg-aqua-soft text-light-secondary flex items-center justify-center">
+                <span class="material-symbols-outlined text-[24px]">workspace_premium</span>
+              </div>
+              <h3 class="font-body text-title-md text-light-on-surface">Proven Experience</h3>
+              <p class="font-body text-body-sm text-light-on-surface-variant">Years of supplying domestic &amp; commercial water treatment across India.</p>
+            </div>
+          </div>
+        </div>
+        <div class="lg:col-span-4 h-56 lg:h-full">
+          <img src="images/Homepage%20Hero%20Banner4.jpg" onerror="this.onerror=null;this.src='../image_335dfb.png/screen.png';" alt="Pure Drinking Water" class="w-full h-full object-cover">
+        </div>
+      </div>
+    </section>
+
+    <section class="home-promo-section" aria-labelledby="home-promo-title">
+      <div class="home-promo-visual">
+        <div class="home-promo-image-frame">
+          <img
+            class="home-promo-image"
+            src="images/AquaSoft%20Family%20Water%20Moments.png"
+            alt="A family sharing water moments at home"
+          >
+        </div>
+      </div>
+      <div class="home-promo-content">
+        <p class="home-promo-eyebrow"><span aria-hidden="true"></span>AquaSoft Solutions</p>
+        <h2 id="home-promo-title">The Right Water Solution for Every Space.</h2>
+        <p class="home-promo-description">Explore thoughtfully selected water purification systems and essential components for homes and businesses.</p>
+        <ul class="home-promo-offerings" aria-label="AquaSoft product offerings">
+          <li><span class="material-symbols-outlined" aria-hidden="true">water_drop</span>Home Water Purifiers</li>
+          <li><span class="material-symbols-outlined" aria-hidden="true">factory</span>Commercial RO Systems</li>
+          <li><span class="material-symbols-outlined" aria-hidden="true">filter_alt</span>Filters &amp; Spare Parts</li>
+          <li><span class="material-symbols-outlined" aria-hidden="true">water</span>Water Treatment Solutions</li>
+        </ul>
+        <a class="home-promo-cta" href="../shop_all_aquasoft_enterprises/code.html">
+          Explore Our Products
+          <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- 13. What Our Customers Say Slider -->
+    <section class="max-w-[1360px] mx-auto px-4 lg:px-6 py-6">
+      <div class="flex items-center justify-between gap-4 mb-4">
+        <div>
+          <h2 class="font-headline text-headline-md text-light-primary">What Our Customers Say</h2>
+          <p class="font-body text-body-sm text-light-on-surface-variant">Verified feedback from homeowners and commercial buyers</p>
+        </div>
+        <div class="flex items-center gap-2">
+          <button type="button" onclick="stepSlider(&#39;reviews&#39;, -1)" aria-label="Previous Customer Review" class="w-9 h-9 rounded-full border border-light-outline-variant bg-light-surface-container-lowest text-light-primary hover:bg-aqua-soft flex items-center justify-center cursor-pointer"><span class="material-symbols-outlined text-[20px]">chevron_left</span></button>
+          <button type="button" onclick="stepSlider(&#39;reviews&#39;, 1)" aria-label="Next Customer Review" class="w-9 h-9 rounded-full border border-light-outline-variant bg-light-surface-container-lowest text-light-primary hover:bg-aqua-soft flex items-center justify-center cursor-pointer"><span class="material-symbols-outlined text-[20px]">chevron_right</span></button>
+        </div>
+      </div>
+      <div id="wrap-reviews" class="overflow-hidden">
+        <div id="track-reviews" class="flex gap-4 transition-transform duration-700 ease-in-out">
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="w-full sm:w-[calc(50%-8px)] lg:w-[calc(33.333%-11px)] shrink-0 bg-light-surface-container-lowest border border-light-outline-variant/60 rounded-md p-5 flex flex-col justify-between gap-3">
+            <div class="flex items-center gap-3">
+              <img src="images/ro-pump.jpg" onerror="this.onerror=null;this.src='../image_335dfb.png/screen.png';" alt="Neha Sharma" class="w-12 h-12 rounded-full object-cover border border-light-outline-variant">
+              <div>
+                <h3 class="font-semibold text-title-md text-light-primary">Neha Sharma</h3>
+                <p class="text-body-sm text-light-on-surface-variant">Pune, MH</p>
+              </div>
+            </div>
+            <div class="flex items-center gap-1 text-warning">
+              <span class="material-symbols-outlined text-[18px]" style="font-variation-settings:&#39;FILL&#39; 1">star</span><span class="material-symbols-outlined text-[18px]" style="font-variation-settings:&#39;FILL&#39; 1">star</span><span class="material-symbols-outlined text-[18px]" style="font-variation-settings:&#39;FILL&#39; 1">star</span><span class="material-symbols-outlined text-[18px]" style="font-variation-settings:&#39;FILL&#39; 1">star</span><span class="material-symbols-outlined text-[18px]" style="font-variation-settings:&#39;FILL&#39; 1">star</span>
+            </div>
+            <p class="font-body text-body-md text-light-on-surface" data-design-text-token="body-md">&#34;Ordered the CopperMax Alkaline RO purifier—TDS dropped from 620 ppm to 55 ppm and the water tastes crisp and fresh.&#34;</p>
+          </article>
+
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="w-full sm:w-[calc(50%-8px)] lg:w-[calc(33.333%-11px)] shrink-0 bg-light-surface-container-lowest border border-light-outline-variant/60 rounded-md p-5 flex flex-col justify-between gap-3">
+            <div class="flex items-center gap-3">
+              <img src="images/ro-spare-parts.jpg" onerror="this.onerror=null;this.src='../image_335dfb.png/screen.png';" alt="Amit Mehta" class="w-12 h-12 rounded-full object-cover border border-light-outline-variant">
+              <div>
+                <h3 class="font-semibold text-title-md text-light-primary">Amit Mehta</h3>
+                <p class="text-body-sm text-light-on-surface-variant">Ahmedabad, GJ</p>
+              </div>
+            </div>
+            <div class="flex items-center gap-1 text-warning">
+              <span class="material-symbols-outlined text-[18px]" style="font-variation-settings:&#39;FILL&#39; 1">star</span><span class="material-symbols-outlined text-[18px]" style="font-variation-settings:&#39;FILL&#39; 1">star</span><span class="material-symbols-outlined text-[18px]" style="font-variation-settings:&#39;FILL&#39; 1">star</span><span class="material-symbols-outlined text-[18px]" style="font-variation-settings:&#39;FILL&#39; 1">star</span><span class="material-symbols-outlined text-[18px]" style="font-variation-settings:&#39;FILL&#39; 1">star</span>
+            </div>
+            <p class="font-body text-body-md text-light-on-surface" data-design-text-token="body-md">&#34;We installed the AquaSoft 50 LPH Commercial RO plant at our clinic. Fast WhatsApp ordering and rock-solid build quality.&#34;</p>
+          </article>
+
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="w-full sm:w-[calc(50%-8px)] lg:w-[calc(33.333%-11px)] shrink-0 bg-light-surface-container-lowest border border-light-outline-variant/60 rounded-md p-5 flex flex-col justify-between gap-3">
+            <div class="flex items-center gap-3">
+              <img src="images/tds-meter.jpg" onerror="this.onerror=null;this.src='../image_335dfb.png/screen.png';" alt="Priya Nair" class="w-12 h-12 rounded-full object-cover border border-light-outline-variant">
+              <div>
+                <h3 class="font-semibold text-title-md text-light-primary">Priya Nair</h3>
+                <p class="text-body-sm text-light-on-surface-variant">Bengaluru, KA</p>
+              </div>
+            </div>
+            <div class="flex items-center gap-1 text-warning">
+              <span class="material-symbols-outlined text-[18px]" style="font-variation-settings:&#39;FILL&#39; 1">star</span><span class="material-symbols-outlined text-[18px]" style="font-variation-settings:&#39;FILL&#39; 1">star</span><span class="material-symbols-outlined text-[18px]" style="font-variation-settings:&#39;FILL&#39; 1">star</span><span class="material-symbols-outlined text-[18px]" style="font-variation-settings:&#39;FILL&#39; 1">star</span><span class="material-symbols-outlined text-[18px]" style="font-variation-settings:&#39;FILL&#39; 1">star</span>
+            </div>
+            <p class="font-body text-body-md text-light-on-surface" data-design-text-token="body-md">&#34;Genuine 80 GPD RO membranes and filter cartridges arrived neatly packed with a complimentary TDS check guide.&#34;</p>
+          </article>
+
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="w-full sm:w-[calc(50%-8px)] lg:w-[calc(33.333%-11px)] shrink-0 bg-light-surface-container-lowest border border-light-outline-variant/60 rounded-md p-5 flex flex-col justify-between gap-3">
+            <div class="flex items-center gap-3">
+              <img src="images/water-faucet.jpg" onerror="this.onerror=null;this.src='../image_335dfb.png/screen.png';" alt="Rahul Deshmukh" class="w-12 h-12 rounded-full object-cover border border-light-outline-variant">
+              <div>
+                <h3 class="font-semibold text-title-md text-light-primary">Rahul Deshmukh</h3>
+                <p class="text-body-sm text-light-on-surface-variant">Nashik, MH</p>
+              </div>
+            </div>
+            <div class="flex items-center gap-1 text-warning">
+              <span class="material-symbols-outlined text-[18px]" style="font-variation-settings:&#39;FILL&#39; 1">star</span><span class="material-symbols-outlined text-[18px]" style="font-variation-settings:&#39;FILL&#39; 1">star</span><span class="material-symbols-outlined text-[18px]" style="font-variation-settings:&#39;FILL&#39; 1">star</span><span class="material-symbols-outlined text-[18px]" style="font-variation-settings:&#39;FILL&#39; 1">star</span><span class="material-symbols-outlined text-[18px]" style="font-variation-settings:&#39;FILL&#39; 1">star</span>
+            </div>
+            <p class="font-body text-body-md text-light-on-surface" data-design-text-token="body-md">&#34;The Whole-House Auto Water Softener completely solved our hard-water scaling issue. Highly recommended.&#34;</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 14. About AquaSoft Enterprises -->
+    <section class="max-w-[1360px] mx-auto px-4 lg:px-6 py-6">
+      <div class="rounded-lg bg-light-surface-container-lowest border border-light-outline-variant/60 overflow-hidden grid grid-cols-1 lg:grid-cols-12 items-center">
+        <div class="lg:col-span-5 h-64 lg:h-full">
+          <img src="images/about-company.jpg" onerror="this.onerror=null;this.src='../image_335dfb.png/screen.png';" alt="AquaSoft Enterprises Showroom" class="w-full h-full object-cover">
+        </div>
+        <div class="lg:col-span-7 p-6 sm:p-8 flex flex-col gap-4">
+          <h2 class="font-headline text-headline-md text-light-primary">About AquaSoft Enterprises</h2>
+          <p class="font-body text-body-md text-light-on-surface-variant max-w-prose text-pretty">
+            AquaSoft Enterprises is dedicated to delivering reliable, high-performance water purification products—from compact domestic RO+UV purifiers and genuine replacement membranes to commercial 25–100 LPH RO plants and whole-house water softeners.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 15. Newsletter Subscription Section -->
+    <section class="bg-navy-deep text-on-navy-deep py-8 px-4 lg:px-6 mt-4">
+      <div class="max-w-[1360px] mx-auto flex flex-col md:flex-row items-center justify-between gap-6">
+        <div class="flex items-center gap-4">
+          <div class="w-12 h-12 rounded-md bg-light-primary-container flex items-center justify-center text-aqua-bright shrink-0">
+            <span class="material-symbols-outlined text-[26px]">mail</span>
+          </div>
+          <div>
+            <h2 class="font-headline text-headline-sm">Subscribe to Our Newsletter</h2>
+            <p class="font-body text-body-sm text-on-navy-deep/80">Get the latest product launches, seasonal deals, and water care tips.</p>
+          </div>
+        </div>
+        <form id="newsletter-form" class="w-full md:w-auto flex flex-1 max-w-md items-stretch gap-2">
+          <input type="email" required placeholder="Enter your email address" class="flex-1 rounded border border-light-outline-variant bg-light-surface-container-lowest px-4 py-2.5 text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:outline-none focus-visible:ring-2 focus-visible:ring-aqua-bright">
+          <button type="submit" class="px-5 py-2.5 rounded bg-aqua-bright text-navy-deep text-label-lg hover:opacity-90 transition-opacity cursor-pointer">Subscribe</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- 16. Professional Multi-Column Footer -->
+  <footer class="site-footer mt-auto border-t">
+    <div class="max-w-[1360px] mx-auto px-4 lg:px-6 py-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+      <div class="flex flex-col gap-3">
+        <img src="data:image/png;base64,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" alt="AquaSoft Enterprises" class="h-11 w-fit object-contain">
+        <p class="font-body text-body-sm text-light-on-surface-variant">Pure Water. Better Living. Trusted supplier of domestic purifiers, commercial RO plants, genuine filters, and water treatment systems.</p>
+        <div class="flex items-center gap-2 pt-1">
+          <a href="#" aria-label="Facebook" class="w-9 h-9 rounded-full bg-light-surface-container-lowest border border-light-outline-variant flex items-center justify-center text-light-primary hover:bg-aqua-soft"><span class="material-symbols-outlined text-[18px]">public</span></a>
+          <a href="#" aria-label="Instagram" class="w-9 h-9 rounded-full bg-light-surface-container-lowest border border-light-outline-variant flex items-center justify-center text-light-primary hover:bg-aqua-soft"><span class="material-symbols-outlined text-[18px]">photo_camera</span></a>
+          <a href="#" aria-label="YouTube" class="w-9 h-9 rounded-full bg-light-surface-container-lowest border border-light-outline-variant flex items-center justify-center text-light-primary hover:bg-aqua-soft"><span class="material-symbols-outlined text-[18px]">smart_display</span></a>
+          <a href="https://wa.me/919653276353" target="_blank" rel="noopener" aria-label="WhatsApp" class="w-9 h-9 rounded-full bg-whatsapp text-on-whatsapp flex items-center justify-center hover:opacity-90"><span class="material-symbols-outlined text-[18px]">chat</span></a>
+        </div>
+      </div>
+
+      <div class="flex flex-col gap-2">
+        <h3 class="font-headline text-title-md text-light-primary mb-1">Product Categories</h3>
+        <a href="../shop_all_aquasoft_enterprises/code.html?category=home-purifiers" class="text-body-sm text-light-on-surface-variant hover:text-light-secondary">Home Purifiers</a>
+        <a href="../shop_all_aquasoft_enterprises/code.html?category=commercial-ro" class="text-body-sm text-light-on-surface-variant hover:text-light-secondary">Commercial RO</a>
+        <a href="../shop_all_aquasoft_enterprises/code.html?category=filters-parts" class="text-body-sm text-light-on-surface-variant hover:text-light-secondary">Filters &amp; Parts</a>
+        <a href="../shop_all_aquasoft_enterprises/code.html?category=water-treatment" class="text-body-sm text-light-on-surface-variant hover:text-light-secondary">Water Treatment</a>
+        <a href="../shop_all_aquasoft_enterprises/code.html?category=accessories" class="text-body-sm text-light-on-surface-variant hover:text-light-secondary">Accessories</a>
+      </div>
+
+      <div class="flex flex-col gap-2">
+        <h3 class="font-headline text-title-md text-light-primary mb-1">Shop &amp; Company</h3>
+        <a href="../shop_all_aquasoft_enterprises/code.html" class="text-body-sm text-light-on-surface-variant hover:text-light-secondary">Shop All Products</a>
+        <a href="../contact_us_aquasoft_enterprises/code.html" class="text-body-sm text-light-on-surface-variant hover:text-light-secondary">Contact Us</a>
+        <a href="../shopping_cart_aquasoft_enterprises/code.html" class="text-body-sm text-light-on-surface-variant hover:text-light-secondary">Shopping Cart</a>
+      </div>
+
+      <div class="flex flex-col gap-2">
+        <h3 class="font-headline text-title-md text-light-primary mb-1">Customer Support</h3>
+        <p class="text-body-sm text-light-on-surface-variant">Mon–Sat: 9:30 AM – 7:00 PM</p>
+        <a href="tel:+919653276353" class="text-body-sm text-light-primary font-semibold hover:text-light-secondary">+91 96532 76353</a>
+        <a href="mailto:sales@aquasoftenterprises.com" class="text-body-sm text-light-on-surface-variant hover:text-light-secondary">sales@aquasoftenterprises.com</a>
+        <a href="https://wa.me/919653276353" target="_blank" rel="noopener" class="mt-1 inline-flex w-fit items-center gap-1.5 px-3 py-1.5 rounded bg-whatsapp text-on-whatsapp text-label-sm">
+          <span class="material-symbols-outlined text-[16px]">chat</span>
+          <span>Order Enquiry on WhatsApp</span>
+        </a>
+      </div>
+    </div>
+    <div class="border-t border-light-outline-variant/60 py-4 px-4 lg:px-6">
+      <div class="max-w-[1360px] mx-auto flex flex-wrap items-center justify-between gap-2 text-body-sm text-light-on-surface-variant">
+        <span>© 2026 AquaSoft Enterprises. All Rights Reserved.</span>
+        <span>Pure Hydration. Trusted Quality.</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="hidden fixed bottom-5 right-5 z-50 px-4 py-3 rounded-md bg-navy-deep text-on-navy-deep shadow-lg flex items-center gap-2 text-label-md">
+    <span class="material-symbols-outlined text-aqua-bright text-[18px]">check_circle</span>
+    <span id="toast-msg">Added to cart</span>
+  </div>
+
+  <!-- Account Modal -->
+  <div id="account-modal" class="hidden fixed inset-0 z-50 bg-light-scrim/50 flex items-center justify-center p-4">
+    <div class="bg-light-surface-container-lowest rounded-lg max-w-md w-full p-6 border border-light-outline-variant shadow-xl">
+      <div class="flex items-center justify-between mb-4">
+        <h3 class="font-headline text-headline-sm text-light-primary">My Account / Sign In</h3>
+        <button type="button" onclick="closeAccountModal()" class="text-light-on-surface-variant hover:text-light-primary cursor-pointer"><span class="material-symbols-outlined">close</span></button>
+      </div>
+      <form onsubmit="event.preventDefault(); closeAccountModal(); showToast(&#39;Signed in to AquaSoft account&#39;);" class="flex flex-col gap-4">
+        <label class="flex flex-col gap-1">
+          <span class="text-label-md text-light-on-surface">Email or Mobile Number</span>
+          <input type="text" required placeholder="you@example.com" class="rounded border border-light-outline-variant px-3.5 py-2 text-body-md">
+        </label>
+        <label class="flex flex-col gap-1">
+          <span class="text-label-md text-light-on-surface">Password</span>
+          <input type="password" required placeholder="••••••••" class="rounded border border-light-outline-variant px-3.5 py-2 text-body-md">
+        </label>
+        <button type="submit" class="w-full py-2.5 rounded bg-light-secondary text-light-on-secondary text-label-lg hover:bg-light-primary cursor-pointer">Sign In</button>
+      </form>
+      <div class="mt-3 grid gap-1 border-t border-light-outline-variant/60 pt-3">
+        <button type="button" onclick="closeAccountModal()" class="inline-flex items-center gap-2 rounded px-3 py-2 text-label-md text-light-primary hover:bg-aqua-soft">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">person</span>
+          My Profile
+        </button>
+        <a href="../my_orders_aquasoft_enterprises/code.html" class="inline-flex items-center gap-2 rounded px-3 py-2 text-label-md text-light-primary hover:bg-aqua-soft">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">receipt_long</span>
+          My Orders
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const PRODUCTS = [
+      { id: "as-ro-12", name: "AquaSoft PureFlow RO+UV+TDS 12L", category: "home-purifiers", categoryLabel: "Home Purifiers", subcategory: "RO Water Purifiers", price: 12999, mrp: 16500, rating: 4.8, reviews: 142, image: "images/Home%20Purifiers1.jpg", badge: "Popular" },
+      { id: "as-uv-08", name: "AquaSoft Crystal UV+UF Purifier 8L", category: "home-purifiers", categoryLabel: "Home Purifiers", subcategory: "UV/UF Purifiers", price: 7499, mrp: 9800, rating: 4.6, reviews: 98, image: "images/Home%20Purifiers5.avif", badge: "Best Seller" },
+      { id: "as-cop-12", name: "AquaSoft CopperMax Alkaline RO 12L", category: "home-purifiers", categoryLabel: "Home Purifiers", subcategory: "Copper/Alkaline Purifiers", price: 14999, mrp: 18900, rating: 4.9, reviews: 176, image: "images/Home%20Purifiers9.webp", badge: "New" },
+      { id: "as-com-25", name: "AquaSoft 25 LPH Commercial RO System", category: "commercial-ro", categoryLabel: "Commercial RO", subcategory: "25 LPH RO Plants", price: 24500, mrp: 29000, rating: 4.7, reviews: 64, image: "images/Commercial%20RO7.webp", badge: "Commercial" },
+      { id: "as-com-50", name: "AquaSoft 50 LPH Commercial RO Plant", category: "commercial-ro", categoryLabel: "Commercial RO", subcategory: "50 LPH RO Plants", price: 38999, mrp: 46000, rating: 4.8, reviews: 51, image: "images/Commercial%20RO8.webp", badge: "Best Seller" },
+      { id: "as-mem-80", name: "AquaSoft 80 GPD RO Membrane", category: "filters-parts", categoryLabel: "Filters & Parts", subcategory: "RO Membranes", price: 1299, mrp: 1650, rating: 4.8, reviews: 230, image: "images/Filters%20%26%20Parts4.webp", badge: "Best Seller" },
+      { id: "as-kit-4s", name: "AquaSoft 4-Stage Filter Cartridge Kit", category: "filters-parts", categoryLabel: "Filters & Parts", subcategory: "Filter Cartridges", price: 1499, mrp: 1950, rating: 4.7, reviews: 184, image: "images/Filters%20%26%20Parts9.webp", badge: "Popular" },
+      { id: "as-pmp-100", name: "AquaSoft 100 GPD RO Booster Pump", category: "filters-parts", categoryLabel: "Filters & Parts", subcategory: "Pumps & Spare Parts", price: 2199, mrp: 2750, rating: 4.6, reviews: 88, image: "images/sand-carbon-filter.jpg", badge: "Featured" },
+      { id: "as-sft-auto", name: "AquaSoft Auto Whole-House Softener", category: "water-treatment", categoryLabel: "Water Treatment", subcategory: "Water Softeners", price: 32500, mrp: 39000, rating: 4.9, reviews: 42, image: "images/Water%20Treatment10.jpg", badge: "Featured" },
+      { id: "as-dm-plant", name: "AquaSoft Twin-Column DM Water Plant", category: "water-treatment", categoryLabel: "Water Treatment", subcategory: "DM Plants", price: 44900, mrp: 52000, rating: 4.8, reviews: 29, image: "images/dm-plant.jpg", badge: "New" },
+      { id: "as-tds-01", name: "AquaSoft Digital TDS & EC Meter", category: "accessories", categoryLabel: "Accessories", subcategory: "TDS Meters", price: 499, mrp: 799, rating: 4.7, reviews: 312, image: "images/Accessories1.webp", badge: "Best Seller" },
+      { id: "as-fct-ss", name: "AquaSoft SS-304 Gooseneck RO Faucet", category: "accessories", categoryLabel: "Accessories", subcategory: "Faucets", price: 699, mrp: 999, rating: 4.6, reviews: 115, image: "images/Accessories4.jpg", badge: "New" },
+      { id: "as-com-100", name: "AquaSoft 100 LPH Industrial RO Plant", category: "commercial-ro", categoryLabel: "Commercial RO", subcategory: "100 LPH RO Plants", price: 64500, mrp: 75000, rating: 4.9, reviews: 33, image: "images/Commercial%20RO10.webp", badge: "Commercial" },
+      { id: "as-sc-vessel", name: "AquaSoft Sand & Carbon Filter Vessel", category: "water-treatment", categoryLabel: "Water Treatment", subcategory: "Sand & Carbon Filters", price: 18500, mrp: 22000, rating: 4.7, reviews: 37, image: "images/Water%20Treatment8.jpg", badge: "New" },
+      { id: "as-pipe-kit", name: "AquaSoft 1/4\" RO Tubing & Connectors", category: "accessories", categoryLabel: "Accessories", subcategory: "Pipes & Connectors", price: 449, mrp: 650, rating: 4.5, reviews: 79, image: "images/Accessories8.jpg", badge: "New" }
+    ];
+
+    let memoryCart = [];
+    function getCart() {
+      try {
+        const raw = localStorage.getItem("aquasoft_cart");
+        return raw ? JSON.parse(raw) : memoryCart;
+      } catch (e) { return memoryCart; }
+    }
+    function saveCart(cart) {
+      memoryCart = cart;
+      try { localStorage.setItem("aquasoft_cart", JSON.stringify(cart)); } catch (e) {}
+      updateCartBadge();
+    }
+    function updateCartBadge() {
+      const total = getCart().reduce((sum, item) => sum + item.qty, 0);
+      document.querySelectorAll("[data-cart-count]").forEach(el => { el.textContent = String(total); });
+    }
+    function addToCart(productId) {
+      const prod = PRODUCTS.find(p => p.id === productId);
+      if (!prod) return;
+      const cart = getCart();
+      const existing = cart.find(c => c.id === productId);
+      if (existing) existing.qty += 1;
+      else cart.push({ id: prod.id, name: prod.name, price: prod.price, mrp: prod.mrp, image: prod.image, categoryLabel: prod.categoryLabel, qty: 1 });
+      saveCart(cart);
+      showToast(prod.name + " added to cart");
+    }
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      document.getElementById("toast-msg").textContent = msg;
+      t.classList.remove("hidden");
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => t.classList.add("hidden"), 2500);
+    }
+    function renderProductCard(p) {
+      const disc = Math.round(((p.mrp - p.price) / p.mrp) * 100);
+      return `
+        <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="w-[calc(50%-8px)] md:w-[calc(33.333%-11px)] lg:w-[calc(20%-13px)] shrink-0 bg-light-surface-container-lowest border border-light-outline-variant/60 rounded-md p-3.5 flex flex-col justify-between gap-3 hover:shadow-md transition-shadow min-w-0">
+          <div class="flex flex-col gap-2.5 min-w-0">
+            <div class="flex items-center justify-between gap-1.5 min-w-0">
+              <span class="px-2 py-0.5 rounded-full bg-aqua-soft text-on-aqua-soft text-label-sm shrink-0">${disc}% OFF</span>
+              <div class="flex items-center gap-1.5 min-w-0">
+                <span class="text-body-sm text-light-on-surface-variant truncate min-w-0">${p.subcategory}</span>
+                ${AquaSoftWishlist.markup(p, true)}
+              </div>
+            </div>
+            <a href="../product_details_aquasoft_enterprises/code.html?id=${p.id}" class="block bg-light-surface-container-low rounded p-2">
+              <img src="${p.image}" onerror="this.onerror=null;this.src='../image_335dfb.png/screen.png';" alt="${p.name}" class="w-full h-40 object-contain">
+            </a>
+            <a href="../product_details_aquasoft_enterprises/code.html?id=${p.id}" class="font-body text-title-md text-light-on-surface hover:text-light-secondary line-clamp-2" data-design-text-token="title-md">${p.name}</a>
+            <div class="flex items-center gap-1 text-body-sm text-light-on-surface-variant">
+              <span class="material-symbols-outlined text-[16px] text-warning" style="font-variation-settings:'FILL' 1">star</span>
+              <span class="font-semibold text-light-on-surface tabular-nums">${p.rating}</span>
+              <span>(${p.reviews})</span>
+            </div>
+          </div>
+          <div class="flex flex-col gap-2.5 pt-2 border-t border-light-outline-variant/40 min-w-0">
+            <div class="flex flex-wrap items-baseline gap-x-2 gap-y-0.5 tabular-nums min-w-0">
+              <span class="font-headline text-headline-sm text-light-primary">₹${p.price.toLocaleString("en-IN")}</span>
+              <span class="text-body-sm text-light-on-surface-variant line-through">₹${p.mrp.toLocaleString("en-IN")}</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <button type="button" onclick="addToCart('${p.id}')" class="flex-1 inline-flex items-center justify-center gap-1 px-3 py-2 rounded bg-light-secondary text-light-on-secondary text-label-md hover:bg-light-primary transition-colors cursor-pointer">
+                <span>Add to Cart</span>
+              </button>
+              <a href="../product_details_aquasoft_enterprises/code.html?id=${p.id}" class="inline-flex items-center justify-center px-3 py-2 rounded border border-light-outline-variant text-light-primary text-label-md hover:bg-aqua-soft transition-colors">
+                <span>View</span>
+              </a>
+            </div>
+          </div>
+        </article>
+      `;
+    }
+
+    document.getElementById("track-popular").innerHTML = [PRODUCTS[0], PRODUCTS[1], PRODUCTS[2], PRODUCTS[4], PRODUCTS[6], PRODUCTS[7], PRODUCTS[10], PRODUCTS[12]].map(renderProductCard).join("");
+    document.getElementById("track-bestsellers").innerHTML = [PRODUCTS[1], PRODUCTS[5], PRODUCTS[10], PRODUCTS[4], PRODUCTS[0], PRODUCTS[6], PRODUCTS[2], PRODUCTS[8]].map(renderProductCard).join("");
+    document.getElementById("track-newarrivals").innerHTML = [PRODUCTS[2], PRODUCTS[9], PRODUCTS[11], PRODUCTS[7], PRODUCTS[3], PRODUCTS[8], PRODUCTS[14], PRODUCTS[13]].map(renderProductCard).join("");
+    document.getElementById("track-featured").innerHTML = [PRODUCTS[8], PRODUCTS[3], PRODUCTS[7], PRODUCTS[5], PRODUCTS[2], PRODUCTS[9], PRODUCTS[4], PRODUCTS[12]].map(renderProductCard).join("");
+
+    let heroPosition = 0;
+    let heroSliderTimer = null;
+    const heroTrack = document.getElementById("hero-track");
+    const heroCarousel = document.getElementById("hero-carousel");
+    const heroDots = Array.from(document.querySelectorAll("#hero-dots button"));
+    const mobileHeroQuery = window.matchMedia("(max-width: 767px)");
+    let heroTouchStartX = 0;
+    let heroTouchDeltaX = 0;
+
+    function heroStepSize() {
+      const firstSlide = heroTrack.querySelector(".hero-slide");
+      if (!firstSlide) return 0;
+      const gap = parseFloat(getComputedStyle(heroTrack).columnGap) || 0;
+      return firstSlide.getBoundingClientRect().width + gap;
+    }
+
+    function moveHeroTo(position) {
+      heroTrack.style.transform = `translateX(-${position * heroStepSize()}px)`;
+    }
+
+    function updateHeroDots() {
+      const activePosition = heroPosition % 2;
+      heroDots.forEach((dot, index) => {
+        dot.classList.toggle("is-active", index === activePosition);
+        dot.setAttribute("aria-current", index === activePosition ? "true" : "false");
+      });
+    }
+
+    function advanceHero() {
+      if (mobileHeroQuery.matches) {
+        heroPosition = (heroPosition + 1) % 2;
+        moveHeroTo(heroPosition);
+      } else if (heroPosition < 2) {
+        heroPosition += 1;
+        moveHeroTo(heroPosition);
+      }
+      updateHeroDots();
+    }
+
+    heroTrack.addEventListener("transitionend", () => {
+      if (!mobileHeroQuery.matches && heroPosition === 2) {
+        heroTrack.classList.add("hero-track-no-transition");
+        heroPosition = 0;
+        moveHeroTo(0);
+        updateHeroDots();
+        requestAnimationFrame(() => {
+          heroTrack.classList.remove("hero-track-no-transition");
+        });
+      }
+    });
+
+    function startHeroSlider() {
+      clearInterval(heroSliderTimer);
+      heroSliderTimer = setInterval(advanceHero, mobileHeroQuery.matches ? 3500 : 2000);
+    }
+
+    heroDots.forEach((dot, index) => {
+      dot.addEventListener("click", () => {
+        if (!mobileHeroQuery.matches) return;
+        heroPosition = index;
+        moveHeroTo(heroPosition);
+        updateHeroDots();
+        startHeroSlider();
+      });
+    });
+
+    heroCarousel.addEventListener("touchstart", (event) => {
+      if (!mobileHeroQuery.matches) return;
+      heroTouchStartX = event.touches[0].clientX;
+      heroTouchDeltaX = 0;
+      clearInterval(heroSliderTimer);
+    }, { passive: true });
+
+    heroCarousel.addEventListener("touchmove", (event) => {
+      if (!mobileHeroQuery.matches) return;
+      heroTouchDeltaX = event.touches[0].clientX - heroTouchStartX;
+    }, { passive: true });
+
+    heroCarousel.addEventListener("touchend", () => {
+      if (!mobileHeroQuery.matches) return;
+      if (Math.abs(heroTouchDeltaX) > 40) {
+        heroPosition = heroTouchDeltaX < 0
+          ? (heroPosition + 1) % 2
+          : (heroPosition - 1 + 2) % 2;
+        moveHeroTo(heroPosition);
+        updateHeroDots();
+      }
+      startHeroSlider();
+    });
+
+    moveHeroTo(0);
+    startHeroSlider();
+    heroCarousel.addEventListener("mouseenter", () => clearInterval(heroSliderTimer));
+    heroCarousel.addEventListener("mouseleave", startHeroSlider);
+    window.addEventListener("resize", () => {
+      heroPosition = mobileHeroQuery.matches ? heroPosition % 2 : 0;
+      moveHeroTo(heroPosition);
+      updateHeroDots();
+      startHeroSlider();
+    });
+
+    // Independent Sliders for Product Sections & Customer Reviews (1 card every 4s, gentle right-to-left, pause on hover)
+    const sliderState = {
+      popular: { index: 0, timer: null, delay: 0 },
+      bestsellers: { index: 0, timer: null, delay: 800 },
+      newarrivals: { index: 0, timer: null, delay: 1600 },
+      featured: { index: 0, timer: null, delay: 2400 },
+      reviews: { index: 0, timer: null, delay: 1200 }
+    };
+
+    function stepSlider(key, delta) {
+      const wrap = document.getElementById("wrap-" + key);
+      const track = document.getElementById("track-" + key);
+      if (!wrap || !track || !track.children.length) return;
+      const cardWidth = track.children[0].getBoundingClientRect().width + 16;
+      const visibleCount = Math.max(1, Math.round(wrap.getBoundingClientRect().width / cardWidth));
+      const maxIndex = Math.max(0, track.children.length - visibleCount);
+      const st = sliderState[key];
+      st.index = st.index + delta;
+      if (st.index > maxIndex) st.index = 0;
+      if (st.index < 0) st.index = maxIndex;
+      track.style.transform = `translateX(-${st.index * cardWidth}px)`;
+    }
+
+    Object.keys(sliderState).forEach((key) => {
+      const wrap = document.getElementById("wrap-" + key);
+      const startAuto = () => {
+        clearInterval(sliderState[key].timer);
+        sliderState[key].timer = setInterval(() => stepSlider(key, 1), 4000);
+      };
+      setTimeout(startAuto, sliderState[key].delay);
+      wrap.addEventListener("mouseenter", () => clearInterval(sliderState[key].timer));
+      wrap.addEventListener("mouseleave", startAuto);
+    });
+
+    document.getElementById("header-search-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const q = document.getElementById("header-search-input").value.trim();
+      window.location.href = "../shop_all_aquasoft_enterprises/code.html" + (q ? "?q=" + encodeURIComponent(q) : "");
+    });
+    document.getElementById("newsletter-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      showToast("Thank you for subscribing to AquaSoft updates!");
+      e.target.reset();
+    });
+    function openAccountModal() { document.getElementById("account-modal").classList.remove("hidden"); }
+    function closeAccountModal() { document.getElementById("account-modal").classList.add("hidden"); }
+
+    updateCartBadge();
+  </script>
+
+
+</body></html>

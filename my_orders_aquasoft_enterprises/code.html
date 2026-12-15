@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Orders — AquaSoft Enterprises</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;family=Wix+Madefor+Display:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <link rel="stylesheet" href="../shared-navigation.css">
+  <script src="../shared-header.js" defer></script>
+  <script src="../shared-wishlist.js"></script>
+</head>
+<body class="min-h-screen flex flex-col bg-[#f6fafd] font-[Instrument_Sans] text-[#171c1f]">
+  <header class="bg-white border-b border-[#c2c6d1]/60 sticky top-0 z-40 site-header">
+    <div class="max-w-[1360px] mx-auto px-4 lg:px-6 py-2 flex items-center justify-between gap-4 site-main-header-row">
+      <a href="../home_aquasoft_enterprises/code.html" class="inline-flex items-center shrink-0">
+        <img src="../home_aquasoft_enterprises/images/aquasoft-logo.png" alt="AquaSoft Enterprises Logo" class="site-header-logo h-[40px] w-auto object-contain">
+      </a>
+      <div class="flex items-center gap-2 site-header-actions">
+        <button type="button" onclick="openAccountModal()" class="hidden sm:inline-flex h-9 items-center gap-1.5 rounded px-3 text-sm font-semibold text-[#171c1f] hover:bg-[#e3f3ff]">
+          <span class="material-symbols-outlined text-[20px] text-[#003562]" aria-hidden="true">person</span>
+          My Account
+        </button>
+        <a href="../shopping_cart_aquasoft_enterprises/code.html" class="relative inline-flex h-9 items-center gap-2 rounded bg-[#E3F3FF] px-3 text-[#00344A]">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">shopping_cart</span>
+          <span data-cart-count class="inline-flex h-5 min-w-[20px] items-center justify-center rounded-full bg-[#003562] px-1.5 text-xs font-semibold text-white">0</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1">
+    <section class="mx-auto w-full max-w-[1100px] px-4 py-8 lg:px-6 md:py-10">
+      <div class="flex items-center justify-between gap-4">
+        <div>
+          <p class="text-sm font-semibold uppercase tracking-wider text-[#00658A]">Account</p>
+          <h1 class="mt-1 text-3xl font-bold text-[#003562]">My Orders</h1>
+        </div>
+      </div>
+
+      <p class="mt-3 max-w-2xl text-sm leading-6 text-[#424750]">
+        <strong>Demo frontend orders only.</strong> These examples do not represent real purchases or live delivery status.
+      </p>
+
+      <div id="orders-list" class="mt-6 grid gap-4"></div>
+
+      <section id="order-details" class="mt-6 hidden">
+        <div class="rounded-xl border border-[#dce6ee] bg-white p-5 shadow-sm md:p-6">
+          <div class="flex items-start justify-between gap-4 border-b border-[#dce6ee] pb-5">
+            <div>
+              <p class="text-xs font-semibold uppercase tracking-wider text-[#00658A]">Demo order details</p>
+              <h2 id="details-id" class="mt-1 text-xl font-bold text-[#003562]"></h2>
+            </div>
+            <button type="button" id="close-details" class="rounded p-1.5 text-[#424750] hover:bg-[#e3f3ff]" aria-label="Close order details">
+              <span class="material-symbols-outlined" aria-hidden="true">close</span>
+            </button>
+          </div>
+
+          <div class="grid gap-5 py-5 sm:grid-cols-[160px_1fr]">
+            <div class="rounded-lg bg-[#f6fafd] p-3">
+              <img id="details-image" src="" alt="" class="h-32 w-full object-contain">
+            </div>
+            <div class="grid gap-3 sm:grid-cols-2">
+              <div>
+                <p class="text-xs font-semibold uppercase tracking-wide text-[#727781]">Product</p>
+                <p id="details-name" class="mt-1 font-semibold text-[#171c1f]"></p>
+              </div>
+              <div>
+                <p class="text-xs font-semibold uppercase tracking-wide text-[#727781]">Order date</p>
+                <p id="details-date" class="mt-1 font-semibold text-[#171c1f]"></p>
+              </div>
+              <div>
+                <p class="text-xs font-semibold uppercase tracking-wide text-[#727781]">Price</p>
+                <p id="details-price" class="mt-1 font-semibold text-[#171c1f]"></p>
+              </div>
+              <div>
+                <p class="text-xs font-semibold uppercase tracking-wide text-[#727781]">Order type</p>
+                <p id="details-type" class="mt-1 font-semibold text-[#171c1f]"></p>
+              </div>
+            </div>
+          </div>
+
+          <div class="border-t border-[#dce6ee] pt-5">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h3 class="text-lg font-bold text-[#003562]">Order Tracking</h3>
+              <span id="details-status" class="rounded-full bg-[#E3F3FF] px-3 py-1 text-xs font-semibold text-[#00344A]"></span>
+            </div>
+            <p class="mt-1 text-xs text-[#727781]">Sample status timeline — no live tracking is available.</p>
+            <ol id="tracking-timeline" class="mt-5 grid gap-0"></ol>
+          </div>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <footer class="site-footer mt-auto border-t">
+    <div class="mx-auto flex max-w-[1360px] flex-wrap items-center justify-between gap-2 px-4 py-5 text-xs text-[#424750] lg:px-6">
+      <span>© 2026 AquaSoft Enterprises. All Rights Reserved.</span>
+      <span>Pure Hydration. Trusted Quality.</span>
+    </div>
+  </footer>
+
+  <script>
+    const DEMO_ORDERS = [
+      {
+        id: "AS-DEMO-1001",
+        date: "14 Dec 2026",
+        name: "AquaSoft PureFlow RO+UV+TDS 12L",
+        price: "₹12,999",
+        image: "../home_aquasoft_enterprises/images/Home%20Purifiers1.jpg",
+        type: "Normal Order",
+        status: "Processing",
+        stage: 2
+      },
+      {
+        id: "AS-QD-DEMO-1002",
+        date: "13 Dec 2026",
+        name: "AquaSoft 4-Stage Filter Cartridge Kit",
+        price: "₹1,499",
+        image: "../home_aquasoft_enterprises/images/Filters%20%26%20Parts9.webp",
+        type: "Quick Delivery Order",
+        status: "Out for Delivery",
+        stage: 4
+      }
+    ];
+
+    const stages = [
+      "Order Placed",
+      "Order Confirmed",
+      "Processing",
+      "Shipped",
+      "Out for Delivery",
+      "Delivered"
+    ];
+
+    function updateCartCount() {
+      let cart = [];
+      try {
+        const stored = JSON.parse(localStorage.getItem("aquasoft_cart") || "[]");
+        cart = Array.isArray(stored) ? stored : [];
+      } catch (error) {}
+      const count = cart.reduce((sum, item) => sum + Number(item.qty || 0), 0);
+      document.querySelectorAll("[data-cart-count]").forEach((element) => {
+        element.textContent = String(count);
+      });
+    }
+
+    function renderOrders() {
+      document.getElementById("orders-list").innerHTML = DEMO_ORDERS.map((order) => `
+        <article class="flex flex-col gap-4 rounded-xl border border-[#dce6ee] bg-white p-4 shadow-sm sm:flex-row sm:items-center">
+          <div class="flex h-28 w-full items-center justify-center rounded-lg bg-[#f6fafd] p-3 sm:w-32">
+            <img src="${order.image}" alt="${order.name}" class="h-full w-full object-contain">
+          </div>
+          <div class="min-w-0 flex-1">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="rounded-full bg-[#E3F3FF] px-2.5 py-1 text-xs font-semibold text-[#00344A]">${order.type}</span>
+              <span class="text-xs font-semibold text-[#137333]">${order.status} — demo</span>
+            </div>
+            <h2 class="mt-2 font-semibold text-[#171c1f]">${order.name}</h2>
+            <div class="mt-2 flex flex-wrap gap-x-5 gap-y-1 text-sm text-[#424750]">
+              <span>Order ID: <strong class="text-[#003562]">${order.id}</strong></span>
+              <span>Date: ${order.date}</span>
+              <span class="font-bold text-[#003562]">${order.price}</span>
+            </div>
+          </div>
+          <button type="button" onclick="openOrderDetails('${order.id}')" class="h-10 shrink-0 rounded-md border border-[#003562] bg-white px-4 text-sm font-semibold text-[#003562] hover:bg-[#e3f3ff]">
+            View Details
+          </button>
+        </article>
+      `).join("");
+    }
+
+    function openOrderDetails(orderId) {
+      const order = DEMO_ORDERS.find((item) => item.id === orderId);
+      if (!order) return;
+      document.getElementById("details-id").textContent = order.id;
+      document.getElementById("details-image").src = order.image;
+      document.getElementById("details-image").alt = order.name;
+      document.getElementById("details-name").textContent = order.name;
+      document.getElementById("details-date").textContent = order.date;
+      document.getElementById("details-price").textContent = order.price;
+      document.getElementById("details-type").textContent = order.type;
+      document.getElementById("details-status").textContent = order.status + " — demo";
+      document.getElementById("order-details").classList.remove("hidden");
+      document.getElementById("tracking-timeline").innerHTML = stages.map((stage, index) => {
+        const completed = index < order.stage;
+        const current = index === order.stage;
+        const pending = index > order.stage;
+        return `
+          <li class="grid grid-cols-[32px_1fr] gap-3 ${index < stages.length - 1 ? "pb-5" : ""}">
+            <div class="relative flex justify-center">
+              ${index < stages.length - 1 ? `<span class="absolute left-1/2 top-7 h-full w-[2px] -translate-x-1/2 ${completed || current ? "bg-[#00658A]" : "bg-[#C2C6D1]"}"></span>` : ""}
+              <span class="relative z-10 flex h-7 w-7 items-center justify-center rounded-full border ${completed || current ? "border-[#00658A] bg-[#00658A] text-white" : "border-[#C2C6D1] bg-white text-[#727781]"}">
+                ${completed ? '<span class="material-symbols-outlined text-[16px]" aria-hidden="true">check</span>' : current ? '<span class="h-2 w-2 rounded-full bg-white"></span>' : '<span class="h-2 w-2 rounded-full bg-[#C2C6D1]"></span>'}
+              </span>
+            </div>
+            <div>
+              <p class="font-semibold ${current ? "text-[#00658A]" : completed ? "text-[#171c1f]" : "text-[#727781]"}">${stage}</p>
+              <p class="mt-0.5 text-xs ${current ? "text-[#00658A]" : "text-[#727781]"}">${completed ? "Completed — demo" : current ? "Current — demo" : "Pending — demo"}</p>
+            </div>
+          </li>`;
+      }).join("");
+      document.getElementById("order-details").scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+
+    document.getElementById("close-details").addEventListener("click", () => {
+      document.getElementById("order-details").classList.add("hidden");
+    });
+
+    renderOrders();
+    updateCartCount();
+  </script>
+</body>
+</html>

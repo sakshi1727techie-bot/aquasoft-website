@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Learn about Quick Delivery for AquaSoft products in selected serviceable PIN codes across Mumbai, Navi Mumbai and Thane.">
+  <title>Quick Delivery | AquaSoft Enterprises</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;family=Wix+Madefor+Display:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+      --navy: #072a4a;
+      --primary: #003562;
+      --aqua: #00a3e0;
+      --aqua-soft: #e3f3ff;
+      --surface: #f6fafd;
+      --text: #171c1f;
+      --muted: #424750;
+      --line: #c2c6d1;
+    }
+
+    body { font-family: "Instrument Sans", sans-serif; color: var(--text); }
+    h1, h2, h3 { font-family: "Wix Madefor Display", sans-serif; }
+    .material-symbols-outlined { font-family: "Material Symbols Outlined"; font-weight: normal; font-style: normal; font-size: 1.25rem; line-height: 1; letter-spacing: normal; text-transform: none; display: inline-block; white-space: nowrap; direction: ltr; -webkit-font-feature-settings: "liga"; -webkit-font-smoothing: antialiased; }
+    @keyframes qd-rise-in { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+    .qd-reveal { animation: qd-rise-in 500ms ease-out both; }
+    .qd-reveal-delay { animation-delay: 100ms; }
+    @media (prefers-reduced-motion: reduce) { .qd-reveal, .qd-reveal-delay { animation: none; } }
+  </style>
+  <link rel="stylesheet" href="../shared-navigation.css">
+  <script src="../shared-header.js" defer></script>
+  <script src="../shared-wishlist.js"></script>
+</head>
+<body class="min-h-screen flex flex-col bg-[#f6fafd]">
+  <div class="bg-navy-deep text-on-navy-deep py-2 px-4 site-announcement-bar">
+    <div class="max-w-[1360px] mx-auto flex flex-wrap items-center justify-between gap-2 text-body-sm site-announcement-content">
+      <div class="flex items-center gap-6">
+        <span class="inline-flex items-center gap-1.5">
+          <span class="material-symbols-outlined text-[16px] text-aqua-bright" aria-hidden="true">local_shipping</span>
+          <span>Free Shipping on Orders Above ₹999</span>
+        </span>
+        <span class="hidden sm:inline-flex items-center gap-1.5">
+          <span class="material-symbols-outlined text-[16px] text-aqua-bright" aria-hidden="true">verified</span>
+          <span>100% Genuine AquaSoft Products</span>
+        </span>
+      </div>
+      <div class="flex items-center gap-4">
+        <a href="https://wa.me/919653276353?text=Hello%20AquaSoft%20Enterprises%2C%20I%20would%20like%20to%20enquire%20about%20water%20purifiers." target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 hover:text-aqua-bright transition-colors">
+          <span class="material-symbols-outlined text-[16px] text-aqua-bright" aria-hidden="true">chat</span>
+          <span>WhatsApp Order Support: +91 96532 76353</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. Main Header with Logo and Search -->
+  <header class="bg-light-surface-container-lowest border-b border-light-outline-variant/60 sticky top-0 z-40 site-header">
+    <div class="max-w-[1360px] mx-auto px-4 lg:px-6 py-1 flex flex-wrap items-center justify-between gap-4 lg:h-10 lg:py-0 site-main-header-row">
+      <div class="flex items-center gap-3">
+        <button id="mobile-menu-btn" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-expanded="false" class="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded border border-light-outline-variant text-light-primary hover:bg-aqua-soft">
+          <span class="material-symbols-outlined text-[22px]">menu</span>
+        </button>
+        <a href="../home_aquasoft_enterprises/code.html" class="flex items-center shrink-0">
+          <img src="../home_aquasoft_enterprises/images/aquasoft-logo.png" alt="AquaSoft Enterprises Logo" class="site-header-logo h-[40px] w-auto object-contain">
+        </a>
+      </div>
+
+      <!-- Search Bar -->
+      <form id="header-search-form" class="order-3 lg:order-2 w-full lg:flex-1 lg:max-w-2xl flex items-stretch site-header-search">
+        <input id="header-search-input" type="search" placeholder="Search for water purifiers, filters and more..." class="flex-1 rounded-l border border-r-0 border-light-outline-variant bg-light-surface-container-low px-4 py-1.5 text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:bg-light-surface-container-lowest focus:border-light-secondary focus:ring-0 focus:outline-none">
+        <button type="submit" aria-label="Search products" class="px-5 rounded-r bg-light-secondary text-light-on-secondary hover:bg-light-primary transition-colors flex items-center justify-center cursor-pointer">
+          <span class="material-symbols-outlined text-[20px]">search</span>
+        </button>
+      </form>
+
+      <!-- Header Utility Actions -->
+      <div class="order-2 lg:order-3 flex items-center gap-2 sm:gap-3 site-header-actions">
+        <button id="account-button" type="button" onclick="openAccountModal()" class="hidden sm:inline-flex items-center gap-1.5 px-3 py-2 rounded text-light-on-surface hover:bg-aqua-soft transition-colors cursor-pointer">
+          <span class="material-symbols-outlined text-[20px] text-light-primary">person</span>
+          <span class="text-label-md">My Account</span>
+        </button>
+        <a href="https://wa.me/919653276353?text=Hello%20AquaSoft%20Enterprises%2C%20I%20need%20help%20choosing%20a%20water%20purifier." target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 px-3 py-2 rounded bg-whatsapp text-on-whatsapp hover:opacity-90 transition-opacity">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">chat</span>
+          <span class="hidden md:inline text-label-md">WhatsApp</span>
+        </a>
+        <a href="../shopping_cart_aquasoft_enterprises/code.html" class="relative inline-flex items-center gap-2 px-3.5 py-2 rounded bg-aqua-soft text-on-aqua-soft hover:bg-light-secondary-container transition-colors">
+          <span class="material-symbols-outlined text-[20px]">shopping_cart</span>
+          <span class="text-label-md hidden sm:inline">Cart</span>
+          <span data-cart-count data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" class="inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 rounded-full bg-light-primary text-light-on-primary text-label-sm tabular-nums">0</span>
+        </a>
+      </div>
+    </div>
+
+    <!-- 3. Navigation Menu -->
+    <nav class="bg-light-primary text-light-on-primary hidden lg:block site-primary-nav">
+      <div class="max-w-[1360px] mx-auto px-4 lg:px-6 flex flex-nowrap items-center gap-0 site-nav-list">
+        <a href="../home_aquasoft_enterprises/code.html" class="site-nav-link">Home</a>
+        <a href="../shop_all_aquasoft_enterprises/code.html" class="site-nav-link">Shop All</a>
+        <a href="../shop_all_aquasoft_enterprises/code.html?category=home-purifiers" class="site-nav-link">Water Purifiers</a>
+        <a href="../shop_all_aquasoft_enterprises/code.html?category=commercial-ro" class="site-nav-link">Commercial RO</a>
+        <a href="../shop_all_aquasoft_enterprises/code.html?category=filters-parts" class="site-nav-link">Filters &amp; Parts</a>
+        <a href="../shop_all_aquasoft_enterprises/code.html?category=water-treatment" class="site-nav-link">Water Treatment</a>
+        <a href="../shop_all_aquasoft_enterprises/code.html?category=accessories" class="site-nav-link">Accessories</a>
+        <a href="../quick_delivery_aquasoft_enterprises/code.html" class="site-nav-link is-active">Quick Delivery</a>
+        <a href="../contact_us_aquasoft_enterprises/code.html" class="site-nav-link">Contact Us</a>
+
+        <!-- Shop by Category Dropdown -->
+        <div class="relative group ml-auto shrink-0">
+          <button type="button" class="site-nav-dropdown">
+            <span class="material-symbols-outlined text-[16px]">apps</span>
+            <span>Shop by Category</span>
+            <span class="material-symbols-outlined text-[16px]">expand_more</span>
+          </button>
+          <div class="hidden group-hover:grid grid-cols-1 gap-1 absolute right-0 top-full w-72 bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant rounded-b-md shadow-lg p-2 z-50">
+            <a href="../shop_all_aquasoft_enterprises/code.html?category=home-purifiers" class="flex items-center justify-between px-3 py-2 rounded hover:bg-aqua-soft text-label-md">
+              <span>Water Purifiers</span><span class="text-body-sm text-light-on-surface-variant">RO, UV, Copper</span>
+            </a>
+            <a href="../shop_all_aquasoft_enterprises/code.html?category=commercial-ro" class="flex items-center justify-between px-3 py-2 rounded hover:bg-aqua-soft text-label-md">
+              <span>Commercial RO</span><span class="text-body-sm text-light-on-surface-variant">25, 50, 100 LPH</span>
+            </a>
+            <a href="../shop_all_aquasoft_enterprises/code.html?category=filters-parts" class="flex items-center justify-between px-3 py-2 rounded hover:bg-aqua-soft text-label-md">
+              <span>Filters &amp; Parts</span><span class="text-body-sm text-light-on-surface-variant">Membranes, Pumps</span>
+            </a>
+            <a href="../shop_all_aquasoft_enterprises/code.html?category=water-treatment" class="flex items-center justify-between px-3 py-2 rounded hover:bg-aqua-soft text-label-md">
+              <span>Water Treatment</span><span class="text-body-sm text-light-on-surface-variant">Softeners, DM</span>
+            </a>
+            <a href="../shop_all_aquasoft_enterprises/code.html?category=accessories" class="flex items-center justify-between px-3 py-2 rounded hover:bg-aqua-soft text-label-md">
+              <span>Accessories</span><span class="text-body-sm text-light-on-surface-variant">TDS, Faucets, Pipes</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Mobile Nav Drawer -->
+    <div id="mobile-nav" class="hidden lg:hidden bg-light-primary text-light-on-primary px-4 py-3 border-t border-light-primary-container">
+      <div class="grid grid-cols-2 gap-2 text-label-md">
+        <a href="../home_aquasoft_enterprises/code.html" class="px-3 py-2 rounded">Home</a>
+        <a href="../shop_all_aquasoft_enterprises/code.html" class="px-3 py-2 rounded hover:bg-light-primary-container">Shop All</a>
+        <a href="../shop_all_aquasoft_enterprises/code.html?category=home-purifiers" class="px-3 py-2 rounded hover:bg-light-primary-container">Water Purifiers</a>
+        <a href="../shop_all_aquasoft_enterprises/code.html?category=commercial-ro" class="px-3 py-2 rounded hover:bg-light-primary-container">Commercial RO</a>
+        <a href="../shop_all_aquasoft_enterprises/code.html?category=filters-parts" class="px-3 py-2 rounded hover:bg-light-primary-container">Filters &amp; Parts</a>
+        <a href="../shop_all_aquasoft_enterprises/code.html?category=water-treatment" class="px-3 py-2 rounded hover:bg-light-primary-container">Water Treatment</a>
+        <a href="../shop_all_aquasoft_enterprises/code.html?category=accessories" class="px-3 py-2 rounded hover:bg-light-primary-container">Accessories</a>
+        <a href="../quick_delivery_aquasoft_enterprises/code.html" class="px-3 py-2 rounded hover:bg-light-primary-container bg-light-primary-container">Quick Delivery</a>
+        <a href="../contact_us_aquasoft_enterprises/code.html" class="px-3 py-2 rounded hover:bg-light-primary-container">Contact Us</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1">
+    <section id="quick-products" class="mx-auto w-full max-w-[1360px] px-4 py-6 lg:px-6 md:py-8">
+      <div id="quick-product-grid" class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4" aria-live="polite">
+        <div class="col-span-full rounded-xl border border-[#dce6ee] bg-white p-8 text-center text-sm text-[#424750]">Loading catalog products...</div>
+      </div>
+    </section>
+
+    <section class="border-t border-[#dce6ee] bg-[#f6fafd]">
+      <div class="mx-auto max-w-[1360px] px-4 py-5 lg:px-6 md:py-6">
+        <p class="text-base font-bold text-[#003562] md:text-lg">Same Day Delivery Available in Mumbai, Navi Mumbai &amp; Thane.</p>
+        <p class="mt-1 text-sm leading-6 text-[#424750]">Subject to serviceable PIN code, product availability and delivery confirmation.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer mt-auto border-t">
+    <div class="mx-auto grid max-w-[1360px] gap-8 px-4 py-10 sm:grid-cols-2 lg:grid-cols-4 lg:px-6">
+      <div>
+        <a href="../home_aquasoft_enterprises/code.html" class="inline-flex items-center gap-2 text-lg font-bold text-[#003562]"><span class="material-symbols-outlined text-[#00a3e0]" aria-hidden="true">water_drop</span>AquaSoft Enterprises</a>
+        <p class="mt-3 max-w-xs text-sm leading-6 text-[#424750]">Pure hydration. Trusted quality.</p>
+      </div>
+      <div class="flex flex-col gap-2 text-sm">
+        <h2 class="font-semibold text-[#003562]">Explore</h2>
+        <a href="../home_aquasoft_enterprises/code.html" class="text-[#424750] hover:text-[#00658a]">Home</a>
+        <a href="../shop_all_aquasoft_enterprises/code.html" class="text-[#424750] hover:text-[#00658a]">Shop All</a>
+        <a href="../contact_us_aquasoft_enterprises/code.html" class="text-[#424750] hover:text-[#00658a]">Contact Us</a>
+      </div>
+      <div class="flex flex-col gap-2 text-sm">
+        <h2 class="font-semibold text-[#003562]">Customer Support</h2>
+        <span class="text-[#424750]">Mon–Sat: 9:30 AM – 7:00 PM</span>
+        <a href="tel:+919653276353" class="text-[#003562] hover:text-[#00658a]">+91 96532 76353</a>
+        <a href="mailto:sales@aquasoftenterprises.com" class="text-[#424750] hover:text-[#00658a]">sales@aquasoftenterprises.com</a>
+      </div>
+      <div class="flex flex-col gap-2 text-sm">
+        <h2 class="font-semibold text-[#003562]">Quick Delivery</h2>
+        <span class="text-[#424750]">Mumbai · Navi Mumbai · Thane</span>
+        <a href="https://wa.me/919653276353" target="_blank" rel="noopener" class="text-[#00658a] hover:text-[#003562]">Ask us to confirm serviceability</a>
+      </div>
+    </div>
+    <div class="border-t border-[#c2c6d1]/60 px-4 py-4">
+      <div class="mx-auto flex max-w-[1360px] flex-wrap items-center justify-between gap-2 text-xs text-[#424750]">
+        <span>© 2026 AquaSoft Enterprises. All Rights Reserved.</span>
+        <span>Pure Hydration. Trusted Quality.</span>
+      </div>
+    </div>
+  </footer>
+
+  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden items-center gap-2 rounded-md bg-[#072a4a] px-4 py-3 text-sm text-white shadow-lg" role="status" aria-live="polite">
+    <span class="material-symbols-outlined text-lg text-[#00a3e0]" aria-hidden="true">check_circle</span>
+    <span id="toast-msg"></span>
+  </div>
+
+  <div id="quick-checkout-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/50 p-4" role="dialog" aria-modal="true" aria-labelledby="quick-checkout-title">
+    <div class="max-h-[92vh] w-full max-w-2xl overflow-y-auto rounded-lg bg-white p-5 shadow-xl sm:p-6">
+      <div class="flex items-start justify-between gap-4 border-b border-[#dce6ee] pb-4">
+        <div>
+          <h2 id="quick-checkout-title" class="text-2xl font-bold text-[#003562]">Quick Delivery Checkout</h2>
+          <p class="mt-1 text-sm leading-6 text-[#424750]">Submit an enquiry for availability confirmation. No payment is collected here.</p>
+        </div>
+        <button id="quick-checkout-close" type="button" aria-label="Close checkout" class="rounded p-1 text-[#424750] hover:bg-[#e3f3ff]">
+          <span class="material-symbols-outlined" aria-hidden="true">close</span>
+        </button>
+      </div>
+
+      <form id="quick-checkout-form" class="mt-5 grid gap-4 sm:grid-cols-2">
+        <label class="flex flex-col gap-1 text-sm font-semibold text-[#171c1f]">
+          Full name
+          <input name="name" type="text" required autocomplete="name" class="rounded border border-[#c2c6d1] px-3 py-2.5 font-normal">
+        </label>
+        <label class="flex flex-col gap-1 text-sm font-semibold text-[#171c1f]">
+          Contact number
+          <input name="phone" type="tel" required autocomplete="tel" pattern="[0-9+ -]{8,15}" class="rounded border border-[#c2c6d1] px-3 py-2.5 font-normal">
+        </label>
+        <label class="flex flex-col gap-1 text-sm font-semibold text-[#171c1f]">
+          Delivery PIN code
+          <input name="pin" type="text" required inputmode="numeric" pattern="[0-9]{6}" maxlength="6" autocomplete="postal-code" class="rounded border border-[#c2c6d1] px-3 py-2.5 font-normal">
+        </label>
+        <label class="flex flex-col gap-1 text-sm font-semibold text-[#171c1f]">
+          City / area
+          <input name="area" type="text" required autocomplete="address-level2" class="rounded border border-[#c2c6d1] px-3 py-2.5 font-normal">
+        </label>
+        <label class="flex flex-col gap-1 text-sm font-semibold text-[#171c1f]">
+          City
+          <input name="city" type="text" required autocomplete="address-level2" class="rounded border border-[#c2c6d1] px-3 py-2.5 font-normal" placeholder="Mumbai, Navi Mumbai or Thane">
+        </label>
+        <label class="flex flex-col gap-1 text-sm font-semibold text-[#171c1f]">
+          State
+          <input name="state" type="text" required autocomplete="address-level1" value="Maharashtra" class="rounded border border-[#c2c6d1] px-3 py-2.5 font-normal">
+        </label>
+        <label class="flex flex-col gap-1 text-sm font-semibold text-[#171c1f] sm:col-span-2">
+          Delivery address
+          <textarea name="address" required rows="3" autocomplete="street-address" class="rounded border border-[#c2c6d1] px-3 py-2.5 font-normal"></textarea>
+        </label>
+        <label class="flex items-start gap-3 rounded-lg border border-[#dce6ee] bg-[#f6fafd] p-4 sm:col-span-2">
+          <input name="instant" type="checkbox" class="mt-1">
+          <span>
+            <span class="block text-sm font-semibold text-[#003562]">Request Quick Delivery consideration</span>
+            <span class="mt-1 block text-xs leading-5 text-[#424750]">This is a request only. Exact PIN coverage, stock and delivery timing must be confirmed by the AquaSoft team.</span>
+          </span>
+        </label>
+        <div class="sm:col-span-2">
+          <p class="text-sm font-semibold text-[#171c1f]">Payment method</p>
+          <div class="mt-2 grid gap-2">
+            <label class="flex items-center gap-2 rounded border border-[#c2c6d1] p-3 text-sm">
+              <input type="radio" name="payment" value="Team-confirmed payment" checked>
+              Confirm payment and invoice directly with AquaSoft
+            </label>
+            <label class="flex items-center gap-2 rounded border border-[#dce6ee] p-3 text-sm text-[#727781]">
+              <input type="radio" name="payment" value="Online payment" disabled>
+              Online payment — gateway credentials are not configured
+            </label>
+          </div>
+        </div>
+        <div class="flex flex-col gap-3 border-t border-[#dce6ee] pt-4 sm:col-span-2">
+          <div class="flex items-center justify-between text-sm">
+            <span class="text-[#424750]">Cart total</span>
+            <strong id="quick-checkout-total" class="text-lg text-[#003562]">₹0</strong>
+          </div>
+          <p class="text-xs leading-5 text-[#424750]">Delivery charges: confirm with the team. No delivery charge or estimated timing is guaranteed on this page.</p>
+          <button type="submit" class="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-[#0e766a] px-5 py-3 font-semibold text-white hover:opacity-90">
+            <span class="material-symbols-outlined" aria-hidden="true">chat</span>
+            Send Order Enquiry on WhatsApp
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="account-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/50 p-4" role="dialog" aria-modal="true" aria-labelledby="account-modal-title">
+    <div class="w-full max-w-md rounded-lg border border-[#c2c6d1] bg-white p-6 shadow-xl">
+      <div class="mb-4 flex items-center justify-between">
+        <h2 id="account-modal-title" class="text-xl font-semibold text-[#003562]">My Account / Sign In</h2>
+        <button id="account-modal-close" type="button" aria-label="Close sign-in dialog" class="text-[#424750] hover:text-[#003562]">
+          <span class="material-symbols-outlined" aria-hidden="true">close</span>
+        </button>
+      </div>
+      <form id="account-sign-in-form" class="flex flex-col gap-4">
+        <label class="flex flex-col gap-1">
+          <span class="text-sm text-[#171c1f]">Email or Mobile Number</span>
+          <input type="text" required placeholder="you@example.com" class="rounded border border-[#c2c6d1] px-3.5 py-2 text-[#171c1f]">
+        </label>
+        <label class="flex flex-col gap-1">
+          <span class="text-sm text-[#171c1f]">Password</span>
+          <input type="password" required placeholder="••••••••" class="rounded border border-[#c2c6d1] px-3.5 py-2 text-[#171c1f]">
+        </label>
+        <button type="submit" class="w-full rounded bg-[#00a3e0] py-2.5 font-semibold text-[#072a4a] transition-colors hover:bg-[#52c6ee]">Sign In</button>
+      </form>
+      <div class="mt-3 grid gap-1 border-t border-[#c2c6d1]/60 pt-3">
+        <button type="button" onclick="closeAccountModal()" class="inline-flex items-center gap-2 rounded px-3 py-2 text-sm font-semibold text-[#003562] hover:bg-[#e3f3ff]">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">person</span>
+          My Profile
+        </button>
+        <a href="../my_orders_aquasoft_enterprises/code.html" class="inline-flex items-center gap-2 rounded px-3 py-2 text-sm font-semibold text-[#003562] hover:bg-[#e3f3ff]">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">receipt_long</span>
+          My Orders
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    let quickCatalog = [];
+
+    function extractExistingCatalog(html) {
+      const marker = "const PRODUCTS = ";
+      const start = html.indexOf(marker);
+      if (start === -1) throw new Error("Catalog data was not found");
+      const arrayStart = html.indexOf("[", start + marker.length);
+      let depth = 0;
+      let quote = "";
+      let escaped = false;
+      for (let i = arrayStart; i < html.length; i += 1) {
+        const char = html[i];
+        if (quote) {
+          if (escaped) {
+            escaped = false;
+          } else if (char === "\\") {
+            escaped = true;
+          } else if (char === quote) {
+            quote = "";
+          }
+          continue;
+        }
+        if (char === '"' || char === "'" || char === "`") {
+          quote = char;
+        } else if (char === "[") {
+          depth += 1;
+        } else if (char === "]") {
+          depth -= 1;
+          if (depth === 0) {
+            return new Function("return " + html.slice(arrayStart, i + 1))();
+          }
+        }
+      }
+      throw new Error("Catalog data could not be parsed");
+    }
+
+    function getQuickCart() {
+      try {
+        const parsed = JSON.parse(localStorage.getItem("aquasoft_cart") || "[]");
+        return Array.isArray(parsed) ? parsed : [];
+      } catch (error) {
+        return [];
+      }
+    }
+
+    function saveQuickCart(cart) {
+      try {
+        localStorage.setItem("aquasoft_cart", JSON.stringify(cart));
+      } catch (error) {}
+      updateQuickCartBadge();
+    }
+
+    function updateQuickCartBadge() {
+      const count = getQuickCart().reduce((sum, item) => sum + Number(item.qty || 0), 0);
+      document.querySelectorAll("[data-cart-count]").forEach(element => {
+        element.textContent = String(count);
+      });
+    }
+
+    function addQuickProduct(productId) {
+      const product = quickCatalog.find(item => item.id === productId);
+      if (!product) return;
+      const cart = getQuickCart();
+      const existing = cart.find(item => item.id === productId);
+      if (existing) {
+        existing.qty = Number(existing.qty || 0) + 1;
+      } else {
+        cart.push({
+          id: product.id,
+          name: product.name,
+          price: product.price,
+          mrp: product.mrp,
+          image: product.image,
+          categoryLabel: product.categoryLabel,
+          qty: 1
+        });
+      }
+      saveQuickCart(cart);
+      showQuickToast(product.name + " added to cart");
+    }
+
+    function showQuickToast(message) {
+      const toast = document.getElementById("toast");
+      document.getElementById("toast-msg").textContent = message;
+      toast.classList.remove("hidden");
+      toast.classList.add("flex");
+      clearTimeout(window._quickDeliveryToastTimer);
+      window._quickDeliveryToastTimer = setTimeout(() => {
+        toast.classList.add("hidden");
+        toast.classList.remove("flex");
+      }, 2500);
+    }
+
+    function renderQuickProducts() {
+      const grid = document.getElementById("quick-product-grid");
+      const products = quickCatalog;
+
+      grid.innerHTML = products.length ? products.map(product => `
+        <article class="flex h-full flex-col overflow-hidden rounded-xl border border-[#dce6ee] bg-white shadow-sm transition-shadow hover:shadow-md">
+          <div class="relative bg-[#f6fafd] p-3">
+            <a href="../product_details_aquasoft_enterprises/code.html?source=quick&id=${encodeURIComponent(product.id)}" class="block">
+              <img src="${product.image}" alt="${product.name}" class="h-44 w-full object-contain">
+            </a>
+            <div class="absolute right-3 top-3">
+              ${AquaSoftWishlist.markup(product, true)}
+            </div>
+          </div>
+          <div class="flex flex-1 flex-col p-4">
+            <p class="text-xs font-semibold uppercase tracking-wide text-[#00658a]">${product.categoryLabel}</p>
+            <a href="../product_details_aquasoft_enterprises/code.html?source=quick&id=${encodeURIComponent(product.id)}" class="mt-2 text-base font-semibold leading-6 text-[#171c1f] hover:text-[#00658a]">${product.name}</a>
+            <p class="mt-2 text-sm leading-6 text-[#424750]">${product.subcategory}</p>
+            <div class="mt-auto pt-4">
+              <div class="flex items-baseline gap-2">
+                <span class="text-xl font-bold text-[#003562]">₹${product.price.toLocaleString("en-IN")}</span>
+                <span class="text-sm text-[#424750] line-through">₹${product.mrp.toLocaleString("en-IN")}</span>
+              </div>
+              <div class="mt-3 flex items-center gap-1.5 sm:gap-2">
+                <button type="button" onclick="addQuickProduct('${product.id}')" class="h-9 max-w-[125px] flex-[1.35] inline-flex items-center justify-center gap-1 rounded-md bg-[#00658A] px-2 py-1.5 text-xs font-semibold text-white hover:bg-[#003562] transition-colors cursor-pointer whitespace-nowrap">
+                  <span class="material-symbols-outlined text-[15px]" aria-hidden="true">add_shopping_cart</span>
+                  Add to Cart
+                </button>
+                <a href="../product_details_aquasoft_enterprises/code.html?source=quick&id=${encodeURIComponent(product.id)}" class="h-9 max-w-[105px] flex-1 inline-flex items-center justify-center rounded-md border border-[#003562] bg-white px-2 py-1.5 text-xs font-semibold text-[#003562] hover:bg-[#e3f3ff] whitespace-nowrap">View Details</a>
+              </div>
+            </div>
+          </div>
+        </article>
+      `).join("") : `
+        <div class="col-span-full rounded-xl border border-[#dce6ee] bg-white p-8 text-center">
+          <p class="font-semibold text-[#003562]">No catalog products are currently available.</p>
+        </div>`;
+    }
+
+    async function loadQuickCatalog() {
+      try {
+        const response = await fetch("../shop_all_aquasoft_enterprises/code.html");
+        if (!response.ok) throw new Error("Catalog page could not be loaded");
+        quickCatalog = extractExistingCatalog(await response.text());
+        renderQuickProducts();
+      } catch (error) {
+        document.getElementById("quick-product-grid").innerHTML = `
+          <div class="col-span-full rounded-xl border border-[#dce6ee] bg-white p-8 text-center">
+            <p class="font-semibold text-[#003562]">Catalog products could not be loaded.</p>
+            <p class="mt-2 text-sm text-[#424750]">Open the Shop All page or refresh to retry.</p>
+            <a href="../shop_all_aquasoft_enterprises/code.html" class="mt-4 inline-flex rounded-lg bg-[#003562] px-4 py-2 text-sm font-semibold text-white">Open Shop All</a>
+          </div>`;
+      }
+      updateQuickCartBadge();
+    }
+
+    document.getElementById("header-search-form").addEventListener("submit", (event) => {
+      event.preventDefault();
+      const query = document.getElementById("header-search-input").value.trim();
+      window.location.href = "../shop_all_aquasoft_enterprises/code.html" + (query ? "?q=" + encodeURIComponent(query) : "");
+    });
+
+    const accountModal = document.getElementById("account-modal");
+    document.getElementById("account-button").addEventListener("click", () => {
+      accountModal.classList.remove("hidden");
+      accountModal.classList.add("flex");
+    });
+    document.getElementById("account-modal-close").addEventListener("click", () => {
+      accountModal.classList.add("hidden");
+      accountModal.classList.remove("flex");
+    });
+    document.getElementById("account-sign-in-form").addEventListener("submit", (event) => {
+      event.preventDefault();
+      accountModal.classList.add("hidden");
+      accountModal.classList.remove("flex");
+      const toast = document.getElementById("toast");
+      document.getElementById("toast-msg").textContent = "Signed in to AquaSoft account";
+      toast.classList.remove("hidden");
+      toast.classList.add("flex");
+      clearTimeout(window._quickDeliveryToastTimer);
+      window._quickDeliveryToastTimer = setTimeout(() => {
+        toast.classList.add("hidden");
+        toast.classList.remove("flex");
+      }, 2500);
+    });
+
+    const quickCheckoutModal = document.getElementById("quick-checkout-modal");
+
+    function openQuickCheckout() {
+      const cart = getQuickCart();
+      if (!cart.length) {
+        showQuickToast("Your cart is empty");
+        document.getElementById("quick-products").scrollIntoView({ behavior: "smooth" });
+        return;
+      }
+      const total = cart.reduce((sum, item) => sum + Number(item.price || 0) * Number(item.qty || 0), 0);
+      document.getElementById("quick-checkout-total").textContent = "₹" + total.toLocaleString("en-IN");
+      quickCheckoutModal.classList.remove("hidden");
+      quickCheckoutModal.classList.add("flex");
+      document.querySelector('#quick-checkout-form input[name="name"]').focus();
+    }
+
+    document.getElementById("quick-checkout-close").addEventListener("click", () => {
+      quickCheckoutModal.classList.add("hidden");
+      quickCheckoutModal.classList.remove("flex");
+    });
+    quickCheckoutModal.addEventListener("click", (event) => {
+      if (event.target === quickCheckoutModal) {
+        quickCheckoutModal.classList.add("hidden");
+        quickCheckoutModal.classList.remove("flex");
+      }
+    });
+
+    document.getElementById("quick-checkout-form").addEventListener("submit", (event) => {
+      event.preventDefault();
+      const cart = getQuickCart();
+      if (!cart.length) {
+        showQuickToast("Your cart is empty");
+        return;
+      }
+      const form = new FormData(event.currentTarget);
+      const pin = String(form.get("pin") || "").trim();
+      const city = String(form.get("city") || "").trim().toLowerCase();
+      const allowedCities = ["mumbai", "navi mumbai", "thane"];
+      if (!/^[0-9]{6}$/.test(pin)) {
+        showQuickToast("Enter a valid 6-digit PIN code");
+        return;
+      }
+      if (!allowedCities.includes(city)) {
+        showQuickToast("Quick Delivery is unavailable outside Mumbai, Navi Mumbai and Thane");
+        return;
+      }
+      const total = cart.reduce((sum, item) => sum + Number(item.price || 0) * Number(item.qty || 0), 0);
+      const lines = cart.map(item =>
+        "• " + item.name + " × " + item.qty + " = ₹" + (Number(item.price || 0) * Number(item.qty || 0)).toLocaleString("en-IN")
+      );
+      const message = [
+        "Hello AquaSoft Enterprises, I would like to request a Quick Delivery product enquiry:",
+        "",
+        ...lines,
+        "",
+        "Subtotal: ₹" + total.toLocaleString("en-IN"),
+        "Delivery charges: To be confirmed",
+        "Customer: " + form.get("name"),
+        "Contact: " + form.get("phone"),
+        "PIN code: " + form.get("pin"),
+        "Area: " + form.get("area"),
+        "City: " + form.get("city"),
+        "State: " + form.get("state"),
+        "Address: " + form.get("address"),
+        "Quick Delivery request: " + (form.get("instant") ? "Yes" : "No"),
+        "Payment preference: " + form.get("payment")
+      ].join("\n");
+
+      window.open("https://wa.me/919653276353?text=" + encodeURIComponent(message), "_blank", "noopener");
+      showQuickToast("Enquiry prepared. The team must confirm availability and delivery.");
+    });
+
+    loadQuickCatalog();
+  </script>
+</body>
+</html>
