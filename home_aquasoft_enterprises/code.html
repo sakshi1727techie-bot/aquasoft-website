@@ -200,7 +200,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         width: 100%;
         height: auto;
         aspect-ratio: 8 / 3;
-        border-radius: 18px;
+        overflow: hidden;
+        border-radius: 18px !important;
       }
 
       #hero-track {
@@ -212,6 +213,9 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       #hero-track .hero-slide {
         flex: 0 0 100%;
         height: 100%;
+        aspect-ratio: 8 / 3;
+        overflow: hidden;
+        border-radius: 18px !important;
       }
 
       #hero-track .hero-slide:nth-child(n + 3) {
@@ -223,6 +227,9 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         display: block;
         width: 100%;
         height: 100%;
+        aspect-ratio: 8 / 3;
+        overflow: hidden;
+        border-radius: 18px !important;
       }
 
       #hero-track .hero-slide img {
@@ -332,7 +339,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
   <link rel="stylesheet" href="../shared-navigation.css">
   <link rel="stylesheet" href="home-promotion.css">
   <script src="../shared-header.js" defer></script>
-  <script src="../shared-wishlist.js"></script>
+  <script src="../shared-wishlist.js?v=20261215"></script>
 </head>
 <body class="bg-light-surface text-light-on-surface font-body min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
 
