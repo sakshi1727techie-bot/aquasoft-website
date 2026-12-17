@@ -159,9 +159,495 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;family=Source+Code+Pro:wght@500&amp;family=Wix+Madefor+Display:wght@600;700&amp;display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
   <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+  <style>
+    @media (max-width: 767px) {
+      #catalog-sort-control {
+        display: none !important;
+      }
+
+      #shop-main {
+        padding-top: 8px !important;
+      }
+
+      #catalog-title-row {
+        display: none !important;
+      }
+
+      #mobile-discover-heading {
+        display: block;
+        margin: 0 0 10px;
+        color: #003562;
+        font-family: "Wix Madefor Display", sans-serif;
+        font-size: 20px;
+        font-weight: 700;
+        line-height: 1.3;
+      }
+
+      #mobile-catalog-filter-shell {
+        margin-bottom: 6px;
+      }
+
+      #mobile-catalog-filters {
+        display: flex;
+        gap: 9px;
+        overflow-x: auto;
+        padding: 2px 0 3px;
+        scrollbar-width: none;
+        -webkit-overflow-scrolling: touch;
+        overscroll-behavior-inline: contain;
+      }
+
+      #mobile-catalog-filters::-webkit-scrollbar {
+        display: none;
+      }
+
+      .mobile-filter-control {
+        flex: 0 0 auto;
+        display: inline-flex;
+        min-height: 38px;
+        align-items: center;
+        justify-content: space-between;
+        gap: 9px;
+        white-space: nowrap;
+        padding: 0 13px;
+        border: 1px solid #d5dce2;
+        border-radius: 10px;
+        background: #fff;
+        color: #243d57;
+        font-family: "Instrument Sans", sans-serif;
+        font-size: 12px;
+        font-weight: 600;
+        cursor: pointer;
+      }
+
+      .mobile-filter-control .material-symbols-outlined {
+        font-size: 18px;
+      }
+
+      .mobile-filter-control[aria-expanded="true"],
+      .mobile-filter-control[data-active="true"],
+      .mobile-price-chip[aria-pressed="true"] {
+        border-color: #00658a;
+        background: #e3f3ff;
+        color: #003562;
+      }
+
+      .mobile-price-label {
+        display: none;
+      }
+
+      .mobile-price-chip {
+        flex: 0 0 auto;
+        min-height: 38px;
+        padding: 0 12px;
+        border: 1px solid #d5dce2;
+        border-radius: 10px;
+        background: #fff;
+        color: #243d57;
+        font-family: "Instrument Sans", sans-serif;
+        font-size: 12px;
+        font-weight: 500;
+        line-height: 1.2;
+        white-space: nowrap;
+        cursor: pointer;
+      }
+
+      .mobile-filter-options {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px;
+        margin-top: 3px;
+        padding: 10px;
+        border: 1px solid #dce5ec;
+        border-radius: 12px;
+        background: #fff;
+        box-shadow: 0 4px 14px rgba(7, 42, 74, 0.08);
+      }
+
+      .mobile-filter-option {
+        min-width: 0;
+        min-height: 38px;
+        padding: 8px 10px;
+        border: 1px solid #d5dce2;
+        border-radius: 9px;
+        background: #f8fbfd;
+        color: #243d57;
+        font-family: "Instrument Sans", sans-serif;
+        font-size: 12px;
+        font-weight: 500;
+        line-height: 1.25;
+        text-align: left;
+        cursor: pointer;
+      }
+
+      .mobile-filter-option[aria-pressed="true"] {
+        border-color: #00658a;
+        background: #e3f3ff;
+        color: #003562;
+        font-weight: 700;
+      }
+
+      #catalog-sidebar {
+        display: none !important;
+      }
+
+      #shop-grid.shop-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        align-items: stretch;
+        gap: 6px;
+        padding: 4px;
+        border-radius: 14px;
+        background: #edf1f4;
+      }
+
+      .shop-grid-column {
+        display: flex;
+        min-width: 0;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 6px;
+      }
+
+      .shop-grid-column:nth-child(2) {
+        padding-top: 6px;
+      }
+
+      #shop-grid .shop-product-card {
+        position: relative;
+        min-width: 0;
+        height: auto !important;
+        justify-content: flex-start;
+        gap: 5px;
+        padding: 7px !important;
+        border-color: transparent;
+        border-radius: 12px;
+        background: #fff;
+        box-shadow: 0 1px 3px rgba(7, 42, 74, 0.08);
+      }
+
+      #shop-grid .shop-product-content {
+        min-width: 0;
+        gap: 5px !important;
+      }
+
+      #shop-grid .shop-product-meta {
+        position: absolute;
+        top: 7px;
+        right: 7px;
+        z-index: 3;
+        min-width: 0;
+        min-height: 0;
+        gap: 5px;
+      }
+
+      .shop-product-meta > .shop-product-discount-badge {
+        display: none;
+      }
+
+      #shop-grid .shop-product-image-wrap {
+        position: relative;
+        min-width: 0;
+      }
+
+      .shop-product-image-link {
+        display: flex;
+        min-width: 0;
+        align-items: center;
+        justify-content: center;
+        padding: 3px !important;
+        border-radius: 9px;
+        background: #f1f4f6;
+      }
+
+      #shop-grid .shop-product-image {
+        width: 100%;
+        height: 86px;
+        object-fit: contain;
+      }
+
+      #shop-grid .shop-product-card[data-product-category="home-purifiers"] .shop-product-image {
+        height: 98px;
+      }
+
+      #shop-grid .shop-product-card[data-product-category="commercial-ro"] .shop-product-image {
+        height: 84px;
+      }
+
+      #shop-grid .shop-product-card[data-product-category="filters-parts"] .shop-product-image {
+        height: 74px;
+      }
+
+      #shop-grid .shop-product-card[data-product-category="water-treatment"] .shop-product-image {
+        height: 92px;
+      }
+
+      #shop-grid .shop-product-card[data-product-category="accessories"] .shop-product-image {
+        height: 76px;
+      }
+
+      .shop-mobile-cart-button {
+        position: absolute;
+        right: 5px;
+        bottom: 5px;
+        display: inline-flex;
+        width: 30px;
+        height: 30px;
+        align-items: center;
+        justify-content: center;
+        border: 0;
+        border-radius: 50%;
+        background: #00a3e0;
+        color: #fff;
+        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.16);
+        cursor: pointer;
+      }
+
+      #shop-grid .shop-mobile-cart-button {
+        display: inline-flex;
+      }
+
+      .shop-mobile-cart-button .material-symbols-outlined {
+        font-size: 20px;
+      }
+
+      .shop-product-meta [data-wishlist-id] {
+        width: 26px;
+        height: 26px;
+      }
+
+      .shop-product-meta [data-wishlist-id] .material-symbols-outlined {
+        font-size: 16px;
+      }
+
+      #shop-grid .shop-product-name {
+        min-width: 0;
+        display: -webkit-box;
+        overflow: hidden;
+        overflow-wrap: anywhere;
+        -webkit-box-orient: vertical;
+        -webkit-line-clamp: 1;
+        font-size: 12px;
+        line-height: 1.25;
+      }
+
+      #shop-grid .shop-product-rating {
+        gap: 2px;
+        font-size: 10px;
+        line-height: 12px;
+      }
+
+      #shop-grid .shop-product-rating .material-symbols-outlined {
+        width: 12px;
+        height: 12px;
+        font-size: 12px;
+      }
+
+      .shop-product-rating .shop-review-count {
+        display: none;
+      }
+
+      #shop-grid .shop-product-footer {
+        gap: 4px !important;
+        padding-top: 4px !important;
+      }
+
+      #shop-grid .shop-product-price {
+        flex-wrap: nowrap;
+        align-items: baseline;
+        gap: 3px !important;
+        white-space: nowrap;
+      }
+
+      #shop-grid .shop-product-mobile-discount {
+        display: inline;
+        color: #cc0c39;
+        font-size: 10px;
+        font-weight: 500;
+      }
+
+      #shop-grid .shop-product-price-current {
+        font-size: 15px;
+        line-height: 1.15;
+      }
+
+      #shop-grid .shop-product-price-original {
+        font-size: 10px;
+      }
+
+      #shop-grid .shop-product-actions {
+        justify-content: flex-start;
+        gap: 0 !important;
+      }
+
+      #shop-grid .shop-product-actions > button,
+      #shop-grid .shop-product-actions > a {
+        min-width: 0;
+        text-align: center;
+      }
+
+      #shop-grid .shop-product-actions > button {
+        display: none;
+      }
+
+      #shop-grid .shop-product-actions > a {
+        padding: 3px 0 !important;
+        border: 0;
+        font-size: 10px;
+        line-height: 1.2;
+        text-align: left;
+      }
+
+      .shop-product-subcategory {
+        display: none;
+      }
+
+      .shop-product-name {
+        display: -webkit-box;
+        overflow: hidden;
+        overflow-wrap: anywhere;
+        -webkit-box-orient: vertical;
+        -webkit-line-clamp: 2;
+        font-size: 13px;
+        line-height: 1.3;
+      }
+
+    }
+    @media (min-width: 768px) {
+      #shop-grid .shop-product-card {
+        position: relative;
+        justify-content: flex-start;
+        gap: 8px;
+        padding: 10px !important;
+        border-color: transparent;
+        border-radius: 12px;
+        background: #fff;
+        box-shadow: 0 1px 3px rgba(7, 42, 74, 0.08);
+      }
+
+      #shop-grid .shop-product-content {
+        gap: 8px !important;
+      }
+
+      #shop-grid .shop-product-meta {
+        position: absolute;
+        top: 8px;
+        right: 8px;
+        z-index: 3;
+      }
+
+      #shop-grid .shop-product-discount-badge,
+      #shop-grid .shop-product-subcategory,
+      #shop-grid .shop-review-count {
+        display: none;
+      }
+
+      #shop-grid .shop-product-image-wrap {
+        position: relative;
+      }
+
+      #shop-grid .shop-product-image-link {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 6px !important;
+        border-radius: 9px;
+        background: #f1f4f6;
+      }
+
+      #shop-grid .shop-product-image {
+        height: 160px;
+        object-fit: contain;
+      }
+
+      #shop-grid .shop-mobile-cart-button {
+        position: absolute;
+        right: 7px;
+        bottom: 7px;
+        display: inline-flex;
+        width: 36px;
+        height: 36px;
+        align-items: center;
+        justify-content: center;
+        border: 0;
+        border-radius: 50%;
+        background: #00a3e0;
+        color: #fff;
+        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.16);
+        cursor: pointer;
+      }
+
+      #shop-grid .shop-mobile-cart-button .material-symbols-outlined {
+        font-size: 24px;
+      }
+
+      #shop-grid .shop-product-name {
+        display: -webkit-box;
+        overflow: hidden;
+        -webkit-box-orient: vertical;
+        -webkit-line-clamp: 1;
+      }
+
+      #shop-grid .shop-product-rating {
+        gap: 3px;
+        font-size: 13px;
+        line-height: 16px;
+      }
+
+      #shop-grid .shop-product-rating .material-symbols-outlined {
+        width: 15px;
+        height: 15px;
+        font-size: 15px;
+      }
+
+      #shop-grid .shop-product-footer {
+        gap: 6px !important;
+        padding-top: 6px !important;
+      }
+
+      #shop-grid .shop-product-price {
+        flex-wrap: nowrap;
+        align-items: baseline;
+        gap: 5px !important;
+        white-space: nowrap;
+      }
+
+      #shop-grid .shop-product-mobile-discount {
+        display: inline;
+        color: #cc0c39;
+        font-size: 13px;
+        font-weight: 500;
+      }
+
+      #shop-grid .shop-product-price-current {
+        font-size: 19px;
+        line-height: 1.15;
+      }
+
+      #shop-grid .shop-product-price-original {
+        font-size: 12px;
+      }
+
+      #shop-grid .shop-product-actions {
+        justify-content: flex-start;
+        gap: 0 !important;
+      }
+
+      #shop-grid .shop-product-actions > button {
+        display: none;
+      }
+
+      #shop-grid .shop-product-actions > a {
+        padding: 4px 0 !important;
+        border: 0;
+        font-size: 13px;
+        line-height: 1.2;
+        text-align: left;
+      }
+    }
+  </style>
   <link rel="stylesheet" href="../shared-navigation.css">
   <link rel="stylesheet" href="catalog-sidebar.css">
-  <script src="../shared-header.js" defer></script>
+  <script src="../shared-header.js?v=20261217" defer></script>
   <script src="../shared-wishlist.js?v=20261215"></script>
 </head>
 <body class="bg-light-surface text-light-on-surface font-body min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
@@ -283,9 +769,9 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     </div>
   </header>
 
-  <main class="flex-1 max-w-[1360px] w-full mx-auto px-4 lg:px-6 py-6">
+  <main id="shop-main" class="flex-1 max-w-[1360px] w-full mx-auto px-4 lg:px-6 py-6">
     <!-- Breadcrumb & Title -->
-    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-6">
+    <div id="catalog-title-row" class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-6">
       <div>
         <nav class="text-body-sm text-light-on-surface-variant mb-1 flex items-center gap-1.5">
           <a href="../home_aquasoft_enterprises/code.html" class="hover:text-light-secondary">Home</a>
@@ -302,6 +788,30 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           <option value="price-desc">Price: High to Low</option>
           <option value="newest">Newest Arrivals</option>
         </select>
+      </div>
+    </div>
+
+    <h2 id="mobile-discover-heading" class="hidden">Discover Products for You</h2>
+
+    <div id="mobile-catalog-filter-shell" class="lg:hidden">
+      <div id="mobile-catalog-filters" role="group" aria-label="Product filters">
+        <button id="mobile-category-control" type="button" class="mobile-filter-control" aria-expanded="false" aria-controls="mobile-category-options" data-active="false">
+          <span>Category</span>
+          <span class="material-symbols-outlined" aria-hidden="true">expand_more</span>
+        </button>
+        <span class="mobile-price-label">Price</span>
+        <button type="button" class="mobile-price-chip" data-mobile-price="all" aria-pressed="true">Any Price</button>
+        <button type="button" class="mobile-price-chip" data-mobile-price="0-2500" aria-pressed="false">Under ₹2,500</button>
+        <button type="button" class="mobile-price-chip" data-mobile-price="2500-20000" aria-pressed="false">₹2,500 – ₹20,000</button>
+        <button type="button" class="mobile-price-chip" data-mobile-price="20000-100000" aria-pressed="false">Above ₹20,000</button>
+      </div>
+      <div id="mobile-category-options" class="mobile-filter-options hidden" role="group" aria-label="Category options">
+        <button type="button" class="mobile-filter-option" data-mobile-category="all" aria-pressed="true">All / Clear</button>
+        <button type="button" class="mobile-filter-option" data-mobile-category="home-purifiers" aria-pressed="false">Home Purifiers</button>
+        <button type="button" class="mobile-filter-option" data-mobile-category="commercial-ro" aria-pressed="false">Commercial RO</button>
+        <button type="button" class="mobile-filter-option" data-mobile-category="filters-parts" aria-pressed="false">Filters &amp; Parts</button>
+        <button type="button" class="mobile-filter-option" data-mobile-category="water-treatment" aria-pressed="false">Water Treatment</button>
+        <button type="button" class="mobile-filter-option" data-mobile-category="accessories" aria-pressed="false">Accessories</button>
       </div>
     </div>
 
@@ -350,7 +860,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
       <!-- Product Grid + Pagination -->
       <section id="catalog-products" class="lg:col-span-9 flex flex-col gap-6">
-        <div id="shop-grid" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-4 items-stretch"></div>
+        <div id="shop-grid" class="shop-grid grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-4 items-stretch"></div>
         <div id="pagination" class="flex items-center justify-center gap-2 pt-2"></div>
       </section>
     </div>
@@ -389,7 +899,17 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       { id: "as-sc-vessel", name: "AquaSoft Sand & Carbon Filter Vessel", category: "water-treatment", categoryLabel: "Water Treatment", subcategory: "Sand & Carbon Filters", price: 18500, mrp: 22000, rating: 4.7, reviews: 37, image: "../home_aquasoft_enterprises/images/Water%20Treatment8.jpg", newest: 12 },
       { id: "as-tds-01", name: "AquaSoft Digital TDS & EC Meter", category: "accessories", categoryLabel: "Accessories", subcategory: "TDS Meters", price: 499, mrp: 799, rating: 4.7, reviews: 312, image: "../home_aquasoft_enterprises/images/Accessories1.webp", newest: 13 },
       { id: "as-fct-ss", name: "AquaSoft SS-304 Gooseneck RO Faucet", category: "accessories", categoryLabel: "Accessories", subcategory: "Faucets", price: 699, mrp: 999, rating: 4.6, reviews: 115, image: "../home_aquasoft_enterprises/images/Accessories4.jpg", newest: 14 },
-      { id: "as-pipe-kit", name: "AquaSoft 1/4\" RO Tubing & Connectors", category: "accessories", categoryLabel: "Accessories", subcategory: "Pipes & Connectors", price: 449, mrp: 650, rating: 4.5, reviews: 79, image: "../home_aquasoft_enterprises/images/Accessories8.jpg", newest: 15 }
+      { id: "as-pipe-kit", name: "AquaSoft 1/4\" RO Tubing & Connectors", category: "accessories", categoryLabel: "Accessories", subcategory: "Pipes & Connectors", price: 449, mrp: 650, rating: 4.5, reviews: 79, image: "../home_aquasoft_enterprises/images/Accessories8.jpg", newest: 15 },
+      { id: "as-tank-12", name: "AquaSoft 12L Food-Grade Storage Tank", category: "home-purifiers", categoryLabel: "Home Purifiers", subcategory: "RO Purifier Parts", price: 2499, mrp: 2999, rating: 4.6, reviews: 64, image: "../home_aquasoft_enterprises/images/Home%20Purifiers2.jpg", newest: 16 },
+      { id: "as-ro-hot", name: "AquaSoft Hot & Cold RO Purifier", category: "home-purifiers", categoryLabel: "Home Purifiers", subcategory: "RO Water Purifiers", price: 18999, mrp: 22900, rating: 4.7, reviews: 73, image: "../home_aquasoft_enterprises/images/water-purifier-2.jpg", newest: 17 },
+      { id: "as-com-steel", name: "AquaSoft SS Commercial RO Skid", category: "commercial-ro", categoryLabel: "Commercial RO", subcategory: "25 LPH RO Plants", price: 31500, mrp: 37000, rating: 4.7, reviews: 38, image: "../home_aquasoft_enterprises/images/Commercial%20RO5.webp", newest: 18 },
+      { id: "as-com-dual", name: "AquaSoft Dual Membrane RO Plant", category: "commercial-ro", categoryLabel: "Commercial RO", subcategory: "100 LPH RO Plants", price: 72500, mrp: 85000, rating: 4.8, reviews: 26, image: "../home_aquasoft_enterprises/images/Commercial%20RO9.webp", newest: 19 },
+      { id: "as-sediment-kit", name: "AquaSoft Sediment Filter Cartridge", category: "filters-parts", categoryLabel: "Filters & Parts", subcategory: "Filter Cartridges", price: 399, mrp: 650, rating: 4.6, reviews: 96, image: "../home_aquasoft_enterprises/images/Filters%20%26%20Parts8.webp", newest: 20 },
+      { id: "as-carbon-kit", name: "AquaSoft Granular Carbon Cartridge", category: "filters-parts", categoryLabel: "Filters & Parts", subcategory: "Filter Cartridges", price: 549, mrp: 850, rating: 4.7, reviews: 105, image: "../home_aquasoft_enterprises/images/Filters%20%26%20Parts10.webp", newest: 21 },
+      { id: "as-iron-removal", name: "AquaSoft Iron Removal Filter", category: "water-treatment", categoryLabel: "Water Treatment", subcategory: "Water Treatment Filters", price: 21900, mrp: 26000, rating: 4.7, reviews: 31, image: "../home_aquasoft_enterprises/images/water-treatment-1.jpg", newest: 22 },
+      { id: "as-pressure-tank", name: "AquaSoft FRP Pressure Vessel", category: "water-treatment", categoryLabel: "Water Treatment", subcategory: "Pressure & Storage", price: 14500, mrp: 17500, rating: 4.6, reviews: 45, image: "../home_aquasoft_enterprises/images/water-softener.jpg", newest: 23 },
+      { id: "as-psu-24", name: "AquaSoft 24V RO SMPS Adapter", category: "accessories", categoryLabel: "Accessories", subcategory: "Adapters & Electronics", price: 899, mrp: 1299, rating: 4.6, reviews: 128, image: "../home_aquasoft_enterprises/images/accessories-1.jpg", newest: 24 },
+      { id: "as-pressure-gauge", name: "AquaSoft RO Pressure Gauge", category: "accessories", categoryLabel: "Accessories", subcategory: "Meters & Gauges", price: 349, mrp: 599, rating: 4.5, reviews: 88, image: "../home_aquasoft_enterprises/images/accessories-2.jpg", newest: 25 }
     ];
 
     let state = { category: "all", price: "all", sort: "featured", q: "", page: 1, perPage: 9 };
@@ -483,8 +1003,42 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       t.classList.remove("hidden"); clearTimeout(window._tt); window._tt = setTimeout(() => t.classList.add("hidden"), 2500);
     }
 
+    function updateProductColumnLayout() {
+      const grid = document.getElementById("shop-grid");
+      const columns = [...grid.querySelectorAll(":scope > .shop-grid-column")];
+      if (window.matchMedia("(max-width: 767px)").matches) {
+        if (columns.length) return;
+        const cards = [...grid.querySelectorAll(":scope > .shop-product-card")];
+        if (!cards.length) return;
+        const leftColumn = document.createElement("div");
+        const rightColumn = document.createElement("div");
+        leftColumn.className = "shop-grid-column";
+        rightColumn.className = "shop-grid-column";
+        cards.forEach((card, index) => (index % 2 === 0 ? leftColumn : rightColumn).appendChild(card));
+        grid.append(leftColumn, rightColumn);
+        return;
+      }
+
+      if (columns.length !== 2) return;
+      const leftCards = [...columns[0].children];
+      const rightCards = [...columns[1].children];
+      const cards = [];
+      for (let index = 0; index < Math.max(leftCards.length, rightCards.length); index += 1) {
+        if (leftCards[index]) cards.push(leftCards[index]);
+        if (rightCards[index]) cards.push(rightCards[index]);
+      }
+      grid.replaceChildren(...cards);
+    }
+
     function applyFilters() {
       state.category = normalizeCategory(state.category);
+      document.querySelectorAll("[data-mobile-category]").forEach(button => {
+        button.setAttribute("aria-pressed", String(button.dataset.mobileCategory === state.category));
+      });
+      document.querySelectorAll("[data-mobile-price]").forEach(button => {
+        button.setAttribute("aria-pressed", String(button.dataset.mobilePrice === state.price));
+      });
+      document.getElementById("mobile-category-control").dataset.active = String(state.category !== "all");
       let list = PRODUCTS.filter(p => {
         if (state.category !== "all" && p.category !== state.category) return false;
         if (state.price !== "all") {
@@ -506,31 +1060,37 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       document.getElementById("shop-grid").innerHTML = slice.length ? slice.map(p => {
         const disc = Math.round(((p.mrp - p.price) / p.mrp) * 100);
         return `
-          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-light-surface-container-lowest border border-light-outline-variant/60 rounded-md p-4 flex flex-col justify-between gap-3 hover:shadow-md transition-shadow h-full">
-            <div class="flex flex-col gap-2.5">
-              <div class="flex items-center justify-between gap-2">
-                <span class="px-2 py-0.5 rounded-full bg-aqua-soft text-on-aqua-soft text-label-sm">${disc}% OFF</span>
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" data-product-category="${p.category}" class="shop-product-card bg-light-surface-container-lowest border border-light-outline-variant/60 rounded-md p-4 flex flex-col justify-between gap-3 hover:shadow-md transition-shadow h-full">
+            <div class="shop-product-content flex flex-col gap-2.5">
+              <div class="shop-product-meta flex items-center justify-between gap-2">
+                <span class="shop-product-discount-badge px-2 py-0.5 rounded-full bg-aqua-soft text-on-aqua-soft text-label-sm">${disc}% OFF</span>
                 <div class="flex items-center gap-2">
-                  <span class="text-body-sm text-light-on-surface-variant">${p.subcategory}</span>
+                  <span class="shop-product-subcategory text-body-sm text-light-on-surface-variant">${p.subcategory}</span>
                   ${AquaSoftWishlist.markup(p, true)}
                 </div>
               </div>
-              <a href="../product_details_aquasoft_enterprises/code.html?id=${p.id}" class="block bg-light-surface-container-low rounded p-3">
-                <img src="${p.image}" onerror="this.onerror=null;this.src='../image_335dfb.png/screen.png';" alt="${p.name}" class="w-full h-44 object-contain">
-              </a>
-              <a href="../product_details_aquasoft_enterprises/code.html?id=${p.id}" class="font-body text-title-md text-light-on-surface hover:text-light-secondary">${p.name}</a>
-              <div class="flex items-center gap-1 text-body-sm text-light-on-surface-variant">
+              <div class="shop-product-image-wrap">
+                <a href="../product_details_aquasoft_enterprises/code.html?id=${p.id}" class="shop-product-image-link block bg-light-surface-container-low rounded p-3">
+                  <img src="${p.image}" onerror="this.onerror=null;this.src='../image_335dfb.png/screen.png';" alt="${p.name}" class="shop-product-image w-full h-44 object-contain">
+                </a>
+                <button type="button" aria-label="Add ${p.name} to cart" onclick="addToCart('${p.id}')" class="shop-mobile-cart-button hidden">
+                  <span class="material-symbols-outlined" aria-hidden="true">add</span>
+                </button>
+              </div>
+              <a href="../product_details_aquasoft_enterprises/code.html?id=${p.id}" class="shop-product-name font-body text-title-md text-light-on-surface hover:text-light-secondary">${p.name}</a>
+              <div class="shop-product-rating flex items-center gap-1 text-body-sm text-light-on-surface-variant">
                 <span class="material-symbols-outlined text-[16px] text-warning" style="font-variation-settings:'FILL' 1">star</span>
                 <span class="font-semibold text-light-on-surface tabular-nums">${p.rating}</span>
-                <span>(${p.reviews} reviews)</span>
+                <span class="shop-review-count">(${p.reviews} reviews)</span>
               </div>
             </div>
-            <div class="flex flex-col gap-2.5 pt-2 border-t border-light-outline-variant/40">
-              <div class="flex items-baseline gap-2 tabular-nums">
-                <span class="font-headline text-headline-sm text-light-primary">₹${p.price.toLocaleString("en-IN")}</span>
-                <span class="text-body-sm text-light-on-surface-variant line-through">₹${p.mrp.toLocaleString("en-IN")}</span>
+            <div class="shop-product-footer flex flex-col gap-2.5 pt-2 border-t border-light-outline-variant/40">
+              <div class="shop-product-price flex items-baseline gap-2 tabular-nums">
+                <span class="shop-product-mobile-discount hidden">-${disc}%</span>
+                <span class="shop-product-price-current font-headline text-headline-sm text-light-primary">₹${p.price.toLocaleString("en-IN")}</span>
+                <span class="shop-product-price-original text-body-sm text-light-on-surface-variant line-through">₹${p.mrp.toLocaleString("en-IN")}</span>
               </div>
-              <div class="flex items-center gap-2">
+              <div class="shop-product-actions flex items-center gap-2">
                 <button type="button" onclick="addToCart('${p.id}')" class="flex-1 py-2 px-3 rounded bg-light-secondary text-light-on-secondary text-label-md hover:bg-light-primary transition-colors cursor-pointer">Add to Cart</button>
                 <a href="../product_details_aquasoft_enterprises/code.html?id=${p.id}" class="py-2 px-3 rounded border border-light-outline-variant text-light-primary text-label-md hover:bg-aqua-soft transition-colors">View Details</a>
               </div>
@@ -538,6 +1098,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           </article>
         `;
       }).join("") : `<div class="col-span-full bg-light-surface-container-lowest rounded-md p-10 text-center border border-light-outline-variant/60"><p class="text-title-md text-light-primary mb-2">No products available</p><p class="text-body-md text-light-on-surface-variant mb-4">${CATEGORY_LABELS[state.category]} does not have matching products right now.</p><button type="button" onclick="resetFilters()" class="px-5 py-2 rounded bg-light-secondary text-light-on-secondary text-label-md cursor-pointer">Reset Filters</button></div>`;
+      updateProductColumnLayout();
 
       let pagHtml = "";
       for (let i = 1; i <= totalPages; i++) {
@@ -545,6 +1106,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       }
       document.getElementById("pagination").innerHTML = pagHtml;
     }
+
+    window.addEventListener("resize", updateProductColumnLayout);
 
     function goPage(p) { state.page = p; applyFilters(); window.scrollTo({ top: 0, behavior: "smooth" }); }
     function resetFilters() {
@@ -572,6 +1135,52 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     syncCategoryUrl("replace");
 
     document.querySelectorAll('input[name="price-filter"]').forEach(r => r.addEventListener("change", (e) => { state.price = e.target.value; state.page = 1; applyFilters(); }));
+    function toggleMobileFilterOptions(controlId, optionsId) {
+      const control = document.getElementById(controlId);
+      const options = document.getElementById(optionsId);
+      const isExpanded = control.getAttribute("aria-expanded") === "true";
+      document.querySelectorAll("#mobile-category-control").forEach(button => {
+        button.setAttribute("aria-expanded", "false");
+        button.querySelector(".material-symbols-outlined").textContent = "expand_more";
+      });
+      document.getElementById("mobile-category-options").classList.add("hidden");
+      if (!isExpanded) {
+        control.setAttribute("aria-expanded", "true");
+        control.querySelector(".material-symbols-outlined").textContent = "expand_less";
+        options.classList.remove("hidden");
+      }
+    }
+
+    document.getElementById("mobile-category-control").addEventListener("click", () => {
+      toggleMobileFilterOptions("mobile-category-control", "mobile-category-options");
+    });
+
+    document.querySelectorAll("[data-mobile-price]").forEach(button => button.addEventListener("click", () => {
+      const radio = document.querySelector(`input[name="price-filter"][value="${button.dataset.mobilePrice}"]`);
+      if (radio) {
+        radio.checked = true;
+        radio.dispatchEvent(new Event("change", { bubbles: true }));
+      }
+    }));
+    document.querySelectorAll("[data-mobile-category]").forEach(button => button.addEventListener("click", () => {
+      const price = state.price;
+      const sort = state.sort;
+      const query = state.q;
+      state.category = button.dataset.mobileCategory;
+      state.page = 1;
+      syncCategoryRadio();
+      state.price = price;
+      state.sort = sort;
+      state.q = query;
+      document.querySelector(`input[name="price-filter"][value="${state.price}"]`).checked = true;
+      document.getElementById("sort-select").value = state.sort;
+      document.getElementById("header-search-input").value = state.q;
+      syncCategoryUrl("push");
+      applyFilters();
+      document.getElementById("mobile-category-options").classList.add("hidden");
+      document.getElementById("mobile-category-control").setAttribute("aria-expanded", "false");
+      document.querySelector("#mobile-category-control .material-symbols-outlined").textContent = "expand_more";
+    }));
     document.getElementById("sort-select").addEventListener("change", (e) => { state.sort = e.target.value; state.page = 1; syncCategoryUrl("replace"); applyFilters(); });
     document.getElementById("header-search-form").addEventListener("submit", (e) => { e.preventDefault(); state.q = document.getElementById("header-search-input").value.trim().toLowerCase(); state.page = 1; syncCategoryUrl("replace"); applyFilters(); });
     window.addEventListener("popstate", () => {

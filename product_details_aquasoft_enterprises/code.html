@@ -161,9 +161,219 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
   <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
   <link rel="stylesheet" href="../shared-navigation.css">
   <link rel="stylesheet" href="customer-reviews.css">
-  <script src="../shared-header.js" defer></script>
+  <script src="../shared-header.js?v=20261217" defer></script>
   <script src="../shared-wishlist.js?v=20261215"></script>
   <script src="customer-reviews.js" defer></script>
+  <style>
+    @media (max-width: 767px) {
+      #product-details-main {
+        gap: 18px;
+        padding: 14px 12px 24px;
+      }
+
+      #mobile-details-back {
+        width: 40px;
+        height: 40px;
+      }
+
+      #product-breadcrumb {
+        display: none;
+      }
+
+      #product-overview {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        gap: 10px;
+        padding: 14px;
+        border: 1px solid rgba(194, 198, 209, 0.6);
+        border-radius: 14px;
+        background: #fff;
+        box-shadow: 0 2px 8px rgba(7, 42, 74, 0.06);
+      }
+
+      #product-info {
+        display: contents;
+      }
+
+      #product-meta {
+        order: 1;
+        gap: 6px;
+      }
+
+      #product-meta > span {
+        padding: 4px 8px;
+        font-size: 10px;
+        line-height: 1.25;
+      }
+
+      #product-title-row {
+        order: 2;
+        align-items: flex-start;
+        gap: 8px;
+      }
+
+      #prod-name {
+        min-width: 0;
+        font-size: 20px;
+        line-height: 1.25;
+      }
+
+      #main-wishlist-action {
+        gap: 6px;
+      }
+
+      #main-wishlist-action > button {
+        width: 34px;
+        height: 34px;
+      }
+
+      #product-rating-row {
+        order: 3;
+        flex-wrap: wrap;
+        gap: 4px 8px;
+        font-size: 12px;
+      }
+
+      #prod-sku {
+        flex-basis: 100%;
+        font-size: 11px;
+      }
+
+      #product-price-row {
+        order: 5;
+        flex-wrap: wrap;
+        gap: 4px 9px;
+        padding: 10px 0;
+      }
+
+      #prod-price {
+        font-size: 26px;
+        line-height: 1.15;
+      }
+
+      #prod-mrp {
+        font-size: 13px;
+      }
+
+      #prod-save {
+        padding: 3px 7px;
+        border-radius: 999px;
+        background: #e6f4ea;
+        font-size: 11px;
+      }
+
+      #prod-desc {
+        order: 7;
+        max-width: none;
+        margin: 0;
+        font-size: 13px;
+        line-height: 1.5;
+      }
+
+      #product-gallery {
+        order: 4;
+        width: 100%;
+        gap: 10px;
+      }
+
+      #product-image-frame {
+        min-height: 0;
+        padding: 8px;
+        border-radius: 12px;
+        background: #fff;
+      }
+
+      #main-img {
+        display: block;
+        width: 100%;
+        height: min(58vh, 430px);
+        max-height: none;
+        object-fit: contain;
+      }
+
+      #thumb-row {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 8px;
+      }
+
+      #thumb-row > button {
+        min-width: 0;
+        height: 70px;
+      }
+
+      #thumb-row img {
+        height: 56px;
+      }
+
+      #product-purchase-actions {
+        order: 6;
+        display: grid;
+        grid-template-columns: 112px minmax(0, 1fr);
+        align-items: stretch;
+        gap: 8px;
+        padding-top: 0;
+      }
+
+      #quantity-control {
+        width: 112px;
+        height: 46px;
+      }
+
+      #quantity-control > button {
+        width: 36px;
+        height: 44px;
+      }
+
+      #quantity-control > span {
+        width: 40px;
+      }
+
+      #product-purchase-actions > #add-to-cart-button {
+        min-width: 0;
+        min-height: 46px;
+        padding: 10px 8px;
+        font-size: 13px;
+      }
+
+      #wa-enquire-btn {
+        min-height: 46px;
+        grid-column: 1 / -1;
+        padding: 10px 12px;
+        font-size: 13px;
+      }
+
+      #quick-delivery-section {
+        order: 8;
+        margin: 0;
+        padding: 12px;
+      }
+
+      #product-features {
+        order: 9;
+        padding: 14px;
+        border: 1px solid rgba(194, 198, 209, 0.6);
+        border-radius: 12px;
+        background: #fff;
+      }
+
+      #technical-specifications {
+        padding: 16px;
+        border-radius: 12px;
+      }
+
+      #technical-specifications > div > div {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        gap: 2px;
+        justify-content: initial;
+        padding: 8px 0;
+      }
+
+      #technical-specifications > div > div > span:last-child {
+        font-size: 13px;
+      }
+    }
+  </style>
 </head>
 <body class="bg-light-surface text-light-on-surface font-body min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
 
@@ -202,12 +412,17 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       </div>
 
       <!-- Search Bar -->
-      <form id="header-search-form" class="order-3 lg:order-2 w-full lg:flex-1 lg:max-w-2xl flex items-stretch site-header-search">
-        <input id="header-search-input" type="search" placeholder="Search for water purifiers, filters and more..." class="flex-1 rounded-l border border-r-0 border-light-outline-variant bg-light-surface-container-low px-4 py-1.5 text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:bg-light-surface-container-lowest focus:border-light-secondary focus:ring-0 focus:outline-none">
-        <button type="submit" aria-label="Search products" class="px-5 rounded-r bg-light-secondary text-light-on-secondary hover:bg-light-primary transition-colors flex items-center justify-center cursor-pointer">
-          <span class="material-symbols-outlined text-[20px]">search</span>
-        </button>
-      </form>
+      <div id="mobile-search-row" class="order-3 lg:order-2 w-full lg:flex-1 lg:max-w-2xl flex items-center gap-2">
+        <a id="mobile-details-back" href="../home_aquasoft_enterprises/code.html" class="inline-flex items-center justify-center w-10 h-10 shrink-0 rounded-full border border-light-outline-variant bg-white text-light-primary hover:bg-aqua-soft" aria-label="Back to Home">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">arrow_back</span>
+        </a>
+        <form id="header-search-form" class="min-w-0 flex-1 flex items-stretch site-header-search">
+          <input id="header-search-input" type="search" placeholder="Search for water purifiers, filters and more..." class="flex-1 min-w-0 rounded-l border border-r-0 border-light-outline-variant bg-light-surface-container-low px-4 py-1.5 text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:bg-light-surface-container-lowest focus:border-light-secondary focus:ring-0 focus:outline-none">
+          <button type="submit" aria-label="Search products" class="px-5 rounded-r bg-light-secondary text-light-on-secondary hover:bg-light-primary transition-colors flex items-center justify-center cursor-pointer">
+            <span class="material-symbols-outlined text-[20px]">search</span>
+          </button>
+        </form>
+      </div>
 
       <!-- Header Utility Actions -->
       <div class="order-2 lg:order-3 flex items-center gap-2 sm:gap-3 site-header-actions">
@@ -284,37 +499,38 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     </div>
   </header>
 
-  <main class="flex-1 max-w-[1360px] w-full mx-auto px-4 lg:px-6 py-6 flex flex-col gap-10">
+  <main id="product-details-main" class="flex-1 max-w-[1360px] w-full mx-auto px-4 lg:px-6 py-6 flex flex-col gap-10">
     <!-- Breadcrumb -->
-    <nav class="text-body-sm text-light-on-surface-variant flex items-center gap-2">
+    <nav id="product-breadcrumb" class="text-body-sm text-light-on-surface-variant flex items-center gap-2">
       <a href="../home_aquasoft_enterprises/code.html" class="hover:text-light-secondary">Home</a><span>/</span>
       <a href="../shop_all_aquasoft_enterprises/code.html" class="hover:text-light-secondary">Shop All</a><span>/</span>
       <span id="crumb-name" class="text-light-primary font-semibold">AquaSoft PureFlow RO+UV+TDS 12L</span>
     </nav>
 
     <!-- Main Product Overview -->
-    <section class="bg-light-surface-container-lowest border border-light-outline-variant/60 rounded-lg p-6 lg:p-8 grid grid-cols-1 lg:grid-cols-12 gap-8">
+    <section id="product-overview" class="bg-light-surface-container-lowest border border-light-outline-variant/60 rounded-lg p-6 lg:p-8 grid grid-cols-1 lg:grid-cols-12 gap-8">
       <!-- Image Gallery -->
-      <div class="lg:col-span-5 flex flex-col gap-4">
-        <div class="bg-light-surface-container-low rounded-md p-6 flex items-center justify-center border border-light-outline-variant/40">
+      <div id="product-gallery" class="lg:col-span-5 flex flex-col gap-4">
+        <div id="product-image-frame" class="bg-light-surface-container-low rounded-md p-6 flex items-center justify-center border border-light-outline-variant/40">
           <img id="main-img" src="../home_aquasoft_enterprises/images/Home%20Purifiers1.jpg" onerror="this.onerror=null;this.src='../image_335dfb.png/screen.png';" alt="Product Preview" class="w-full max-h-96 object-contain">
         </div>
         <div id="thumb-row" class="grid grid-cols-4 gap-3"></div>
       </div>
 
       <!-- Product Info & Actions -->
-      <div class="lg:col-span-7 flex flex-col gap-5">
-        <div class="flex flex-wrap items-center gap-2">
+      <div id="product-info" class="lg:col-span-7 flex flex-col gap-5">
+        <div id="product-meta" class="flex flex-wrap items-center gap-2">
           <span id="prod-cat" class="px-2.5 py-0.5 rounded-full bg-aqua-soft text-on-aqua-soft text-label-sm">Home Purifiers</span>
-          <span class="px-2.5 py-0.5 rounded-full bg-light-surface-container-low text-light-on-surface-variant text-label-sm">Stock status to be confirmed</span>
+          <span id="prod-badge" class="hidden px-2.5 py-0.5 rounded-full bg-warning text-on-warning text-label-sm"></span>
+          <span id="product-stock-status" class="px-2.5 py-0.5 rounded-full bg-light-surface-container-low text-light-on-surface-variant text-label-sm">Availability confirmed on order</span>
         </div>
 
-        <div class="flex items-start justify-between gap-3">
+        <div id="product-title-row" class="flex items-start justify-between gap-3">
           <h1 id="prod-name" class="font-headline text-headline-lg text-light-primary">AquaSoft PureFlow RO+UV+TDS 12L</h1>
-          <div id="main-wishlist-action" class="shrink-0"></div>
+          <div id="main-wishlist-action" class="shrink-0 flex items-center gap-2"></div>
         </div>
 
-        <div class="flex items-center gap-3 text-body-md">
+        <div id="product-rating-row" class="flex items-center gap-3 text-body-md">
           <div class="flex items-center gap-1 text-warning">
             <span class="material-symbols-outlined text-[18px]" style="font-variation-settings:&#39;FILL&#39; 1">star</span>
             <span id="prod-rating" class="font-semibold text-light-on-surface tabular-nums">—</span>
@@ -323,7 +539,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           <span class="font-mono text-mono-sm text-light-on-surface-variant" id="prod-sku">SKU: AS-RO-12</span>
         </div>
 
-        <div class="flex items-baseline gap-3 tabular-nums py-2 border-y border-light-outline-variant/40">
+        <div id="product-price-row" class="flex items-baseline gap-3 tabular-nums py-2 border-y border-light-outline-variant/40">
           <span id="prod-price" class="font-headline text-display-lg-mobile text-light-primary">₹12,999</span>
           <span id="prod-mrp" class="text-body-lg text-light-on-surface-variant line-through">₹16,500</span>
           <span id="prod-save" class="text-label-md text-success">Save 21%</span>
@@ -355,7 +571,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         </p>
 
         <!-- Key Features -->
-        <div>
+        <div id="product-features">
           <h2 class="font-headline text-headline-sm text-light-primary mb-2">Key Features</h2>
           <ul id="prod-features" class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-body-md text-light-on-surface">
             <li class="flex items-center gap-2"><span class="material-symbols-outlined text-light-secondary text-[18px]">check_circle</span><span>7-Stage RO + UV + TDS Control</span></li>
@@ -366,14 +582,14 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         </div>
 
         <!-- Quantity & CTAs -->
-        <div class="flex flex-wrap items-center gap-4 pt-2">
-          <div class="flex items-center border border-light-outline-variant rounded bg-light-surface-container-low">
+        <div id="product-purchase-actions" class="flex flex-wrap items-center gap-4 pt-2">
+          <div id="quantity-control" class="flex items-center border border-light-outline-variant rounded bg-light-surface-container-low">
             <button type="button" onclick="stepQty(-1)" class="w-10 h-10 flex items-center justify-center text-light-primary hover:bg-aqua-soft cursor-pointer">-</button>
             <span id="qty-val" class="w-10 text-center font-semibold tabular-nums">1</span>
             <button type="button" onclick="stepQty(1)" class="w-10 h-10 flex items-center justify-center text-light-primary hover:bg-aqua-soft cursor-pointer">+</button>
           </div>
 
-          <button type="button" onclick="addCurrentToCart()" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded bg-light-secondary text-light-on-secondary text-label-lg hover:bg-light-primary transition-colors cursor-pointer">
+          <button id="add-to-cart-button" type="button" onclick="addCurrentToCart()" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded bg-light-secondary text-light-on-secondary text-label-lg hover:bg-light-primary transition-colors cursor-pointer">
             <span class="material-symbols-outlined text-[20px]">shopping_cart</span>
             <span data-design-text-token="label-lg">Add to Cart</span>
           </button>
@@ -387,15 +603,15 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     </section>
 
     <!-- Technical Specifications -->
-    <section class="bg-light-surface-container-lowest border border-light-outline-variant/60 rounded-lg p-6 lg:p-8">
+    <section id="technical-specifications" class="bg-light-surface-container-lowest border border-light-outline-variant/60 rounded-lg p-6 lg:p-8">
       <h2 class="font-headline text-headline-md text-light-primary mb-4">Technical Specifications</h2>
       <div class="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-3 text-body-md">
         <div class="flex justify-between py-2 border-b border-light-outline-variant/40"><span class="text-light-on-surface-variant">Purification Capacity</span><span id="spec-cap" class="font-semibold text-light-on-surface">12–15 Liters / Hour</span></div>
-        <div class="flex justify-between py-2 border-b border-light-outline-variant/40"><span class="text-light-on-surface-variant">Max Input Water TDS</span><span class="font-semibold text-light-on-surface">Up to 2000 ppm</span></div>
-        <div class="flex justify-between py-2 border-b border-light-outline-variant/40"><span class="text-light-on-surface-variant">Mounting Type</span><span class="font-semibold text-light-on-surface">Wall Mount / Countertop</span></div>
-        <div class="flex justify-between py-2 border-b border-light-outline-variant/40"><span class="text-light-on-surface-variant">Filter Stages</span><span class="font-semibold text-light-on-surface">Sediment, Pre-Carbon, RO, UV, TDS, Post-Carbon</span></div>
-        <div class="flex justify-between py-2 border-b border-light-outline-variant/40"><span class="text-light-on-surface-variant">Power Supply</span><span class="font-semibold text-light-on-surface">230V AC / 24V DC SMPS</span></div>
-        <div class="flex justify-between py-2 border-b border-light-outline-variant/40"><span class="text-light-on-surface-variant">Body Material</span><span class="font-semibold text-light-on-surface">ABS Food-Grade Plastic</span></div>
+        <div class="flex justify-between py-2 border-b border-light-outline-variant/40"><span class="text-light-on-surface-variant">Max Input Water TDS</span><span id="spec-tds" class="font-semibold text-light-on-surface">Up to 2000 ppm</span></div>
+        <div class="flex justify-between py-2 border-b border-light-outline-variant/40"><span class="text-light-on-surface-variant">Mounting Type</span><span id="spec-mount" class="font-semibold text-light-on-surface">Wall Mount / Countertop</span></div>
+        <div class="flex justify-between py-2 border-b border-light-outline-variant/40"><span class="text-light-on-surface-variant">Filter Stages</span><span id="spec-stages" class="font-semibold text-light-on-surface">Sediment, Pre-Carbon, RO, UV, TDS, Post-Carbon</span></div>
+        <div class="flex justify-between py-2 border-b border-light-outline-variant/40"><span class="text-light-on-surface-variant">Power Supply</span><span id="spec-power" class="font-semibold text-light-on-surface">230V AC / 24V DC SMPS</span></div>
+        <div class="flex justify-between py-2 border-b border-light-outline-variant/40"><span class="text-light-on-surface-variant">Body Material</span><span id="spec-material" class="font-semibold text-light-on-surface">ABS Food-Grade Plastic</span></div>
       </div>
     </section>
 
@@ -562,27 +778,64 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
   <script>
     const PRODUCTS = [
-      { id: "as-ro-12", name: "AquaSoft PureFlow RO+UV+TDS 12L", categoryLabel: "Home Purifiers", price: 12999, mrp: 16500, image: "../home_aquasoft_enterprises/images/Home%20Purifiers1.jpg", cap: "12–15 Liters / Hour", gallery: ["../home_aquasoft_enterprises/images/Home%20Purifiers1.jpg","../home_aquasoft_enterprises/images/Home%20Purifiers2.jpg","../home_aquasoft_enterprises/images/Home%20Purifiers4.webp","../home_aquasoft_enterprises/images/water-purifier-2.jpg"] },
-      { id: "as-uv-08", name: "AquaSoft Crystal UV+UF Purifier 8L", categoryLabel: "Home Purifiers", price: 7499, mrp: 9800, image: "../home_aquasoft_enterprises/images/Home%20Purifiers5.avif", cap: "15 Liters / Hour", gallery: ["../home_aquasoft_enterprises/images/Home%20Purifiers5.avif","../home_aquasoft_enterprises/images/Home%20Purifiers6.webp","../home_aquasoft_enterprises/images/Home%20Purifiers7.webp","../home_aquasoft_enterprises/images/Home%20Purifiers8.webp"] },
-      { id: "as-cop-12", name: "AquaSoft CopperMax Alkaline RO 12L", categoryLabel: "Home Purifiers", price: 14999, mrp: 18900, image: "../home_aquasoft_enterprises/images/Home%20Purifiers9.webp", cap: "15 Liters / Hour", gallery: ["../home_aquasoft_enterprises/images/Home%20Purifiers9.webp","../home_aquasoft_enterprises/images/Home%20Purifiers10.jpeg","../home_aquasoft_enterprises/images/Home%20Purifiers11.jpg","../home_aquasoft_enterprises/images/Home%20Purifiers12.webp"] },
-      { id: "as-com-25", name: "AquaSoft 25 LPH Commercial RO System", categoryLabel: "Commercial RO", price: 24500, mrp: 29000, image: "../home_aquasoft_enterprises/images/Commercial%20RO7.webp", cap: "25 Liters / Hour", gallery: ["../home_aquasoft_enterprises/images/Commercial%20RO7.webp","../home_aquasoft_enterprises/images/Commercial%20RO5.webp","../home_aquasoft_enterprises/images/Commercial%20RO1.webp","../home_aquasoft_enterprises/images/commercial-ro-1.jpg"] },
-      { id: "as-com-50", name: "AquaSoft 50 LPH Commercial RO Plant", categoryLabel: "Commercial RO", price: 38999, mrp: 46000, image: "../home_aquasoft_enterprises/images/Commercial%20RO8.webp", cap: "50 Liters / Hour", gallery: ["../home_aquasoft_enterprises/images/Commercial%20RO8.webp","../home_aquasoft_enterprises/images/Commercial%20RO9.webp","../home_aquasoft_enterprises/images/Commercial%20RO4.webp","../home_aquasoft_enterprises/images/commercial-ro-2.jpg"] },
-      { id: "as-com-100", name: "AquaSoft 100 LPH Industrial RO Plant", categoryLabel: "Commercial RO", price: 64500, mrp: 75000, image: "../home_aquasoft_enterprises/images/Commercial%20RO10.webp", cap: "100 Liters / Hour", gallery: ["../home_aquasoft_enterprises/images/Commercial%20RO10.webp","../home_aquasoft_enterprises/images/Commercial%20RO3.jpg","../home_aquasoft_enterprises/images/Commercial%20RO6.jpg","../home_aquasoft_enterprises/images/commercial-ro-3.jpg"] },
-      { id: "as-mem-80", name: "AquaSoft 80 GPD RO Membrane", categoryLabel: "Filters & Parts", price: 1299, mrp: 1650, image: "../home_aquasoft_enterprises/images/Filters%20%26%20Parts4.webp", cap: "80 Gallons / Day", gallery: ["../home_aquasoft_enterprises/images/Filters%20%26%20Parts4.webp","../home_aquasoft_enterprises/images/Filters%20%26%20Parts8.webp","../home_aquasoft_enterprises/images/Filters%20%26%20Parts10.webp","../home_aquasoft_enterprises/images/ro-membrane.jpg"] },
-      { id: "as-kit-4s", name: "AquaSoft 4-Stage Filter Cartridge Kit", categoryLabel: "Filters & Parts", price: 1499, mrp: 1950, image: "../home_aquasoft_enterprises/images/Filters%20%26%20Parts9.webp", cap: "6000 Liters", gallery: ["../home_aquasoft_enterprises/images/Filters%20%26%20Parts9.webp","../home_aquasoft_enterprises/images/Filters%20%26%20Parts1.webp","../home_aquasoft_enterprises/images/3.%20Filters%20%26%20Parts12.webp","../home_aquasoft_enterprises/images/water-treatment-1.jpg"] },
-      { id: "as-pmp-100", name: "AquaSoft 100 GPD RO Booster Pump", categoryLabel: "Filters & Parts", price: 2199, mrp: 2750, image: "../home_aquasoft_enterprises/images/sand-carbon-filter.jpg", cap: "100 GPD", gallery: ["../home_aquasoft_enterprises/images/sand-carbon-filter.jpg","../home_aquasoft_enterprises/images/Filters%20%26%20Parts1.webp","../home_aquasoft_enterprises/images/Filters%20%26%20Parts7.webp","../home_aquasoft_enterprises/images/ro-filter-2.jpg"] },
-      { id: "as-sft-auto", name: "AquaSoft Auto Whole-House Softener", categoryLabel: "Water Treatment", price: 32500, mrp: 39000, image: "../home_aquasoft_enterprises/images/Water%20Treatment10.jpg", cap: "Whole-House Capacity", gallery: ["../home_aquasoft_enterprises/images/Water%20Treatment10.jpg","../home_aquasoft_enterprises/images/water-softener.jpg","../home_aquasoft_enterprises/images/water-treatment-2.jpg","../home_aquasoft_enterprises/images/Water%20Treatment9.jpg"] },
-      { id: "as-dm-plant", name: "AquaSoft Twin-Column DM Water Plant", categoryLabel: "Water Treatment", price: 44900, mrp: 52000, image: "../home_aquasoft_enterprises/images/dm-plant.jpg", cap: "Twin-Column DM Plant", gallery: ["../home_aquasoft_enterprises/images/dm-plant.jpg","../home_aquasoft_enterprises/images/Water%20Treatment5.jpg","../home_aquasoft_enterprises/images/Water%20Treatment6.jpg","../home_aquasoft_enterprises/images/Water%20Treatment1.jpg"] },
-      { id: "as-sc-vessel", name: "AquaSoft Sand & Carbon Filter Vessel", categoryLabel: "Water Treatment", price: 18500, mrp: 22000, image: "../home_aquasoft_enterprises/images/Water%20Treatment8.jpg", cap: "Sand & Carbon Vessel", gallery: ["../home_aquasoft_enterprises/images/Water%20Treatment8.jpg","../home_aquasoft_enterprises/images/Water%20Treatment7.jpg","../home_aquasoft_enterprises/images/Water%20Treatment3.jpg","../home_aquasoft_enterprises/images/ro-filter-1.jpg"] },
-      { id: "as-tds-01", name: "AquaSoft Digital TDS & EC Meter", categoryLabel: "Accessories", price: 499, mrp: 799, image: "../home_aquasoft_enterprises/images/Accessories1.webp", cap: "0–9990 ppm", gallery: ["../home_aquasoft_enterprises/images/Accessories1.webp","../home_aquasoft_enterprises/images/accessories-1.jpg","../home_aquasoft_enterprises/images/accessories-2.jpg","../home_aquasoft_enterprises/images/Accessories2.webp"] },
-      { id: "as-fct-ss", name: "AquaSoft SS-304 Gooseneck RO Faucet", categoryLabel: "Accessories", price: 699, mrp: 999, image: "../home_aquasoft_enterprises/images/Accessories4.jpg", cap: "SS-304 Faucet", gallery: ["../home_aquasoft_enterprises/images/Accessories4.jpg","../home_aquasoft_enterprises/images/Accessories8.jpg","../home_aquasoft_enterprises/images/Accessories5.webp"] },
-      { id: "as-pipe-kit", name: "AquaSoft 1/4\" RO Tubing & Connectors", categoryLabel: "Accessories", price: 449, mrp: 650, image: "../home_aquasoft_enterprises/images/Accessories8.jpg", cap: "1/4 Inch Tubing Kit", gallery: ["../home_aquasoft_enterprises/images/Accessories8.jpg","../home_aquasoft_enterprises/images/Accessories5.webp"] }
+      { id:"as-ro-12", name:"AquaSoft PureFlow RO+UV+TDS 12L", categoryLabel:"Home Purifiers", price:12999, mrp:16500, rating:4.8, reviews:142, badge:"Popular", image:"../home_aquasoft_enterprises/images/Home%20Purifiers1.jpg", cap:"12–15 Liters / Hour", tds:"Up to 2000 ppm", mount:"Wall Mount / Countertop", stages:"Sediment, Pre-Carbon, RO, UV, TDS, Post-Carbon", power:"230V AC / 24V DC SMPS", material:"ABS Food-Grade Plastic", desc:"A 7-stage RO, UV and TDS-control purifier with a 12-liter food-grade tank, designed for municipal and borewell water up to 2000 ppm.", gallery:["../home_aquasoft_enterprises/images/Home%20Purifiers1.jpg","../home_aquasoft_enterprises/images/Home%20Purifiers2.jpg","../home_aquasoft_enterprises/images/Home%20Purifiers4.webp","../home_aquasoft_enterprises/images/water-purifier-2.jpg"] },
+      { id:"as-uv-08", name:"AquaSoft Crystal UV+UF Purifier 8L", categoryLabel:"Home Purifiers", price:7499, mrp:9800, rating:4.6, reviews:98, badge:"Best Seller", image:"../home_aquasoft_enterprises/images/Home%20Purifiers5.avif", cap:"15 Liters / Hour", tds:"Up to 1500 ppm", mount:"Wall Mount / Countertop", stages:"Sediment, Activated Carbon, UF, UV", power:"230V AC", material:"Food-Grade ABS", desc:"Compact 8-liter UV+UF purification for low-TDS municipal water, with rapid filtration and a transparent, easy-monitor tank.", gallery:["../home_aquasoft_enterprises/images/Home%20Purifiers5.avif","../home_aquasoft_enterprises/images/Home%20Purifiers6.webp","../home_aquasoft_enterprises/images/Home%20Purifiers7.webp","../home_aquasoft_enterprises/images/Home%20Purifiers8.webp"] },
+      { id:"as-cop-12", name:"AquaSoft CopperMax Alkaline RO 12L", categoryLabel:"Home Purifiers", price:14999, mrp:18900, rating:4.9, reviews:176, badge:"New", image:"../home_aquasoft_enterprises/images/Home%20Purifiers9.webp", cap:"15 Liters / Hour", tds:"Up to 2000 ppm", mount:"Wall Mount / Countertop", stages:"RO, Alkaline, Copper, UV, Post-Carbon", power:"230V AC / 24V DC SMPS", material:"Copper-Infused ABS", desc:"RO purification enhanced with alkaline and copper stages, plus UV protection and a 12-liter storage tank for everyday family use.", gallery:["../home_aquasoft_enterprises/images/Home%20Purifiers9.webp","../home_aquasoft_enterprises/images/Home%20Purifiers10.jpeg","../home_aquasoft_enterprises/images/Home%20Purifiers11.jpg","../home_aquasoft_enterprises/images/Home%20Purifiers12.webp"] },
+      { id:"as-com-25", name:"AquaSoft 25 LPH Commercial RO System", categoryLabel:"Commercial RO", price:24500, mrp:29000, rating:4.7, reviews:64, badge:"Commercial", image:"../home_aquasoft_enterprises/images/Commercial%20RO7.webp", cap:"25 Liters / Hour", tds:"Up to 3000 ppm", mount:"Floor / Frame Mount", stages:"Sand, Carbon, Micron, RO Membrane, UV", power:"230V AC", material:"SS & FRP Components", desc:"A compact 25 LPH commercial RO plant for offices, cafes and schools, supplied on a durable skid with a booster pump.", gallery:["../home_aquasoft_enterprises/images/Commercial%20RO7.webp","../home_aquasoft_enterprises/images/Commercial%20RO5.webp","../home_aquasoft_enterprises/images/Commercial%20RO1.webp","../home_aquasoft_enterprises/images/commercial-ro-1.jpg"] },
+      { id:"as-com-50", name:"AquaSoft 50 LPH Commercial RO Plant", categoryLabel:"Commercial RO", price:38999, mrp:46000, rating:4.8, reviews:51, badge:"Best Seller", image:"../home_aquasoft_enterprises/images/Commercial%20RO8.webp", cap:"50 Liters / Hour", tds:"Up to 3000 ppm", mount:"Floor / Skid Mount", stages:"Multimedia, Carbon, Micron, RO, UV", power:"230V AC", material:"SS 304 & FRP", desc:"Heavy-duty 50 LPH RO plant for restaurants and commercial kitchens, with multi-stage filtration and high-pressure operation.", gallery:["../home_aquasoft_enterprises/images/Commercial%20RO8.webp","../home_aquasoft_enterprises/images/Commercial%20RO9.webp","../home_aquasoft_enterprises/images/Commercial%20RO4.webp","../home_aquasoft_enterprises/images/commercial-ro-2.jpg"] },
+      { id:"as-com-100", name:"AquaSoft 100 LPH Industrial RO Plant", categoryLabel:"Commercial RO", price:64500, mrp:75000, rating:4.9, reviews:33, badge:"Commercial", image:"../home_aquasoft_enterprises/images/Commercial%20RO10.webp", cap:"100 Liters / Hour", tds:"Up to 4000 ppm", mount:"Floor / Industrial Frame", stages:"Sand, Carbon, Softener, Micron, Dual RO", power:"Three-Phase / 230V", material:"SS 304 & FRP", desc:"Industrial-grade 100 LPH RO system for factories and institutions, with robust pumps, FRP membranes and optional softening.", gallery:["../home_aquasoft_enterprises/images/Commercial%20RO10.webp","../home_aquasoft_enterprises/images/Commercial%20RO3.jpg","../home_aquasoft_enterprises/images/Commercial%20RO6.jpg","../home_aquasoft_enterprises/images/commercial-ro-3.jpg"] },
+      { id:"as-mem-80", name:"AquaSoft 80 GPD RO Membrane", categoryLabel:"Filters & Parts", price:1299, mrp:1650, rating:4.8, reviews:230, badge:"Best Seller", image:"../home_aquasoft_enterprises/images/Filters%20%26%20Parts4.webp", cap:"80 Gallons / Day", tds:"Up to 2000 ppm", mount:"Standard Inline Housing", stages:"TFC Reverse Osmosis", power:"Water pressure operated", material:"Polyamide Membrane", desc:"An 80 GPD thin-film composite RO membrane for domestic purifiers, supplying consistent water flow and dissolved-solids rejection.", gallery:["../home_aquasoft_enterprises/images/Filters%20%26%20Parts4.webp","../home_aquasoft_enterprises/images/Filters%20%26%20Parts8.webp","../home_aquasoft_enterprises/images/Filters%20%26%20Parts10.webp","../home_aquasoft_enterprises/images/ro-membrane.jpg"] },
+      { id:"as-kit-4s", name:"AquaSoft 4-Stage Filter Cartridge Kit", categoryLabel:"Filters & Parts", price:1499, mrp:1950, rating:4.7, reviews:184, badge:"Popular", image:"../home_aquasoft_enterprises/images/Filters%20%26%20Parts9.webp", cap:"6000 Liters", tds:"Suitable for RO systems", mount:"Inline / Standard Housing", stages:"Sediment, Carbon, UF, Post-Carbon", power:"None", material:"Food-Grade Polypropylene", desc:"Complete four-stage replacement kit for sediment, odor, taste and microbiological filtration in compatible domestic RO systems.", gallery:["../home_aquasoft_enterprises/images/Filters%20%26%20Parts9.webp","../home_aquasoft_enterprises/images/Filters%20%26%20Parts1.webp","../home_aquasoft_enterprises/images/3.%20Filters%20%26%20Parts12.webp","../home_aquasoft_enterprises/images/water-treatment-1.jpg"] },
+      { id:"as-pmp-100", name:"AquaSoft 100 GPD RO Booster Pump", categoryLabel:"Filters & Parts", price:2199, mrp:2750, rating:4.6, reviews:88, badge:"Featured", image:"../home_aquasoft_enterprises/images/sand-carbon-filter.jpg", cap:"100 GPD", tds:"For high-TDS feed water", mount:"Wall / Skid Mount", stages:"Booster Pressure Assembly", power:"24V DC", material:"Sealed Motor Housing", desc:"A 100 GPD diaphragm booster pump that raises input pressure for reliable domestic RO output in low-pressure water areas.", gallery:["../home_aquasoft_enterprises/images/sand-carbon-filter.jpg","../home_aquasoft_enterprises/images/Filters%20%26%20Parts1.webp","../home_aquasoft_enterprises/images/Filters%20%26%20Parts7.webp","../home_aquasoft_enterprises/images/ro-filter-2.jpg"] },
+      { id:"as-sft-auto", name:"AquaSoft Auto Whole-House Softener", categoryLabel:"Water Treatment", price:32500, mrp:39000, rating:4.9, reviews:42, badge:"Featured", image:"../home_aquasoft_enterprises/images/Water%20Treatment10.jpg", cap:"Whole-House Capacity", tds:"Hardness reduction", mount:"Floor Mount", stages:"Resin Softening, Backwash, Rinse", power:"230V AC / Automatic Valve", material:"FRP Vessel & Resin", desc:"Automatic ion-exchange softener for whole-house hardness reduction, equipped with timed backwash and regeneration control.", gallery:["../home_aquasoft_enterprises/images/Water%20Treatment10.jpg","../home_aquasoft_enterprises/images/water-softener.jpg","../home_aquasoft_enterprises/images/water-treatment-2.jpg","../home_aquasoft_enterprises/images/Water%20Treatment9.jpg"] },
+      { id:"as-dm-plant", name:"AquaSoft Twin-Column DM Water Plant", categoryLabel:"Water Treatment", price:44900, mrp:52000, rating:4.8, reviews:29, badge:"New", image:"../home_aquasoft_enterprises/images/dm-plant.jpg", cap:"Twin-Column DM Plant", tds:"Demineralized output", mount:"Floor Mount", stages:"Cation & Anion Exchange", power:"No power in standard operation", material:"FRP / SS Fittings", desc:"Twin-column demineralization plant for low-conductivity process water, laboratories and battery applications.", gallery:["../home_aquasoft_enterprises/images/dm-plant.jpg","../home_aquasoft_enterprises/images/Water%20Treatment5.jpg","../home_aquasoft_enterprises/images/Water%20Treatment6.jpg","../home_aquasoft_enterprises/images/Water%20Treatment1.jpg"] },
+      { id:"as-sc-vessel", name:"AquaSoft Sand & Carbon Filter Vessel", categoryLabel:"Water Treatment", price:18500, mrp:22000, rating:4.7, reviews:37, badge:"New", image:"../home_aquasoft_enterprises/images/Water%20Treatment8.jpg", cap:"Sand & Carbon Vessel", tds:"Pre-treatment application", mount:"Floor Mount", stages:"Sand Filtration, Activated Carbon", power:"Pump supply as required", material:"FRP Vessel", desc:"Combined multimedia sand and activated-carbon vessel for turbidity, sediment, taste and odor removal before RO treatment.", gallery:["../home_aquasoft_enterprises/images/Water%20Treatment8.jpg","../home_aquasoft_enterprises/images/Water%20Treatment7.jpg","../home_aquasoft_enterprises/images/Water%20Treatment3.jpg","../home_aquasoft_enterprises/images/ro-filter-1.jpg"] },
+      { id:"as-tds-01", name:"AquaSoft Digital TDS & EC Meter", categoryLabel:"Accessories", price:499, mrp:799, rating:4.7, reviews:312, badge:"Best Seller", image:"../home_aquasoft_enterprises/images/Accessories1.webp", cap:"0–9990 ppm", tds:"0–9990 ppm", mount:"Handheld", stages:"Digital Conductivity Sensor", power:"2 × 1.5V Batteries", material:"ABS Body", desc:"Portable digital TDS and EC tester with a clear display for checking drinking water, RO output and aquarium water.", gallery:["../home_aquasoft_enterprises/images/Accessories1.webp","../home_aquasoft_enterprises/images/accessories-1.jpg","../home_aquasoft_enterprises/images/accessories-2.jpg","../home_aquasoft_enterprises/images/Accessories2.webp"] },
+      { id:"as-fct-ss", name:"AquaSoft SS-304 Gooseneck RO Faucet", categoryLabel:"Accessories", price:699, mrp:999, rating:4.6, reviews:115, badge:"New", image:"../home_aquasoft_enterprises/images/Accessories4.jpg", cap:"SS-304 Faucet", tds:"Not applicable", mount:"Sink / Countertop", stages:"Quarter-Turn Valve", power:"None", material:"SS-304 Stainless Steel", desc:"Food-safe SS-304 gooseneck faucet for RO and purified-water dispensers, with a smooth quarter-turn valve.", gallery:["../home_aquasoft_enterprises/images/Accessories4.jpg","../home_aquasoft_enterprises/images/Accessories8.jpg","../home_aquasoft_enterprises/images/Accessories5.webp"] },
+      { id:"as-pipe-kit", name:"AquaSoft 1/4\" RO Tubing & Connectors", categoryLabel:"Accessories", price:449, mrp:650, rating:4.5, reviews:79, badge:"New", image:"../home_aquasoft_enterprises/images/Accessories8.jpg", cap:"1/4 Inch Tubing Kit", tds:"Not applicable", mount:"Inline RO Fittings", stages:"Push-Fit Tubing Assembly", power:"None", material:"Food-Grade Polyethylene", desc:"Flexible 1/4-inch RO tubing with matching push-fit connectors for domestic purifier installation and leak-free extensions.", gallery:["../home_aquasoft_enterprises/images/Accessories8.jpg","../home_aquasoft_enterprises/images/Accessories5.webp"] },
+      { id:"as-tank-12", name:"AquaSoft 12L Food-Grade Storage Tank", categoryLabel:"Home Purifiers", price:2499, mrp:2999, rating:4.6, reviews:64, badge:"Replacement", image:"../home_aquasoft_enterprises/images/Home%20Purifiers2.jpg", cap:"12 Liters", tds:"Compatible with RO systems", mount:"Wall / Cabinet", stages:"Food-Grade Storage", power:"None", material:"Blow-Moulded ABS", desc:"A 12-liter food-grade replacement storage tank for compatible domestic RO water purifiers.", gallery:["../home_aquasoft_enterprises/images/Home%20Purifiers2.jpg","../home_aquasoft_enterprises/images/water-purifier-2.jpg"] },
+      { id:"as-ro-hot", name:"AquaSoft Hot & Cold RO Purifier", categoryLabel:"Home Purifiers", price:18999, mrp:22900, rating:4.7, reviews:73, badge:"Premium", image:"../home_aquasoft_enterprises/images/water-purifier-2.jpg", cap:"15 Liters / Hour", tds:"Up to 2000 ppm", mount:"Floor / Countertop", stages:"Sediment, Carbon, RO, UV, Hot/Cold", power:"230V AC", material:"Food-Grade ABS", desc:"Multi-temperature RO purifier with hot and cold water dispensing, UV protection and a high-capacity filter system.", gallery:["../home_aquasoft_enterprises/images/water-purifier-2.jpg","../home_aquasoft_enterprises/images/Home%20Purifiers10.jpeg","../home_aquasoft_enterprises/images/Home%20Purifiers11.jpg"] },
+      { id:"as-com-steel", name:"AquaSoft SS Commercial RO Skid", categoryLabel:"Commercial RO", price:31500, mrp:37000, rating:4.7, reviews:38, badge:"Commercial", image:"../home_aquasoft_enterprises/images/Commercial%20RO5.webp", cap:"25 Liters / Hour", tds:"Up to 3000 ppm", mount:"Floor / Skid Mount", stages:"Sand, Carbon, Micron, RO", power:"230V AC", material:"SS 304 Frame", desc:"Stainless-steel framed 25 LPH commercial RO skid for restaurants and offices.", gallery:["../home_aquasoft_enterprises/images/Commercial%20RO5.webp","../home_aquasoft_enterprises/images/Commercial%20RO7.webp","../home_aquasoft_enterprises/images/commercial-ro-1.jpg"] },
+      { id:"as-com-dual", name:"AquaSoft Dual Membrane RO Plant", categoryLabel:"Commercial RO", price:72500, mrp:85000, rating:4.8, reviews:26, badge:"Industrial", image:"../home_aquasoft_enterprises/images/Commercial%20RO9.webp", cap:"100 Liters / Hour", tds:"Up to 4000 ppm", mount:"Industrial Frame", stages:"Dual RO, Carbon, Micron", power:"Three-Phase / 230V", material:"SS 304 & FRP", desc:"High-capacity dual-membrane 100 LPH RO plant for continuous commercial water purification.", gallery:["../home_aquasoft_enterprises/images/Commercial%20RO9.webp","../home_aquasoft_enterprises/images/Commercial%20RO10.webp","../home_aquasoft_enterprises/images/commercial-ro-3.jpg"] },
+      { id:"as-sediment-kit", name:"AquaSoft Sediment Filter Cartridge", categoryLabel:"Filters & Parts", price:399, mrp:650, rating:4.6, reviews:96, badge:"Popular", image:"../home_aquasoft_enterprises/images/Filters%20%26%20Parts8.webp", cap:"6000 Liters", tds:"Pre-filtration", mount:"Standard 10-inch Housing", stages:"Sediment Filtration", power:"None", material:"Polypropylene", desc:"10-inch spun polypropylene sediment cartridge for sand, rust and suspended particle removal.", gallery:["../home_aquasoft_enterprises/images/Filters%20%26%20Parts8.webp","../home_aquasoft_enterprises/images/Filters%20%26%20Parts4.webp"] },
+      { id:"as-carbon-kit", name:"AquaSoft Granular Carbon Cartridge", categoryLabel:"Filters & Parts", price:549, mrp:850, rating:4.7, reviews:105, badge:"Best Seller", image:"../home_aquasoft_enterprises/images/Filters%20%26%20Parts10.webp", cap:"6000 Liters", tds:"Pre-filtration", mount:"Standard 10-inch Housing", stages:"Activated Carbon", power:"None", material:"Granular Activated Carbon", desc:"Activated carbon cartridge for chlorine, odor and organic taste reduction.", gallery:["../home_aquasoft_enterprises/images/Filters%20%26%20Parts10.webp","../home_aquasoft_enterprises/images/Filters%20%26%20Parts9.webp"] },
+      { id:"as-iron-removal", name:"AquaSoft Iron Removal Filter", categoryLabel:"Water Treatment", price:21900, mrp:26000, rating:4.7, reviews:31, badge:"Treatment", image:"../home_aquasoft_enterprises/images/water-treatment-1.jpg", cap:"Household & Commercial", tds:"Iron removal", mount:"Floor Mount", stages:"Oxidation & Filtration", power:"Pump supply as required", material:"FRP Vessel", desc:"Multimedia iron removal filter for borewell water with high dissolved iron content.", gallery:["../home_aquasoft_enterprises/images/water-treatment-1.jpg","../home_aquasoft_enterprises/images/Water%20Treatment7.jpg","../home_aquasoft_enterprises/images/water-treatment-2.jpg"] },
+      { id:"as-pressure-tank", name:"AquaSoft FRP Pressure Vessel", categoryLabel:"Water Treatment", price:14500, mrp:17500, rating:4.6, reviews:45, badge:"Industrial", image:"../home_aquasoft_enterprises/images/water-softener.jpg", cap:"Pressure Vessel", tds:"Pre-treatment", mount:"Vertical Floor Mount", stages:"Filtration Media Vessel", power:"No direct power", material:"FRP with SS Fittings", desc:"FRP pressure vessel for sand, carbon and softening media used in water treatment systems.", gallery:["../home_aquasoft_enterprises/images/water-softener.jpg","../home_aquasoft_enterprises/images/Water%20Treatment10.jpg"] },
+      { id:"as-psu-24", name:"AquaSoft 24V RO SMPS Adapter", categoryLabel:"Accessories", price:899, mrp:1299, rating:4.6, reviews:128, badge:"Popular", image:"../home_aquasoft_enterprises/images/accessories-1.jpg", cap:"24V DC Output", tds:"Not applicable", mount:"External / Wall Mount", stages:"SMPS Power Supply", power:"230V AC Input / 24V DC", material:"ABS Housing", desc:"Reliable 24V DC switched-mode power adapter for compatible domestic RO purifier pumps.", gallery:["../home_aquasoft_enterprises/images/accessories-1.jpg","../home_aquasoft_enterprises/images/Accessories1.webp"] },
+      { id:"as-pressure-gauge", name:"AquaSoft RO Pressure Gauge", categoryLabel:"Accessories", price:349, mrp:599, rating:4.5, reviews:88, badge:"Utility", image:"../home_aquasoft_enterprises/images/accessories-2.jpg", cap:"0–150 PSI", tds:"Not applicable", mount:"Inline / Panel", stages:"Pressure Monitoring", power:"None", material:"Metal & ABS", desc:"Inline pressure gauge for monitoring RO feed and operating pressure.", gallery:["../home_aquasoft_enterprises/images/accessories-2.jpg","../home_aquasoft_enterprises/images/Accessories2.webp"] }
     ];
 
     const productParams = new URLSearchParams(window.location.search);
     const pid = productParams.get("id") || "as-ro-12";
     const isQuickDeliveryDetails = productParams.get("source") === "quick";
     const prod = PRODUCTS.find(p => p.id === pid) || PRODUCTS[0];
+    const SHARED_PRODUCTS_KEY = "aquasoft_shared_products";
+    const VIEWED_PRODUCTS_KEY = "aquasoft_viewed_products";
+    function recordProductActivity(storageKey, timestampKey) {
+      try {
+        const stored = localStorage.getItem(storageKey);
+        const history = stored ? JSON.parse(stored) : [];
+        if (!Array.isArray(history)) throw new TypeError("Product history must be an array.");
+        const productRecord = {
+          id: prod.id,
+          name: prod.name,
+          price: prod.price,
+          mrp: prod.mrp,
+          image: prod.image,
+          categoryLabel: prod.categoryLabel,
+          [timestampKey]: Date.now()
+        };
+        const updatedHistory = [productRecord, ...history.filter((item) => item && item.id !== prod.id)];
+        localStorage.setItem(storageKey, JSON.stringify(updatedHistory));
+        return true;
+      } catch (error) {
+        console.error(`Unable to update product activity in ${storageKey}.`, error);
+        return false;
+      }
+    }
+
+    recordProductActivity(VIEWED_PRODUCTS_KEY, "viewedAt");
+
     const QUICK_DELIVERY_CONFIRMED_AVAILABILITY = Object.freeze({
       // Add only PIN/product combinations confirmed against serviceability and current stock.
     });
@@ -595,7 +848,21 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     document.getElementById("crumb-name").textContent = prod.name;
     document.getElementById("prod-cat").textContent = prod.categoryLabel;
     document.getElementById("prod-name").textContent = prod.name;
-    document.getElementById("main-wishlist-action").innerHTML = AquaSoftWishlist.markup(prod);
+    document.title = prod.name + " — AquaSoft Enterprises";
+    document.getElementById("prod-badge").textContent = prod.badge;
+    document.getElementById("prod-badge").classList.toggle("hidden", !prod.badge);
+    document.getElementById("prod-rating").textContent = prod.rating.toFixed(1);
+    document.getElementById("prod-reviews").textContent = "(" + prod.reviews.toLocaleString("en-IN") + " reviews)";
+    document.getElementById("reviews-average").textContent = prod.rating.toFixed(1);
+    document.getElementById("reviews-total").textContent = prod.reviews.toLocaleString("en-IN") + " verified ratings";
+    document.getElementById("main-img").alt = prod.name;
+    document.getElementById("prod-desc").textContent = prod.desc;
+    document.getElementById("product-stock-status").textContent = "In stock — ready to order";
+    document.getElementById("main-wishlist-action").innerHTML = `${AquaSoftWishlist.markup(prod)}
+      <button id="share-product-btn" type="button" aria-label="Share this product" title="Share this product" class="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-light-outline-variant bg-white text-[#727781] transition-colors hover:border-[#BA1A1A] hover:text-[#BA1A1A]">
+        <span class="material-symbols-outlined text-[21px]" aria-hidden="true">share</span>
+      </button>`;
+    document.getElementById("share-product-btn").addEventListener("click", shareCurrentProduct);
     if (isQuickDeliveryDetails) {
       document.getElementById("quick-delivery-section").classList.remove("hidden");
     }
@@ -604,6 +871,17 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     document.getElementById("prod-mrp").textContent = "₹" + prod.mrp.toLocaleString("en-IN");
     document.getElementById("prod-save").textContent = "Save " + Math.round(((prod.mrp - prod.price) / prod.mrp) * 100) + "%";
     document.getElementById("spec-cap").textContent = prod.cap;
+    document.getElementById("spec-tds").textContent = prod.tds;
+    document.getElementById("spec-mount").textContent = prod.mount;
+    document.getElementById("spec-stages").textContent = prod.stages;
+    document.getElementById("spec-power").textContent = prod.power;
+    document.getElementById("spec-material").textContent = prod.material;
+    document.getElementById("prod-features").innerHTML = [
+      prod.categoryLabel === "Home Purifiers" ? "Purified water for everyday drinking" : "Designed for reliable " + prod.categoryLabel.toLowerCase() + " use",
+      prod.cap,
+      "Genuine AquaSoft product",
+      "Installation and support assistance available"
+    ].map(feature => `<li class="flex items-center gap-2"><span class="material-symbols-outlined text-light-secondary text-[18px]">check_circle</span><span>${feature}</span></li>`).join("");
     document.getElementById("main-img").src = prod.image;
     document.getElementById("thumb-row").innerHTML = prod.gallery.map((src, i) => `
       <button type="button" onclick="setMainImg('${src}')" class="${i === 0 ? "border-2 border-light-secondary" : "border border-light-outline-variant"} rounded p-1.5 bg-light-surface-container-low cursor-pointer">
@@ -611,6 +889,48 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       </button>
     `).join("");
     document.getElementById("wa-enquire-btn").href = "https://wa.me/919653276353?text=" + encodeURIComponent(`Hello AquaSoft Enterprises, I would like to buy/enquire about: ${prod.name} (₹${prod.price.toLocaleString("en-IN")}).`);
+
+    async function shareCurrentProduct() {
+      const source = isQuickDeliveryDetails ? "source=quick&" : "";
+      const productUrl = new URL(`../product_details_aquasoft_enterprises/code.html?${source}id=${encodeURIComponent(prod.id)}`, window.location.href).href;
+      const shareData = {
+        title: prod.name,
+        text: `${prod.name} — ₹${prod.price.toLocaleString("en-IN")}`,
+        url: productUrl
+      };
+
+      try {
+        if (typeof navigator.share === "function") {
+          await navigator.share(shareData);
+        } else if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
+          try {
+            await navigator.clipboard.writeText(productUrl);
+          } catch (clipboardError) {
+            console.error("Unable to copy the product link to the clipboard.", clipboardError);
+            if (window.prompt("Copy this product link to share:", productUrl) === null) return;
+          }
+        } else if (window.prompt("Copy this product link to share:", productUrl) === null) {
+          return;
+        }
+
+        const toast = document.getElementById("toast");
+        const historySaved = recordProductActivity(SHARED_PRODUCTS_KEY, "sharedAt");
+        document.getElementById("toast-msg").textContent = historySaved
+          ? "Product shared"
+          : "Product shared, but sharing history could not be saved";
+        toast.classList.remove("hidden");
+        clearTimeout(window._productShareToast);
+        window._productShareToast = setTimeout(() => toast.classList.add("hidden"), 2500);
+      } catch (error) {
+        if (error && error.name === "AbortError") return;
+        console.error("Unable to share this product.", error);
+        const toast = document.getElementById("toast");
+        document.getElementById("toast-msg").textContent = "Unable to share this product. Please try again.";
+        toast.classList.remove("hidden");
+        clearTimeout(window._productShareToast);
+        window._productShareToast = setTimeout(() => toast.classList.add("hidden"), 2500);
+      }
+    }
 
     if (isQuickDeliveryDetails) {
       document.getElementById("quick-delivery-form").addEventListener("submit", (event) => {

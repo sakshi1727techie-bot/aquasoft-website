@@ -66,12 +66,69 @@
     modal.classList.remove("flex");
   };
 
+  function addMobileBottomNavigation() {
+    if (!document.body || document.querySelector(".mobile-bottom-nav")) return;
+
+    const links = [
+      { label: "Home", icon: "home", href: "../home_aquasoft_enterprises/code.html" },
+      { label: "You", icon: "person_outline", href: "../my_orders_aquasoft_enterprises/code.html" },
+      { label: "More", icon: "more_horiz", href: "../shop_all_aquasoft_enterprises/code.html" },
+      { label: "Cart", icon: "shopping_cart", href: "../shopping_cart_aquasoft_enterprises/code.html" },
+    ];
+    const nav = document.createElement("nav");
+    nav.className = "mobile-bottom-nav";
+    nav.setAttribute("aria-label", "Mobile navigation");
+
+    for (const link of links) {
+      const anchor = document.createElement("a");
+      anchor.className = "mobile-bottom-nav__item";
+      anchor.href = link.href;
+      anchor.innerHTML = `<span class="material-symbols-outlined" aria-hidden="true">${link.icon}</span><span>${link.label}</span>`;
+      if (new URL(link.href, window.location.href).pathname === window.location.pathname) {
+        anchor.classList.add("is-active");
+        anchor.setAttribute("aria-current", "page");
+      }
+      nav.appendChild(anchor);
+    }
+
+    const menuButton = document.createElement("a");
+    menuButton.className = "mobile-bottom-nav__item";
+    menuButton.href = "../menu_aquasoft_enterprises/code.html";
+    if (window.location.pathname.includes("/menu_aquasoft_enterprises/")) {
+      menuButton.classList.add("is-active");
+      menuButton.setAttribute("aria-current", "page");
+    }
+    menuButton.setAttribute("aria-label", "Open navigation menu");
+    menuButton.setAttribute("aria-expanded", "false");
+    menuButton.innerHTML = '<span class="material-symbols-outlined" aria-hidden="true">menu</span><span>Menu</span>';
+    menuButton.addEventListener("click", () => {
+      window.location.href = "../menu_aquasoft_enterprises/code.html";
+    });
+    nav.appendChild(menuButton);
+    document.body.appendChild(nav);
+  }
+
+  addMobileBottomNavigation();
+
   document.addEventListener("click", (event) => {
-    const button = event.target.closest("#mobile-menu-btn");
+    const button = event.target.closest("#mobile-menu-btn, .mobile-bottom-nav button");
     if (!button) return;
+    if (button.matches(".mobile-bottom-nav button")) {
+      window.location.href = "../menu_aquasoft_enterprises/code.html";
+      return;
+    }
     const menu = document.getElementById("mobile-nav");
-    if (!menu) return;
+    if (!menu) {
+      if (button.matches(".mobile-bottom-nav button")) {
+        window.location.href = "../shop_all_aquasoft_enterprises/code.html";
+      }
+      return;
+    }
     const expanded = menu.classList.toggle("hidden") === false;
     button.setAttribute("aria-expanded", String(expanded));
+    const headerButton = document.getElementById("mobile-menu-btn");
+    if (headerButton && headerButton !== button) {
+      headerButton.setAttribute("aria-expanded", String(expanded));
+    }
   });
 })();

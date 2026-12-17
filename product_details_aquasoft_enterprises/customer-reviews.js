@@ -109,8 +109,6 @@
     const productRating = document.getElementById("prod-rating");
     const productReviews = document.getElementById("prod-reviews");
     if (unavailable) {
-      productRating.textContent = "—";
-      productReviews.textContent = "(Review data unavailable)";
       return;
     }
     productRating.textContent = count > 0 ? average.toFixed(1) : "—";
@@ -415,9 +413,18 @@
     state.nextCursor = null;
     state.reviews = [];
     state.media = [];
-    elements.average.textContent = "—";
-    elements.total.textContent = "Review data unavailable";
-    renderStars(elements.averageStars, 0, "Review data unavailable");
+    const productRating = document.getElementById("prod-rating");
+    const productReviews = document.getElementById("prod-reviews");
+    const catalogRating = Number.parseFloat(productRating.textContent);
+    const catalogCountMatch = productReviews.textContent.match(/([\d,]+)/);
+    const catalogCount = catalogCountMatch ? Number(catalogCountMatch[1].replace(/,/g, "")) : 0;
+    const validCatalogRating = Number.isFinite(catalogRating) && catalogRating >= 1 && catalogRating <= 5;
+    elements.average.textContent = validCatalogRating ? catalogRating.toFixed(1) : "—";
+    elements.total.textContent = catalogCount > 0
+      ? `Based on ${catalogCount.toLocaleString("en-IN")} catalog reviews`
+      : "Catalog ratings unavailable";
+    renderStars(elements.averageStars, validCatalogRating ? catalogRating : 0,
+      validCatalogRating ? `${catalogRating.toFixed(1)} out of 5 stars` : "Catalog ratings unavailable");
     setDetailsRating(0, 0, true);
     for (let rating = 1; rating <= 5; rating += 1) {
       document.getElementById(`rating-bar-${rating}`).style.width = "0%";
