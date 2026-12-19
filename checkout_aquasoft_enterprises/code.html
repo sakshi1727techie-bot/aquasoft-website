@@ -1,0 +1,746 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Checkout — AquaSoft Enterprises</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;family=Wix+Madefor+Display:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0,1&amp;display=block" rel="stylesheet">
+  <link rel="stylesheet" href="../shared-navigation.css">
+  <script src="../shared-header.js?v=20261217" defer></script>
+  <style>
+    .checkout-heading-icon,
+    .checkout-card-icon {
+      display: none;
+    }
+
+    .checkout-payment-option__status {
+      display: none;
+    }
+
+    .checkout-cart-products {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .checkout-cart-product {
+      display: flex;
+      gap: 16px;
+      border-bottom: 1px solid #dce6ee;
+      padding: 16px 0;
+    }
+
+    .checkout-cart-product-media {
+      display: flex;
+      width: 96px;
+      height: 96px;
+      flex: 0 0 96px;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid #e1edf2;
+      border-radius: 12px;
+      background: #f5fbfd;
+      padding: 8px;
+    }
+
+    .checkout-cart-product-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    .checkout-cart-product-details {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .checkout-cart-product-category {
+      color: #00658a;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .checkout-cart-product-name {
+      margin-top: 4px;
+      overflow-wrap: anywhere;
+      color: #171c1f;
+      font-weight: 600;
+      line-height: 1.4;
+    }
+
+    .checkout-cart-product-quantity,
+    .checkout-cart-product-price {
+      margin-top: 7px;
+      color: #424750;
+      font-size: 13px;
+    }
+
+    .checkout-cart-product-stock {
+      display: inline-block;
+      max-width: 100%;
+      margin-top: 7px;
+      border: 1px solid #f1d4d1;
+      border-radius: 8px;
+      background: #fff7f6;
+      padding: 5px 8px;
+      color: #8c3029;
+      font-size: 11px;
+      line-height: 1.4;
+    }
+
+    @media (max-width: 767px) {
+      body.checkout-page {
+        padding-bottom: 0 !important;
+      }
+
+      body.checkout-page .mobile-bottom-nav {
+        display: none !important;
+      }
+
+      .checkout-page main {
+        padding: 22px 14px 30px !important;
+      }
+
+      .checkout-page main > section {
+        max-width: 620px;
+      }
+
+      .checkout-page .checkout-heading {
+        margin-bottom: 16px;
+        padding: 17px 16px 16px;
+        border: 1px solid #d9eaf0;
+        border-radius: 17px;
+        background:
+          radial-gradient(circle at 100% 0, rgba(0, 163, 199, 0.12), transparent 9rem),
+          linear-gradient(135deg, #ffffff, #f3fbfd);
+        box-shadow: 0 8px 22px rgba(7, 42, 74, 0.07);
+      }
+
+      .checkout-page .checkout-eyebrow {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        color: #007f91;
+        font-size: 10px;
+        font-weight: 700;
+        letter-spacing: 0.15em;
+        line-height: 1.2;
+        text-transform: uppercase;
+      }
+
+      .checkout-page .checkout-eyebrow::before {
+        width: 20px;
+        height: 2px;
+        border-radius: 2px;
+        background: #00a3c7;
+        content: "";
+      }
+
+      .checkout-page .checkout-title {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        margin-top: 6px;
+        color: #003562;
+        font-size: clamp(29px, 8vw, 34px);
+        font-weight: 700;
+        letter-spacing: -0.035em;
+        line-height: 1.08;
+      }
+
+      .checkout-page .checkout-heading-icon {
+        display: grid;
+        width: 42px;
+        height: 42px;
+        flex: 0 0 42px;
+        place-items: center;
+        border: 1px solid #cceaf0;
+        border-radius: 13px;
+        background: #e9f8fa;
+        color: #007f91;
+      }
+
+      .checkout-page .checkout-heading-icon svg {
+        width: 22px;
+        height: 22px;
+      }
+
+      .checkout-page .checkout-description {
+        max-width: 34rem;
+        margin-top: 8px;
+        color: #526371;
+        font-size: 13px;
+        line-height: 1.5;
+      }
+
+      .checkout-page #checkout-content {
+        gap: 14px;
+        margin-top: 0;
+      }
+
+      .checkout-page .checkout-panel {
+        min-width: 0;
+        padding: 16px !important;
+        border: 1px solid #d8e6ed;
+        border-radius: 16px;
+        background: #ffffff;
+        box-shadow: 0 8px 22px rgba(7, 42, 74, 0.07);
+      }
+
+      .checkout-page .checkout-card-heading {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .checkout-page .checkout-card-heading h2 {
+        font-size: 19px;
+        font-weight: 700;
+        letter-spacing: -0.015em;
+        line-height: 1.25;
+      }
+
+      .checkout-page .checkout-card-icon {
+        display: grid;
+        width: 34px;
+        height: 34px;
+        flex: 0 0 34px;
+        place-items: center;
+        border-radius: 11px;
+        background: #eaf8fb;
+        color: #007f91;
+      }
+
+      .checkout-page .checkout-card-icon svg {
+        width: 18px;
+        height: 18px;
+      }
+
+      .checkout-page .checkout-product {
+        align-items: flex-start;
+        gap: 12px;
+        margin-top: 15px;
+        padding-bottom: 15px;
+      }
+
+      .checkout-page .checkout-cart-product {
+        gap: 12px;
+        padding: 15px 0;
+      }
+
+      .checkout-page .checkout-cart-product-media {
+        width: 78px;
+        height: 78px;
+        flex-basis: 78px;
+        padding: 6px;
+      }
+
+      .checkout-page .checkout-cart-product-name {
+        font-size: 14px;
+        line-height: 1.35;
+      }
+
+      .checkout-page .checkout-cart-product-quantity,
+      .checkout-page .checkout-cart-product-price {
+        font-size: 12px;
+      }
+
+      .checkout-page #checkout-product-media {
+        width: 78px;
+        height: 78px;
+        flex: 0 0 78px;
+        padding: 6px;
+        border: 1px solid #e1edf2;
+        border-radius: 12px;
+        background: #f5fbfd;
+      }
+
+      .checkout-page #checkout-product-name {
+        overflow-wrap: anywhere;
+        font-size: 14px;
+        font-weight: 650;
+        line-height: 1.35;
+      }
+
+      .checkout-page .checkout-quantity {
+        margin-top: 7px;
+        color: #425563;
+        font-size: 12px;
+      }
+
+      .checkout-page #checkout-stock-status {
+        display: inline-block;
+        max-width: 100%;
+        margin-top: 7px;
+        padding: 5px 8px;
+        border: 1px solid #f1d4d1;
+        border-radius: 8px;
+        background: #fff7f6;
+        color: #8c3029;
+        font-size: 11px;
+        font-weight: 500;
+        line-height: 1.4;
+      }
+
+      .checkout-page .checkout-totals {
+        gap: 12px;
+        padding-top: 14px;
+      }
+
+      .checkout-page .checkout-totals > div {
+        align-items: baseline;
+        font-size: 13px;
+      }
+
+      .checkout-page .checkout-totals dd {
+        flex-shrink: 0;
+        white-space: nowrap;
+      }
+
+      .checkout-page .checkout-total-row {
+        align-items: center !important;
+        margin-top: 2px;
+        padding: 11px 12px !important;
+        border: 0;
+        border-radius: 11px;
+        background: linear-gradient(100deg, #eef9fb, #f3f8fc);
+        font-size: 16px !important;
+      }
+
+      .checkout-page .checkout-total-row dt,
+      .checkout-page .checkout-total-row dd {
+        color: #003f70;
+        font-weight: 700;
+      }
+
+      .checkout-page .checkout-payment-description {
+        margin-top: 8px;
+        color: #526371;
+        font-size: 13px;
+        line-height: 1.5;
+      }
+
+      .checkout-page .checkout-payment-list {
+        gap: 10px;
+        margin-top: 15px;
+      }
+
+      .checkout-page .checkout-payment-option {
+        align-items: flex-start;
+        gap: 10px;
+        padding: 12px;
+        border-color: #dce7ed;
+        border-radius: 12px;
+        background: #f8fbfc;
+        opacity: 1;
+      }
+
+      .checkout-page .checkout-payment-option input {
+        margin-top: 2px;
+        accent-color: #007f91;
+      }
+
+      .checkout-page .checkout-payment-option__body {
+        min-width: 0;
+        flex: 1;
+      }
+
+      .checkout-page .checkout-payment-option__heading {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 6px;
+        color: #171c1f;
+        font-size: 13px;
+        font-weight: 650;
+        line-height: 1.35;
+      }
+
+      .checkout-page .checkout-payment-option__status {
+        display: inline-block;
+        flex: 0 0 auto;
+        padding: 3px 7px;
+        border-radius: 999px;
+        background: #e9edf0;
+        color: #53616d;
+        font-size: 10px;
+        font-weight: 700;
+        letter-spacing: 0.04em;
+        line-height: 1.3;
+        text-transform: uppercase;
+      }
+
+      .checkout-page .checkout-payment-option__message {
+        display: block;
+        margin-top: 5px;
+        color: #526371;
+        font-size: 12px;
+        line-height: 1.45;
+      }
+
+      .checkout-page .checkout-order-button {
+        min-height: 46px;
+        margin-top: 16px;
+        border: 1px solid #c5cbd2;
+        background: #e5e9ec;
+        color: #58636c;
+        font-size: 13px;
+        opacity: 1;
+      }
+
+      .checkout-page .checkout-return-link {
+        min-height: 44px;
+        border-color: #a9cbd7;
+        border-radius: 10px;
+        color: #005b75;
+      }
+    }
+  </style>
+</head>
+<body class="checkout-page min-h-screen flex flex-col bg-[#f6fafd] font-[Instrument_Sans] text-[#171c1f]">
+  <header class="site-header sticky top-0 z-40 border-b bg-white">
+    <div class="site-main-header-row mx-auto flex max-w-[1360px] items-center justify-between gap-4 px-4 py-2 lg:px-6">
+      <a href="../home_aquasoft_enterprises/code.html" class="inline-flex shrink-0 items-center">
+        <img src="../home_aquasoft_enterprises/images/aquasoft-logo.png" alt="AquaSoft Enterprises Logo" class="site-header-logo h-[40px] w-auto object-contain">
+      </a>
+      <div class="site-header-actions flex items-center gap-2">
+        <a href="../shopping_cart_aquasoft_enterprises/code.html" class="inline-flex h-9 items-center gap-2 rounded bg-[#E3F3FF] px-3 text-sm font-semibold text-[#00344A]">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">shopping_cart</span>
+          Cart
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1 px-4 py-8 md:py-10">
+    <section class="mx-auto w-full max-w-[900px]">
+      <header class="checkout-heading">
+        <p class="checkout-eyebrow text-sm font-semibold uppercase tracking-wider text-[#00658A]">Order review</p>
+        <h1 class="checkout-title text-3xl font-bold text-[#003562]">
+          Checkout
+          <span class="checkout-heading-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3.75h7l4 4V20a1.5 1.5 0 0 1-1.5 1.5h-9A1.5 1.5 0 0 1 6 20V5.25a1.5 1.5 0 0 1 1-1.5Z"/><path d="M14 4v4h4"/><path d="M9 13h6M9 16.5h6"/></svg>
+          </span>
+        </h1>
+        <p class="checkout-description mt-2 text-sm leading-6 text-[#424750]">Review the selected product and quantity. Payment and order placement are not active yet.</p>
+      </header>
+
+      <div id="checkout-message" class="mt-5 rounded-lg border border-[#dce6ee] bg-white p-5 text-sm text-[#424750]" role="status" aria-live="polite">
+        Loading your checkout…
+      </div>
+
+      <div id="checkout-content" class="mt-5 hidden grid gap-5 lg:grid-cols-[1.4fr_1fr]">
+        <section class="checkout-panel rounded-xl border border-[#dce6ee] bg-white p-5 shadow-sm md:p-6" aria-labelledby="summary-heading">
+          <div class="checkout-card-heading">
+            <span class="checkout-card-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5h16v13H4z"/><path d="M7 8.5h10M7 12h4M7 15.5h3"/><path d="m15 15 1.5 1.5L20 13"/></svg>
+            </span>
+            <h2 id="summary-heading" class="text-xl font-bold text-[#003562]">Order Summary</h2>
+          </div>
+          <article id="checkout-single-product" class="checkout-product mt-5 flex gap-4 border-b border-[#dce6ee] pb-5">
+            <div id="checkout-product-media" class="flex h-24 w-24 shrink-0 items-center justify-center rounded-lg bg-[#f6fafd] p-2">
+              <img id="checkout-product-image" src="" alt="" class="h-full w-full object-contain">
+            </div>
+            <div class="min-w-0 flex-1">
+              <p id="checkout-product-category" class="text-xs font-semibold uppercase tracking-wide text-[#00658A]"></p>
+              <h3 id="checkout-product-name" class="mt-1 font-semibold text-[#171c1f]"></h3>
+              <p class="checkout-quantity mt-2 text-sm text-[#424750]">Quantity: <span id="checkout-product-quantity" class="font-semibold"></span></p>
+              <p id="checkout-stock-status" class="mt-1 text-xs text-[#8c1d18]"></p>
+            </div>
+          </article>
+          <div id="checkout-cart-products" class="checkout-cart-products hidden" aria-label="Cart products"></div>
+          <dl class="checkout-totals grid gap-3 pt-4 text-sm">
+            <div id="checkout-unit-price-row" class="flex justify-between gap-4">
+              <dt class="text-[#424750]">Unit price</dt>
+              <dd id="checkout-unit-price" class="font-semibold tabular-nums"></dd>
+            </div>
+            <div class="flex justify-between gap-4">
+              <dt class="text-[#424750]">Items total</dt>
+              <dd id="checkout-subtotal" class="font-semibold tabular-nums"></dd>
+            </div>
+            <div class="flex justify-between gap-4">
+              <dt class="text-[#424750]">Delivery</dt>
+              <dd class="font-semibold text-[#137333]">Free — ₹0</dd>
+            </div>
+            <div class="checkout-total-row flex justify-between gap-4 border-t border-[#dce6ee] pt-3 text-base">
+              <dt class="font-bold text-[#003562]">Total</dt>
+              <dd id="checkout-total" class="font-bold text-[#003562] tabular-nums"></dd>
+            </div>
+          </dl>
+        </section>
+
+        <section class="checkout-panel rounded-xl border border-[#dce6ee] bg-white p-5 shadow-sm md:p-6" aria-labelledby="payment-heading">
+          <div class="checkout-card-heading">
+            <span class="checkout-card-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18M7 15h3"/></svg>
+            </span>
+            <h2 id="payment-heading" class="text-xl font-bold text-[#003562]">Payment Options</h2>
+          </div>
+          <p class="checkout-payment-description mt-2 text-sm leading-6 text-[#424750]">Payment and order placement remain disabled until stock handling and payment requirements are confirmed.</p>
+
+          <div class="checkout-payment-list mt-5 grid gap-3">
+            <label class="checkout-payment-option flex cursor-not-allowed items-start gap-3 rounded-lg border border-[#dce6ee] bg-[#f6fafd] p-4 opacity-70">
+              <input type="radio" name="payment-method" value="cod" disabled class="mt-1">
+              <span class="checkout-payment-option__body">
+                <span class="checkout-payment-option__heading block font-semibold text-[#171c1f]">
+                  <span>Cash on Delivery (COD)</span>
+                  <span class="checkout-payment-option__status">Disabled</span>
+                </span>
+                <span class="checkout-payment-option__message mt-1 block text-xs leading-5 text-[#424750]">Disabled until the stock policy is confirmed.</span>
+              </span>
+            </label>
+            <label class="checkout-payment-option flex cursor-not-allowed items-start gap-3 rounded-lg border border-[#dce6ee] bg-[#f6fafd] p-4 opacity-70">
+              <input type="radio" name="payment-method" value="online" disabled class="mt-1">
+              <span class="checkout-payment-option__body">
+                <span class="checkout-payment-option__heading block font-semibold text-[#171c1f]">
+                  <span>Online Payment</span>
+                  <span class="checkout-payment-option__status">Disabled</span>
+                </span>
+                <span class="checkout-payment-option__message mt-1 block text-xs leading-5 text-[#424750]">Disabled until a payment gateway is integrated.</span>
+              </span>
+            </label>
+          </div>
+
+          <button type="button" disabled class="checkout-order-button mt-5 inline-flex h-11 w-full cursor-not-allowed items-center justify-center rounded-md bg-[#c2c6d1] px-5 text-sm font-semibold text-white" aria-disabled="true">
+            Place Order — Unavailable
+          </button>
+          <a href="../shopping_cart_aquasoft_enterprises/code.html" class="checkout-return-link mt-3 inline-flex h-11 w-full items-center justify-center rounded-md border border-[#003562] px-5 text-sm font-semibold text-[#003562] hover:bg-[#e3f3ff]">Return to Cart</a>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer mt-auto border-t">
+    <div class="mx-auto flex max-w-[1360px] flex-wrap items-center justify-between gap-2 px-4 py-5 text-xs lg:px-6">
+      <span>© 2026 AquaSoft Enterprises. All Rights Reserved.</span>
+      <span>Pure Hydration. Trusted Quality.</span>
+    </div>
+  </footer>
+
+  <script>
+    const checkoutParameters = new URLSearchParams(window.location.search);
+    const productCode = checkoutParameters.get("product") || "";
+    const quantityText = checkoutParameters.get("quantity") || "";
+    const quantity = Number(quantityText);
+    const cartCheckoutRequested = checkoutParameters.get("source") === "cart";
+    const checkoutMessage = document.getElementById("checkout-message");
+    const checkoutContent = document.getElementById("checkout-content");
+
+    function showCheckoutMessage(message, isError) {
+      checkoutMessage.textContent = message;
+      checkoutMessage.classList.remove("hidden", "border-[#b3261e]", "bg-[#fceeee]", "text-[#8c1d18]");
+      if (isError) checkoutMessage.classList.add("border-[#b3261e]", "bg-[#fceeee]", "text-[#8c1d18]");
+    }
+
+    function formatRupees(amount) {
+      return "₹" + amount.toLocaleString("en-IN", {
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 2
+      });
+    }
+
+    function readPersistedCart() {
+      const rawCart = localStorage.getItem("aquasoft_cart");
+      if (!rawCart) throw new Error("Your saved cart is empty. Return to Cart and add a product.");
+
+      let cart;
+      try {
+        cart = JSON.parse(rawCart);
+      } catch {
+        throw new Error("Your saved cart could not be read. Return to Cart and try again.");
+      }
+
+      if (!Array.isArray(cart) || cart.length === 0) {
+        throw new Error("Your saved cart is empty. Return to Cart and add a product.");
+      }
+
+      return cart.map((item) => {
+        if (
+          !item
+          || typeof item.id !== "string"
+          || !/^[a-z0-9][a-z0-9-]{0,99}$/i.test(item.id)
+          || !Number.isSafeInteger(item.qty)
+          || item.qty < 1
+        ) {
+          throw new Error("Your saved cart contains invalid product information. Return to Cart and review it.");
+        }
+        return { productCode: item.id, quantity: item.qty };
+      });
+    }
+
+    function makeAuthUrl() {
+      const url = new URL("../customer_auth_aquasoft_enterprises/code.html", window.location.href);
+      url.searchParams.set("next", "checkout");
+      if (cartCheckoutRequested) {
+        url.searchParams.set("source", "cart");
+        return url.href;
+      }
+      url.searchParams.set("product", productCode);
+      url.searchParams.set("quantity", quantityText);
+      return url.href;
+    }
+
+    function setCheckoutTotals(subtotal) {
+      document.getElementById("checkout-subtotal").textContent = formatRupees(subtotal);
+      document.getElementById("checkout-total").textContent = formatRupees(subtotal);
+    }
+
+    function appendCartProduct(product, item) {
+      const article = document.createElement("article");
+      article.className = "checkout-cart-product";
+
+      const media = document.createElement("div");
+      media.className = "checkout-cart-product-media";
+      if (typeof product.image === "string" && product.image.trim()) {
+        const image = document.createElement("img");
+        const imagePath = product.image.replace(/^(?:\.\.\/|\/)+/, "");
+        image.src = new URL(imagePath, new URL("../", window.location.href)).href;
+        image.alt = product.name;
+        media.appendChild(image);
+      } else {
+        media.classList.add("hidden");
+      }
+
+      const details = document.createElement("div");
+      details.className = "checkout-cart-product-details";
+
+      const category = document.createElement("p");
+      category.className = "checkout-cart-product-category";
+      category.textContent = product.category_label || product.subcategory || "";
+
+      const name = document.createElement("h3");
+      name.className = "checkout-cart-product-name";
+      name.textContent = product.name;
+
+      const itemQuantity = document.createElement("p");
+      itemQuantity.className = "checkout-cart-product-quantity";
+      itemQuantity.textContent = `Quantity: ${item.quantity.toLocaleString("en-IN")}`;
+
+      const itemPrice = document.createElement("p");
+      itemPrice.className = "checkout-cart-product-price";
+      itemPrice.textContent = `Unit price: ${formatRupees(Number(product.price))} · Line total: ${formatRupees(Number(product.price) * item.quantity)}`;
+
+      const stock = document.createElement("p");
+      stock.className = "checkout-cart-product-stock";
+      stock.textContent = Number(product.stock_quantity) > 0
+        ? "Order placement is disabled until stock handling is confirmed."
+        : "No stock is currently recorded. Order placement is disabled.";
+
+      details.append(category, name, itemQuantity, itemPrice, stock);
+      article.append(media, details);
+      document.getElementById("checkout-cart-products").appendChild(article);
+    }
+
+    async function loadCheckout() {
+      let cartItems = [];
+      if (cartCheckoutRequested) {
+        try {
+          cartItems = readPersistedCart();
+        } catch (error) {
+          showCheckoutMessage(error.message || "Your saved cart could not be loaded.", true);
+          return;
+        }
+      } else if (
+        !/^[a-z0-9][a-z0-9-]{0,99}$/.test(productCode)
+        || !/^[1-9][0-9]*$/.test(quantityText)
+        || !Number.isSafeInteger(quantity)
+      ) {
+        showCheckoutMessage("The selected product or quantity is invalid. Return to Product Details and try again.", true);
+        return;
+      }
+
+      try {
+        const sessionResponse = await fetch("../api/auth.php", {
+          credentials: "same-origin",
+          cache: "no-store"
+        });
+        const session = await sessionResponse.json();
+        if (!sessionResponse.ok || session.success !== true) {
+          throw new Error("Unable to verify your account. Please try again.");
+        }
+        if (!session.authenticated) {
+          window.location.replace(makeAuthUrl());
+          return;
+        }
+
+        const productsResponse = await fetch("../api/products.php", { cache: "no-store" });
+        const catalog = await productsResponse.json();
+        if (!productsResponse.ok || catalog.success !== true || !Array.isArray(catalog.products)) {
+          throw new Error("Products could not be verified. Please try again.");
+        }
+        if (cartCheckoutRequested) {
+          const cartProducts = cartItems.map((item) => {
+            const product = catalog.products.find((entry) => entry.product_code === item.productCode);
+            if (!product) {
+              throw new Error("A cart product is no longer available. Return to Cart and review your items.");
+            }
+
+            const unitPrice = Number(product.price);
+            const lineTotal = unitPrice * item.quantity;
+            if (!Number.isFinite(unitPrice) || unitPrice < 0 || !Number.isFinite(lineTotal)) {
+              throw new Error("A cart product price could not be verified.");
+            }
+            return { product, item, lineTotal };
+          });
+          const subtotal = cartProducts.reduce((total, entry) => total + entry.lineTotal, 0);
+          if (!Number.isFinite(subtotal)) throw new Error("The cart total could not be verified.");
+
+          const cartContainer = document.getElementById("checkout-cart-products");
+          cartContainer.replaceChildren();
+          for (const entry of cartProducts) appendCartProduct(entry.product, entry.item);
+          document.getElementById("checkout-single-product").classList.add("hidden");
+          document.getElementById("checkout-unit-price-row").classList.add("hidden");
+          cartContainer.classList.remove("hidden");
+          setCheckoutTotals(subtotal);
+          checkoutMessage.classList.add("hidden");
+          checkoutContent.classList.remove("hidden");
+          return;
+        }
+
+        const product = catalog.products.find((item) => item.product_code === productCode);
+        if (!product) {
+          throw new Error("This product is no longer available. Return to Product Details.");
+        }
+
+        const unitPrice = Number(product.price);
+        const subtotal = unitPrice * quantity;
+        if (!Number.isFinite(unitPrice) || unitPrice < 0 || !Number.isFinite(subtotal)) {
+          throw new Error("The product price could not be verified.");
+        }
+
+        document.getElementById("checkout-product-name").textContent = product.name;
+        document.getElementById("checkout-product-category").textContent = product.category_label || product.subcategory || "";
+        document.getElementById("checkout-product-quantity").textContent = quantity.toLocaleString("en-IN");
+        document.getElementById("checkout-unit-price").textContent = formatRupees(unitPrice);
+        document.getElementById("checkout-subtotal").textContent = formatRupees(subtotal);
+        document.getElementById("checkout-total").textContent = formatRupees(subtotal);
+        document.getElementById("checkout-stock-status").textContent =
+          Number(product.stock_quantity) > 0
+            ? "Order placement is disabled until stock handling is confirmed."
+            : "No stock is currently recorded. Order placement is disabled.";
+
+        const image = document.getElementById("checkout-product-image");
+        if (typeof product.image === "string" && product.image.trim()) {
+          const imagePath = product.image.replace(/^(?:\.\.\/|\/)+/, "");
+          image.src = new URL(imagePath, new URL("../", window.location.href)).href;
+          image.alt = product.name;
+        } else {
+          image.classList.add("hidden");
+        }
+
+        checkoutMessage.classList.add("hidden");
+        checkoutContent.classList.remove("hidden");
+      } catch (error) {
+        showCheckoutMessage(error.message || "Unable to load checkout. Please try again.", true);
+      }
+    }
+
+    loadCheckout();
+  </script>
+</body>
+</html>
