@@ -1,0 +1,683 @@
+[
+  {
+    "product_code": "as-ro-12",
+    "name": "AquaSoft PureFlow RO+UV+TDS 12L",
+    "category": "home-purifiers",
+    "subcategory": "RO Water Purifiers",
+    "price": 12999,
+    "mrp": 16500,
+    "rating": 4.8,
+    "reviews_count": 142,
+    "newest_rank": 1,
+    "badge": "Popular",
+    "description": "A 7-stage RO, UV and TDS-control purifier with a 12-liter food-grade tank, designed for municipal and borewell water up to 2000 ppm.",
+    "specifications": {
+      "cap": "12–15 Liters / Hour",
+      "tds": "Up to 2000 ppm",
+      "mount_type": "Wall Mount / Countertop",
+      "stages": "Sediment, Pre-Carbon, RO, UV, TDS, Post-Carbon",
+      "power": "230V AC / 24V DC SMPS",
+      "material": "ABS Food-Grade Plastic"
+    },
+    "primary_image": "../home_aquasoft_enterprises/images/Home%20Purifiers1.jpg",
+    "gallery_images": [
+      "../home_aquasoft_enterprises/images/Home%20Purifiers1.jpg",
+      "../home_aquasoft_enterprises/images/Home%20Purifiers2.jpg",
+      "../home_aquasoft_enterprises/images/Home%20Purifiers4.webp",
+      "../home_aquasoft_enterprises/images/water-purifier-2.jpg"
+    ]
+  },
+  {
+    "product_code": "as-uv-08",
+    "name": "AquaSoft Crystal UV+UF Purifier 8L",
+    "category": "home-purifiers",
+    "subcategory": "UV/UF Purifiers",
+    "price": 7499,
+    "mrp": 9800,
+    "rating": 4.6,
+    "reviews_count": 98,
+    "newest_rank": 2,
+    "badge": "Best Seller",
+    "description": "Compact 8-liter UV+UF purification for low-TDS municipal water, with rapid filtration and a transparent, easy-monitor tank.",
+    "specifications": {
+      "cap": "15 Liters / Hour",
+      "tds": "Up to 1500 ppm",
+      "mount_type": "Wall Mount / Countertop",
+      "stages": "Sediment, Activated Carbon, UF, UV",
+      "power": "230V AC",
+      "material": "Food-Grade ABS"
+    },
+    "primary_image": "../home_aquasoft_enterprises/images/Home%20Purifiers5.avif",
+    "gallery_images": [
+      "../home_aquasoft_enterprises/images/Home%20Purifiers5.avif",
+      "../home_aquasoft_enterprises/images/Home%20Purifiers6.webp",
+      "../home_aquasoft_enterprises/images/Home%20Purifiers7.webp",
+      "../home_aquasoft_enterprises/images/Home%20Purifiers8.webp"
+    ]
+  },
+  {
+    "product_code": "as-cop-12",
+    "name": "AquaSoft CopperMax Alkaline RO 12L",
+    "category": "home-purifiers",
+    "subcategory": "Copper/Alkaline Purifiers",
+    "price": 14999,
+    "mrp": 18900,
+    "rating": 4.9,
+    "reviews_count": 176,
+    "newest_rank": 10,
+    "badge": "New",
+    "description": "RO purification enhanced with alkaline and copper stages, plus UV protection and a 12-liter storage tank for everyday family use.",
+    "specifications": {
+      "cap": "15 Liters / Hour",
+      "tds": "Up to 2000 ppm",
+      "mount_type": "Wall Mount / Countertop",
+      "stages": "RO, Alkaline, Copper, UV, Post-Carbon",
+      "power": "230V AC / 24V DC SMPS",
+      "material": "Copper-Infused ABS"
+    },
+    "primary_image": "../home_aquasoft_enterprises/images/Home%20Purifiers9.webp",
+    "gallery_images": [
+      "../home_aquasoft_enterprises/images/Home%20Purifiers9.webp",
+      "../home_aquasoft_enterprises/images/Home%20Purifiers10.jpeg",
+      "../home_aquasoft_enterprises/images/Home%20Purifiers11.jpg",
+      "../home_aquasoft_enterprises/images/Home%20Purifiers12.webp"
+    ]
+  },
+  {
+    "product_code": "as-com-25",
+    "name": "AquaSoft 25 LPH Commercial RO System",
+    "category": "commercial-ro",
+    "subcategory": "25 LPH RO Plants",
+    "price": 24500,
+    "mrp": 29000,
+    "rating": 4.7,
+    "reviews_count": 64,
+    "newest_rank": 5,
+    "badge": "Commercial",
+    "description": "A compact 25 LPH commercial RO plant for offices, cafes and schools, supplied on a durable skid with a booster pump.",
+    "specifications": {
+      "cap": "25 Liters / Hour",
+      "tds": "Up to 3000 ppm",
+      "mount_type": "Floor / Frame Mount",
+      "stages": "Sand, Carbon, Micron, RO Membrane, UV",
+      "power": "230V AC",
+      "material": "SS & FRP Components"
+    },
+    "primary_image": "../home_aquasoft_enterprises/images/Commercial%20RO7.webp",
+    "gallery_images": [
+      "../home_aquasoft_enterprises/images/Commercial%20RO7.webp",
+      "../home_aquasoft_enterprises/images/Commercial%20RO5.webp",
+      "../home_aquasoft_enterprises/images/Commercial%20RO1.webp",
+      "../home_aquasoft_enterprises/images/commercial-ro-1.jpg"
+    ]
+  },
+  {
+    "product_code": "as-com-50",
+    "name": "AquaSoft 50 LPH Commercial RO Plant",
+    "category": "commercial-ro",
+    "subcategory": "50 LPH RO Plants",
+    "price": 38999,
+    "mrp": 46000,
+    "rating": 4.8,
+    "reviews_count": 51,
+    "newest_rank": 6,
+    "badge": "Best Seller",
+    "description": "Heavy-duty 50 LPH RO plant for restaurants and commercial kitchens, with multi-stage filtration and high-pressure operation.",
+    "specifications": {
+      "cap": "50 Liters / Hour",
+      "tds": "Up to 3000 ppm",
+      "mount_type": "Floor / Skid Mount",
+      "stages": "Multimedia, Carbon, Micron, RO, UV",
+      "power": "230V AC",
+      "material": "SS 304 & FRP"
+    },
+    "primary_image": "../home_aquasoft_enterprises/images/Commercial%20RO8.webp",
+    "gallery_images": [
+      "../home_aquasoft_enterprises/images/Commercial%20RO8.webp",
+      "../home_aquasoft_enterprises/images/Commercial%20RO9.webp",
+      "../home_aquasoft_enterprises/images/Commercial%20RO4.webp",
+      "../home_aquasoft_enterprises/images/commercial-ro-2.jpg"
+    ]
+  },
+  {
+    "product_code": "as-com-100",
+    "name": "AquaSoft 100 LPH Industrial RO Plant",
+    "category": "commercial-ro",
+    "subcategory": "100 LPH RO Plants",
+    "price": 64500,
+    "mrp": 75000,
+    "rating": 4.9,
+    "reviews_count": 33,
+    "newest_rank": 9,
+    "badge": "Commercial",
+    "description": "Industrial-grade 100 LPH RO system for factories and institutions, with robust pumps, FRP membranes and optional softening.",
+    "specifications": {
+      "cap": "100 Liters / Hour",
+      "tds": "Up to 4000 ppm",
+      "mount_type": "Floor / Industrial Frame",
+      "stages": "Sand, Carbon, Softener, Micron, Dual RO",
+      "power": "Three-Phase / 230V",
+      "material": "SS 304 & FRP"
+    },
+    "primary_image": "../home_aquasoft_enterprises/images/Commercial%20RO10.webp",
+    "gallery_images": [
+      "../home_aquasoft_enterprises/images/Commercial%20RO10.webp",
+      "../home_aquasoft_enterprises/images/Commercial%20RO3.jpg",
+      "../home_aquasoft_enterprises/images/Commercial%20RO6.jpg",
+      "../home_aquasoft_enterprises/images/commercial-ro-3.jpg"
+    ]
+  },
+  {
+    "product_code": "as-mem-80",
+    "name": "AquaSoft 80 GPD RO Membrane",
+    "category": "filters-parts",
+    "subcategory": "RO Membranes",
+    "price": 1299,
+    "mrp": 1650,
+    "rating": 4.8,
+    "reviews_count": 230,
+    "newest_rank": 3,
+    "badge": "Best Seller",
+    "description": "An 80 GPD thin-film composite RO membrane for domestic purifiers, supplying consistent water flow and dissolved-solids rejection.",
+    "specifications": {
+      "cap": "80 Gallons / Day",
+      "tds": "Up to 2000 ppm",
+      "mount_type": "Standard Inline Housing",
+      "stages": "TFC Reverse Osmosis",
+      "power": "Water pressure operated",
+      "material": "Polyamide Membrane"
+    },
+    "primary_image": "../home_aquasoft_enterprises/images/Filters%20%26%20Parts4.webp",
+    "gallery_images": [
+      "../home_aquasoft_enterprises/images/Filters%20%26%20Parts4.webp",
+      "../home_aquasoft_enterprises/images/Filters%20%26%20Parts8.webp",
+      "../home_aquasoft_enterprises/images/Filters%20%26%20Parts10.webp",
+      "../home_aquasoft_enterprises/images/ro-membrane.jpg"
+    ]
+  },
+  {
+    "product_code": "as-kit-4s",
+    "name": "AquaSoft 4-Stage Filter Cartridge Kit",
+    "category": "filters-parts",
+    "subcategory": "Filter Cartridges",
+    "price": 1499,
+    "mrp": 1950,
+    "rating": 4.7,
+    "reviews_count": 184,
+    "newest_rank": 4,
+    "badge": "Popular",
+    "description": "Complete four-stage replacement kit for sediment, odor, taste and microbiological filtration in compatible domestic RO systems.",
+    "specifications": {
+      "cap": "6000 Liters",
+      "tds": "Suitable for RO systems",
+      "mount_type": "Inline / Standard Housing",
+      "stages": "Sediment, Carbon, UF, Post-Carbon",
+      "power": "None",
+      "material": "Food-Grade Polypropylene"
+    },
+    "primary_image": "../home_aquasoft_enterprises/images/Filters%20%26%20Parts9.webp",
+    "gallery_images": [
+      "../home_aquasoft_enterprises/images/Filters%20%26%20Parts9.webp",
+      "../home_aquasoft_enterprises/images/Filters%20%26%20Parts1.webp",
+      "../home_aquasoft_enterprises/images/3.%20Filters%20%26%20Parts12.webp",
+      "../home_aquasoft_enterprises/images/water-treatment-1.jpg"
+    ]
+  },
+  {
+    "product_code": "as-pmp-100",
+    "name": "AquaSoft 100 GPD RO Booster Pump",
+    "category": "filters-parts",
+    "subcategory": "Pumps & Spare Parts",
+    "price": 2199,
+    "mrp": 2750,
+    "rating": 4.6,
+    "reviews_count": 88,
+    "newest_rank": 7,
+    "badge": "Featured",
+    "description": "A 100 GPD diaphragm booster pump that raises input pressure for reliable domestic RO output in low-pressure water areas.",
+    "specifications": {
+      "cap": "100 GPD",
+      "tds": "For high-TDS feed water",
+      "mount_type": "Wall / Skid Mount",
+      "stages": "Booster Pressure Assembly",
+      "power": "24V DC",
+      "material": "Sealed Motor Housing"
+    },
+    "primary_image": "../home_aquasoft_enterprises/images/sand-carbon-filter.jpg",
+    "gallery_images": [
+      "../home_aquasoft_enterprises/images/sand-carbon-filter.jpg",
+      "../home_aquasoft_enterprises/images/Filters%20%26%20Parts1.webp",
+      "../home_aquasoft_enterprises/images/Filters%20%26%20Parts7.webp",
+      "../home_aquasoft_enterprises/images/ro-filter-2.jpg"
+    ]
+  },
+  {
+    "product_code": "as-sft-auto",
+    "name": "AquaSoft Auto Whole-House Softener",
+    "category": "water-treatment",
+    "subcategory": "Water Softeners",
+    "price": 32500,
+    "mrp": 39000,
+    "rating": 4.9,
+    "reviews_count": 42,
+    "newest_rank": 8,
+    "badge": "Featured",
+    "description": "Automatic ion-exchange softener for whole-house hardness reduction, equipped with timed backwash and regeneration control.",
+    "specifications": {
+      "cap": "Whole-House Capacity",
+      "tds": "Hardness reduction",
+      "mount_type": "Floor Mount",
+      "stages": "Resin Softening, Backwash, Rinse",
+      "power": "230V AC / Automatic Valve",
+      "material": "FRP Vessel & Resin"
+    },
+    "primary_image": "../home_aquasoft_enterprises/images/Water%20Treatment10.jpg",
+    "gallery_images": [
+      "../home_aquasoft_enterprises/images/Water%20Treatment10.jpg",
+      "../home_aquasoft_enterprises/images/water-softener.jpg",
+      "../home_aquasoft_enterprises/images/water-treatment-2.jpg",
+      "../home_aquasoft_enterprises/images/Water%20Treatment9.jpg"
+    ]
+  },
+  {
+    "product_code": "as-dm-plant",
+    "name": "AquaSoft Twin-Column DM Water Plant",
+    "category": "water-treatment",
+    "subcategory": "DM Plants",
+    "price": 44900,
+    "mrp": 52000,
+    "rating": 4.8,
+    "reviews_count": 29,
+    "newest_rank": 11,
+    "badge": "New",
+    "description": "Twin-column demineralization plant for low-conductivity process water, laboratories and battery applications.",
+    "specifications": {
+      "cap": "Twin-Column DM Plant",
+      "tds": "Demineralized output",
+      "mount_type": "Floor Mount",
+      "stages": "Cation & Anion Exchange",
+      "power": "No power in standard operation",
+      "material": "FRP / SS Fittings"
+    },
+    "primary_image": "../home_aquasoft_enterprises/images/dm-plant.jpg",
+    "gallery_images": [
+      "../home_aquasoft_enterprises/images/dm-plant.jpg",
+      "../home_aquasoft_enterprises/images/Water%20Treatment5.jpg",
+      "../home_aquasoft_enterprises/images/Water%20Treatment6.jpg",
+      "../home_aquasoft_enterprises/images/Water%20Treatment1.jpg"
+    ]
+  },
+  {
+    "product_code": "as-sc-vessel",
+    "name": "AquaSoft Sand & Carbon Filter Vessel",
+    "category": "water-treatment",
+    "subcategory": "Sand & Carbon Filters",
+    "price": 18500,
+    "mrp": 22000,
+    "rating": 4.7,
+    "reviews_count": 37,
+    "newest_rank": 12,
+    "badge": "New",
+    "description": "Combined multimedia sand and activated-carbon vessel for turbidity, sediment, taste and odor removal before RO treatment.",
+    "specifications": {
+      "cap": "Sand & Carbon Vessel",
+      "tds": "Pre-treatment application",
+      "mount_type": "Floor Mount",
+      "stages": "Sand Filtration, Activated Carbon",
+      "power": "Pump supply as required",
+      "material": "FRP Vessel"
+    },
+    "primary_image": "../home_aquasoft_enterprises/images/Water%20Treatment8.jpg",
+    "gallery_images": [
+      "../home_aquasoft_enterprises/images/Water%20Treatment8.jpg",
+      "../home_aquasoft_enterprises/images/Water%20Treatment7.jpg",
+      "../home_aquasoft_enterprises/images/Water%20Treatment3.jpg",
+      "../home_aquasoft_enterprises/images/ro-filter-1.jpg"
+    ]
+  },
+  {
+    "product_code": "as-tds-01",
+    "name": "AquaSoft Digital TDS & EC Meter",
+    "category": "accessories",
+    "subcategory": "TDS Meters",
+    "price": 499,
+    "mrp": 799,
+    "rating": 4.7,
+    "reviews_count": 312,
+    "newest_rank": 13,
+    "badge": "Best Seller",
+    "description": "Portable digital TDS and EC tester with a clear display for checking drinking water, RO output and aquarium water.",
+    "specifications": {
+      "cap": "0–9990 ppm",
+      "tds": "0–9990 ppm",
+      "mount_type": "Handheld",
+      "stages": "Digital Conductivity Sensor",
+      "power": "2 × 1.5V Batteries",
+      "material": "ABS Body"
+    },
+    "primary_image": "../home_aquasoft_enterprises/images/Accessories1.webp",
+    "gallery_images": [
+      "../home_aquasoft_enterprises/images/Accessories1.webp",
+      "../home_aquasoft_enterprises/images/accessories-1.jpg",
+      "../home_aquasoft_enterprises/images/accessories-2.jpg",
+      "../home_aquasoft_enterprises/images/Accessories2.webp"
+    ]
+  },
+  {
+    "product_code": "as-fct-ss",
+    "name": "AquaSoft SS-304 Gooseneck RO Faucet",
+    "category": "accessories",
+    "subcategory": "Faucets",
+    "price": 699,
+    "mrp": 999,
+    "rating": 4.6,
+    "reviews_count": 115,
+    "newest_rank": 14,
+    "badge": "New",
+    "description": "Food-safe SS-304 gooseneck faucet for RO and purified-water dispensers, with a smooth quarter-turn valve.",
+    "specifications": {
+      "cap": "SS-304 Faucet",
+      "tds": "Not applicable",
+      "mount_type": "Sink / Countertop",
+      "stages": "Quarter-Turn Valve",
+      "power": "None",
+      "material": "SS-304 Stainless Steel"
+    },
+    "primary_image": "../home_aquasoft_enterprises/images/Accessories4.jpg",
+    "gallery_images": [
+      "../home_aquasoft_enterprises/images/Accessories4.jpg",
+      "../home_aquasoft_enterprises/images/Accessories8.jpg",
+      "../home_aquasoft_enterprises/images/Accessories5.webp"
+    ]
+  },
+  {
+    "product_code": "as-pipe-kit",
+    "name": "AquaSoft 1/4\" RO Tubing & Connectors",
+    "category": "accessories",
+    "subcategory": "Pipes & Connectors",
+    "price": 449,
+    "mrp": 650,
+    "rating": 4.5,
+    "reviews_count": 79,
+    "newest_rank": 15,
+    "badge": "New",
+    "description": "Flexible 1/4-inch RO tubing with matching push-fit connectors for domestic purifier installation and leak-free extensions.",
+    "specifications": {
+      "cap": "1/4 Inch Tubing Kit",
+      "tds": "Not applicable",
+      "mount_type": "Inline RO Fittings",
+      "stages": "Push-Fit Tubing Assembly",
+      "power": "None",
+      "material": "Food-Grade Polyethylene"
+    },
+    "primary_image": "../home_aquasoft_enterprises/images/Accessories8.jpg",
+    "gallery_images": [
+      "../home_aquasoft_enterprises/images/Accessories8.jpg",
+      "../home_aquasoft_enterprises/images/Accessories5.webp"
+    ]
+  },
+  {
+    "product_code": "as-tank-12",
+    "name": "AquaSoft 12L Food-Grade Storage Tank",
+    "category": "home-purifiers",
+    "subcategory": "RO Purifier Parts",
+    "price": 2499,
+    "mrp": 2999,
+    "rating": 4.6,
+    "reviews_count": 64,
+    "newest_rank": 16,
+    "badge": "Replacement",
+    "description": "A 12-liter food-grade replacement storage tank for compatible domestic RO water purifiers.",
+    "specifications": {
+      "cap": "12 Liters",
+      "tds": "Compatible with RO systems",
+      "mount_type": "Wall / Cabinet",
+      "stages": "Food-Grade Storage",
+      "power": "None",
+      "material": "Blow-Moulded ABS"
+    },
+    "primary_image": "../home_aquasoft_enterprises/images/Home%20Purifiers2.jpg",
+    "gallery_images": [
+      "../home_aquasoft_enterprises/images/Home%20Purifiers2.jpg",
+      "../home_aquasoft_enterprises/images/water-purifier-2.jpg"
+    ]
+  },
+  {
+    "product_code": "as-ro-hot",
+    "name": "AquaSoft Hot & Cold RO Purifier",
+    "category": "home-purifiers",
+    "subcategory": "RO Water Purifiers",
+    "price": 18999,
+    "mrp": 22900,
+    "rating": 4.7,
+    "reviews_count": 73,
+    "newest_rank": 17,
+    "badge": "Premium",
+    "description": "Multi-temperature RO purifier with hot and cold water dispensing, UV protection and a high-capacity filter system.",
+    "specifications": {
+      "cap": "15 Liters / Hour",
+      "tds": "Up to 2000 ppm",
+      "mount_type": "Floor / Countertop",
+      "stages": "Sediment, Carbon, RO, UV, Hot/Cold",
+      "power": "230V AC",
+      "material": "Food-Grade ABS"
+    },
+    "primary_image": "../home_aquasoft_enterprises/images/water-purifier-2.jpg",
+    "gallery_images": [
+      "../home_aquasoft_enterprises/images/water-purifier-2.jpg",
+      "../home_aquasoft_enterprises/images/Home%20Purifiers10.jpeg",
+      "../home_aquasoft_enterprises/images/Home%20Purifiers11.jpg"
+    ]
+  },
+  {
+    "product_code": "as-com-steel",
+    "name": "AquaSoft SS Commercial RO Skid",
+    "category": "commercial-ro",
+    "subcategory": "25 LPH RO Plants",
+    "price": 31500,
+    "mrp": 37000,
+    "rating": 4.7,
+    "reviews_count": 38,
+    "newest_rank": 18,
+    "badge": "Commercial",
+    "description": "Stainless-steel framed 25 LPH commercial RO skid for restaurants and offices.",
+    "specifications": {
+      "cap": "25 Liters / Hour",
+      "tds": "Up to 3000 ppm",
+      "mount_type": "Floor / Skid Mount",
+      "stages": "Sand, Carbon, Micron, RO",
+      "power": "230V AC",
+      "material": "SS 304 Frame"
+    },
+    "primary_image": "../home_aquasoft_enterprises/images/Commercial%20RO5.webp",
+    "gallery_images": [
+      "../home_aquasoft_enterprises/images/Commercial%20RO5.webp",
+      "../home_aquasoft_enterprises/images/Commercial%20RO7.webp",
+      "../home_aquasoft_enterprises/images/commercial-ro-1.jpg"
+    ]
+  },
+  {
+    "product_code": "as-com-dual",
+    "name": "AquaSoft Dual Membrane RO Plant",
+    "category": "commercial-ro",
+    "subcategory": "100 LPH RO Plants",
+    "price": 72500,
+    "mrp": 85000,
+    "rating": 4.8,
+    "reviews_count": 26,
+    "newest_rank": 19,
+    "badge": "Industrial",
+    "description": "High-capacity dual-membrane 100 LPH RO plant for continuous commercial water purification.",
+    "specifications": {
+      "cap": "100 Liters / Hour",
+      "tds": "Up to 4000 ppm",
+      "mount_type": "Industrial Frame",
+      "stages": "Dual RO, Carbon, Micron",
+      "power": "Three-Phase / 230V",
+      "material": "SS 304 & FRP"
+    },
+    "primary_image": "../home_aquasoft_enterprises/images/Commercial%20RO9.webp",
+    "gallery_images": [
+      "../home_aquasoft_enterprises/images/Commercial%20RO9.webp",
+      "../home_aquasoft_enterprises/images/Commercial%20RO10.webp",
+      "../home_aquasoft_enterprises/images/commercial-ro-3.jpg"
+    ]
+  },
+  {
+    "product_code": "as-sediment-kit",
+    "name": "AquaSoft Sediment Filter Cartridge",
+    "category": "filters-parts",
+    "subcategory": "Filter Cartridges",
+    "price": 399,
+    "mrp": 650,
+    "rating": 4.6,
+    "reviews_count": 96,
+    "newest_rank": 20,
+    "badge": "Popular",
+    "description": "10-inch spun polypropylene sediment cartridge for sand, rust and suspended particle removal.",
+    "specifications": {
+      "cap": "6000 Liters",
+      "tds": "Pre-filtration",
+      "mount_type": "Standard 10-inch Housing",
+      "stages": "Sediment Filtration",
+      "power": "None",
+      "material": "Polypropylene"
+    },
+    "primary_image": "../home_aquasoft_enterprises/images/Filters%20%26%20Parts8.webp",
+    "gallery_images": [
+      "../home_aquasoft_enterprises/images/Filters%20%26%20Parts8.webp",
+      "../home_aquasoft_enterprises/images/Filters%20%26%20Parts4.webp"
+    ]
+  },
+  {
+    "product_code": "as-carbon-kit",
+    "name": "AquaSoft Granular Carbon Cartridge",
+    "category": "filters-parts",
+    "subcategory": "Filter Cartridges",
+    "price": 549,
+    "mrp": 850,
+    "rating": 4.7,
+    "reviews_count": 105,
+    "newest_rank": 21,
+    "badge": "Best Seller",
+    "description": "Activated carbon cartridge for chlorine, odor and organic taste reduction.",
+    "specifications": {
+      "cap": "6000 Liters",
+      "tds": "Pre-filtration",
+      "mount_type": "Standard 10-inch Housing",
+      "stages": "Activated Carbon",
+      "power": "None",
+      "material": "Granular Activated Carbon"
+    },
+    "primary_image": "../home_aquasoft_enterprises/images/Filters%20%26%20Parts10.webp",
+    "gallery_images": [
+      "../home_aquasoft_enterprises/images/Filters%20%26%20Parts10.webp",
+      "../home_aquasoft_enterprises/images/Filters%20%26%20Parts9.webp"
+    ]
+  },
+  {
+    "product_code": "as-iron-removal",
+    "name": "AquaSoft Iron Removal Filter",
+    "category": "water-treatment",
+    "subcategory": "Water Treatment Filters",
+    "price": 21900,
+    "mrp": 26000,
+    "rating": 4.7,
+    "reviews_count": 31,
+    "newest_rank": 22,
+    "badge": "Treatment",
+    "description": "Multimedia iron removal filter for borewell water with high dissolved iron content.",
+    "specifications": {
+      "cap": "Household & Commercial",
+      "tds": "Iron removal",
+      "mount_type": "Floor Mount",
+      "stages": "Oxidation & Filtration",
+      "power": "Pump supply as required",
+      "material": "FRP Vessel"
+    },
+    "primary_image": "../home_aquasoft_enterprises/images/water-treatment-1.jpg",
+    "gallery_images": [
+      "../home_aquasoft_enterprises/images/water-treatment-1.jpg",
+      "../home_aquasoft_enterprises/images/Water%20Treatment7.jpg",
+      "../home_aquasoft_enterprises/images/water-treatment-2.jpg"
+    ]
+  },
+  {
+    "product_code": "as-pressure-tank",
+    "name": "AquaSoft FRP Pressure Vessel",
+    "category": "water-treatment",
+    "subcategory": "Pressure & Storage",
+    "price": 14500,
+    "mrp": 17500,
+    "rating": 4.6,
+    "reviews_count": 45,
+    "newest_rank": 23,
+    "badge": "Industrial",
+    "description": "FRP pressure vessel for sand, carbon and softening media used in water treatment systems.",
+    "specifications": {
+      "cap": "Pressure Vessel",
+      "tds": "Pre-treatment",
+      "mount_type": "Vertical Floor Mount",
+      "stages": "Filtration Media Vessel",
+      "power": "No direct power",
+      "material": "FRP with SS Fittings"
+    },
+    "primary_image": "../home_aquasoft_enterprises/images/water-softener.jpg",
+    "gallery_images": [
+      "../home_aquasoft_enterprises/images/water-softener.jpg",
+      "../home_aquasoft_enterprises/images/Water%20Treatment10.jpg"
+    ]
+  },
+  {
+    "product_code": "as-psu-24",
+    "name": "AquaSoft 24V RO SMPS Adapter",
+    "category": "accessories",
+    "subcategory": "Adapters & Electronics",
+    "price": 899,
+    "mrp": 1299,
+    "rating": 4.6,
+    "reviews_count": 128,
+    "newest_rank": 24,
+    "badge": "Popular",
+    "description": "Reliable 24V DC switched-mode power adapter for compatible domestic RO purifier pumps.",
+    "specifications": {
+      "cap": "24V DC Output",
+      "tds": "Not applicable",
+      "mount_type": "External / Wall Mount",
+      "stages": "SMPS Power Supply",
+      "power": "230V AC Input / 24V DC",
+      "material": "ABS Housing"
+    },
+    "primary_image": "../home_aquasoft_enterprises/images/accessories-1.jpg",
+    "gallery_images": [
+      "../home_aquasoft_enterprises/images/accessories-1.jpg",
+      "../home_aquasoft_enterprises/images/Accessories1.webp"
+    ]
+  },
+  {
+    "product_code": "as-pressure-gauge",
+    "name": "AquaSoft RO Pressure Gauge",
+    "category": "accessories",
+    "subcategory": "Meters & Gauges",
+    "price": 349,
+    "mrp": 599,
+    "rating": 4.5,
+    "reviews_count": 88,
+    "newest_rank": 25,
+    "badge": "Utility",
+    "description": "Inline pressure gauge for monitoring RO feed and operating pressure.",
+    "specifications": {
+      "cap": "0–150 PSI",
+      "tds": "Not applicable",
+      "mount_type": "Inline / Panel",
+      "stages": "Pressure Monitoring",
+      "power": "None",
+      "material": "Metal & ABS"
+    },
+    "primary_image": "../home_aquasoft_enterprises/images/accessories-2.jpg",
+    "gallery_images": [
+      "../home_aquasoft_enterprises/images/accessories-2.jpg",
+      "../home_aquasoft_enterprises/images/Accessories2.webp"
+    ]
+  }
+]

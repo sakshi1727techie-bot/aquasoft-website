@@ -781,7 +781,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         <h1 id="catalog-heading" class="font-headline text-headline-lg text-light-primary">All Water Purification Products</h1>
       </div>
       <div id="catalog-sort-control" class="flex items-center gap-3">
-        <span id="results-count" class="text-body-sm text-light-on-surface-variant tabular-nums">Showing 15 products</span>
+        <span id="results-count" class="text-body-sm text-light-on-surface-variant tabular-nums">Loading products...</span>
         <select id="sort-select" aria-label="Sort products" class="rounded border border-light-outline-variant bg-light-surface-container-lowest px-3 py-2 text-body-md text-light-on-surface focus:border-light-secondary focus:ring-0">
           <option value="featured">Sort: Featured</option>
           <option value="price-asc">Price: Low to High</option>
@@ -884,33 +884,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
   </div>
 
   <script>
-    const PRODUCTS = [
-      { id: "as-ro-12", name: "AquaSoft PureFlow RO+UV+TDS 12L", category: "home-purifiers", categoryLabel: "Home Purifiers", subcategory: "RO Water Purifiers", price: 12999, mrp: 16500, rating: 4.8, reviews: 142, image: "../home_aquasoft_enterprises/images/Home%20Purifiers1.jpg", newest: 1 },
-      { id: "as-uv-08", name: "AquaSoft Crystal UV+UF Purifier 8L", category: "home-purifiers", categoryLabel: "Home Purifiers", subcategory: "UV/UF Purifiers", price: 7499, mrp: 9800, rating: 4.6, reviews: 98, image: "../home_aquasoft_enterprises/images/Home%20Purifiers5.avif", newest: 2 },
-      { id: "as-cop-12", name: "AquaSoft CopperMax Alkaline RO 12L", category: "home-purifiers", categoryLabel: "Home Purifiers", subcategory: "Copper/Alkaline Purifiers", price: 14999, mrp: 18900, rating: 4.9, reviews: 176, image: "../home_aquasoft_enterprises/images/Home%20Purifiers9.webp", newest: 10 },
-      { id: "as-com-25", name: "AquaSoft 25 LPH Commercial RO System", category: "commercial-ro", categoryLabel: "Commercial RO", subcategory: "25 LPH RO Plants", price: 24500, mrp: 29000, rating: 4.7, reviews: 64, image: "../home_aquasoft_enterprises/images/Commercial%20RO7.webp", newest: 5 },
-      { id: "as-com-50", name: "AquaSoft 50 LPH Commercial RO Plant", category: "commercial-ro", categoryLabel: "Commercial RO", subcategory: "50 LPH RO Plants", price: 38999, mrp: 46000, rating: 4.8, reviews: 51, image: "../home_aquasoft_enterprises/images/Commercial%20RO8.webp", newest: 6 },
-      { id: "as-com-100", name: "AquaSoft 100 LPH Industrial RO Plant", category: "commercial-ro", categoryLabel: "Commercial RO", subcategory: "100 LPH RO Plants", price: 64500, mrp: 75000, rating: 4.9, reviews: 33, image: "../home_aquasoft_enterprises/images/Commercial%20RO10.webp", newest: 9 },
-      { id: "as-mem-80", name: "AquaSoft 80 GPD RO Membrane", category: "filters-parts", categoryLabel: "Filters & Parts", subcategory: "RO Membranes", price: 1299, mrp: 1650, rating: 4.8, reviews: 230, image: "../home_aquasoft_enterprises/images/Filters%20%26%20Parts4.webp", newest: 3 },
-      { id: "as-kit-4s", name: "AquaSoft 4-Stage Filter Cartridge Kit", category: "filters-parts", categoryLabel: "Filters & Parts", subcategory: "Filter Cartridges", price: 1499, mrp: 1950, rating: 4.7, reviews: 184, image: "../home_aquasoft_enterprises/images/Filters%20%26%20Parts9.webp", newest: 4 },
-      { id: "as-pmp-100", name: "AquaSoft 100 GPD RO Booster Pump", category: "filters-parts", categoryLabel: "Filters & Parts", subcategory: "Pumps & Spare Parts", price: 2199, mrp: 2750, rating: 4.6, reviews: 88, image: "../home_aquasoft_enterprises/images/sand-carbon-filter.jpg", newest: 7 },
-      { id: "as-sft-auto", name: "AquaSoft Auto Whole-House Softener", category: "water-treatment", categoryLabel: "Water Treatment", subcategory: "Water Softeners", price: 32500, mrp: 39000, rating: 4.9, reviews: 42, image: "../home_aquasoft_enterprises/images/Water%20Treatment10.jpg", newest: 8 },
-      { id: "as-dm-plant", name: "AquaSoft Twin-Column DM Water Plant", category: "water-treatment", categoryLabel: "Water Treatment", subcategory: "DM Plants", price: 44900, mrp: 52000, rating: 4.8, reviews: 29, image: "../home_aquasoft_enterprises/images/dm-plant.jpg", newest: 11 },
-      { id: "as-sc-vessel", name: "AquaSoft Sand & Carbon Filter Vessel", category: "water-treatment", categoryLabel: "Water Treatment", subcategory: "Sand & Carbon Filters", price: 18500, mrp: 22000, rating: 4.7, reviews: 37, image: "../home_aquasoft_enterprises/images/Water%20Treatment8.jpg", newest: 12 },
-      { id: "as-tds-01", name: "AquaSoft Digital TDS & EC Meter", category: "accessories", categoryLabel: "Accessories", subcategory: "TDS Meters", price: 499, mrp: 799, rating: 4.7, reviews: 312, image: "../home_aquasoft_enterprises/images/Accessories1.webp", newest: 13 },
-      { id: "as-fct-ss", name: "AquaSoft SS-304 Gooseneck RO Faucet", category: "accessories", categoryLabel: "Accessories", subcategory: "Faucets", price: 699, mrp: 999, rating: 4.6, reviews: 115, image: "../home_aquasoft_enterprises/images/Accessories4.jpg", newest: 14 },
-      { id: "as-pipe-kit", name: "AquaSoft 1/4\" RO Tubing & Connectors", category: "accessories", categoryLabel: "Accessories", subcategory: "Pipes & Connectors", price: 449, mrp: 650, rating: 4.5, reviews: 79, image: "../home_aquasoft_enterprises/images/Accessories8.jpg", newest: 15 },
-      { id: "as-tank-12", name: "AquaSoft 12L Food-Grade Storage Tank", category: "home-purifiers", categoryLabel: "Home Purifiers", subcategory: "RO Purifier Parts", price: 2499, mrp: 2999, rating: 4.6, reviews: 64, image: "../home_aquasoft_enterprises/images/Home%20Purifiers2.jpg", newest: 16 },
-      { id: "as-ro-hot", name: "AquaSoft Hot & Cold RO Purifier", category: "home-purifiers", categoryLabel: "Home Purifiers", subcategory: "RO Water Purifiers", price: 18999, mrp: 22900, rating: 4.7, reviews: 73, image: "../home_aquasoft_enterprises/images/water-purifier-2.jpg", newest: 17 },
-      { id: "as-com-steel", name: "AquaSoft SS Commercial RO Skid", category: "commercial-ro", categoryLabel: "Commercial RO", subcategory: "25 LPH RO Plants", price: 31500, mrp: 37000, rating: 4.7, reviews: 38, image: "../home_aquasoft_enterprises/images/Commercial%20RO5.webp", newest: 18 },
-      { id: "as-com-dual", name: "AquaSoft Dual Membrane RO Plant", category: "commercial-ro", categoryLabel: "Commercial RO", subcategory: "100 LPH RO Plants", price: 72500, mrp: 85000, rating: 4.8, reviews: 26, image: "../home_aquasoft_enterprises/images/Commercial%20RO9.webp", newest: 19 },
-      { id: "as-sediment-kit", name: "AquaSoft Sediment Filter Cartridge", category: "filters-parts", categoryLabel: "Filters & Parts", subcategory: "Filter Cartridges", price: 399, mrp: 650, rating: 4.6, reviews: 96, image: "../home_aquasoft_enterprises/images/Filters%20%26%20Parts8.webp", newest: 20 },
-      { id: "as-carbon-kit", name: "AquaSoft Granular Carbon Cartridge", category: "filters-parts", categoryLabel: "Filters & Parts", subcategory: "Filter Cartridges", price: 549, mrp: 850, rating: 4.7, reviews: 105, image: "../home_aquasoft_enterprises/images/Filters%20%26%20Parts10.webp", newest: 21 },
-      { id: "as-iron-removal", name: "AquaSoft Iron Removal Filter", category: "water-treatment", categoryLabel: "Water Treatment", subcategory: "Water Treatment Filters", price: 21900, mrp: 26000, rating: 4.7, reviews: 31, image: "../home_aquasoft_enterprises/images/water-treatment-1.jpg", newest: 22 },
-      { id: "as-pressure-tank", name: "AquaSoft FRP Pressure Vessel", category: "water-treatment", categoryLabel: "Water Treatment", subcategory: "Pressure & Storage", price: 14500, mrp: 17500, rating: 4.6, reviews: 45, image: "../home_aquasoft_enterprises/images/water-softener.jpg", newest: 23 },
-      { id: "as-psu-24", name: "AquaSoft 24V RO SMPS Adapter", category: "accessories", categoryLabel: "Accessories", subcategory: "Adapters & Electronics", price: 899, mrp: 1299, rating: 4.6, reviews: 128, image: "../home_aquasoft_enterprises/images/accessories-1.jpg", newest: 24 },
-      { id: "as-pressure-gauge", name: "AquaSoft RO Pressure Gauge", category: "accessories", categoryLabel: "Accessories", subcategory: "Meters & Gauges", price: 349, mrp: 599, rating: 4.5, reviews: 88, image: "../home_aquasoft_enterprises/images/accessories-2.jpg", newest: 25 }
-    ];
+    let PRODUCTS = [];
+    let productsLoaded = false;
 
     let state = { category: "all", price: "all", sort: "featured", q: "", page: 1, perPage: 9 };
     const CATEGORY_ALIASES = {
@@ -931,6 +906,72 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       "water-treatment": "Water Treatment",
       accessories: "Accessories"
     };
+    const CATEGORY_ID_TO_SLUG = {
+      1: "home-purifiers",
+      2: "commercial-ro",
+      3: "filters-parts",
+      4: "water-treatment",
+      5: "accessories"
+    };
+    async function loadProducts() {
+      const grid = document.getElementById("shop-grid");
+      grid.innerHTML = '<p role="status">Loading products...</p>';
+
+      try {
+        const response = await fetch("../api/products.php");
+        if (!response.ok) throw new Error(`Product API returned HTTP ${response.status}`);
+        const data = await response.json();
+        if (!data || data.success !== true || !Array.isArray(data.products)) {
+          throw new Error("Product API returned invalid data.");
+        }
+
+        PRODUCTS = data.products.map(product => {
+          if (!product || typeof product !== "object") throw new Error("Product API returned an invalid product.");
+          const category = CATEGORY_ID_TO_SLUG[Number(product.category_id)];
+          const imagePath = typeof product.image === "string"
+            ? product.image.replace(/^(?:\.\.\/|\/)+/, "")
+            : "";
+          const price = Number(product.price);
+          const mrp = Number(product.mrp);
+          const rating = Number(product.rating);
+          const newest = Number(product.newest_rank);
+          const reviews = Number(product.reviews_count);
+
+          if (
+            typeof product.product_code !== "string" || !product.product_code.trim() ||
+            typeof product.name !== "string" ||
+            !category ||
+            typeof product.subcategory !== "string" ||
+            !imagePath ||
+            ![price, mrp, rating, newest, reviews].every(Number.isFinite)
+          ) {
+            throw new Error("Product API returned an invalid product record.");
+          }
+
+          return {
+            id: product.product_code,
+            name: product.name,
+            category,
+            categoryLabel: CATEGORY_LABELS[category],
+            subcategory: product.subcategory,
+            price,
+            mrp,
+            rating,
+            reviews,
+            image: new URL(imagePath, new URL("../", window.location.href)).href,
+            newest
+          };
+        });
+
+        productsLoaded = true;
+        applyFilters();
+      } catch (error) {
+        console.error("Unable to load products:", error);
+        grid.innerHTML = '<p role="alert">Unable to load products. Please try again later.</p>';
+        document.getElementById("results-count").textContent = "Products unavailable";
+        document.getElementById("pagination").replaceChildren();
+      }
+    }
     function normalizeCategory(category) {
       return CATEGORY_ALIASES[String(category || "all").toLowerCase()] || "all";
     }
@@ -1031,6 +1072,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     }
 
     function applyFilters() {
+      if (!productsLoaded) return;
       state.category = normalizeCategory(state.category);
       document.querySelectorAll("[data-mobile-category]").forEach(button => {
         button.setAttribute("aria-pressed", String(button.dataset.mobileCategory === state.category));
@@ -1195,7 +1237,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       applyFilters();
     });
 updateBadge();
-    applyFilters();
+    loadProducts();
   </script>
 
 

@@ -313,38 +313,60 @@
   <script>
     let quickCatalog = [];
 
-    function extractExistingCatalog(html) {
-      const marker = "const PRODUCTS = ";
-      const start = html.indexOf(marker);
-      if (start === -1) throw new Error("Catalog data was not found");
-      const arrayStart = html.indexOf("[", start + marker.length);
-      let depth = 0;
-      let quote = "";
-      let escaped = false;
-      for (let i = arrayStart; i < html.length; i += 1) {
-        const char = html[i];
-        if (quote) {
-          if (escaped) {
-            escaped = false;
-          } else if (char === "\\") {
-            escaped = true;
-          } else if (char === quote) {
-            quote = "";
-          }
-          continue;
-        }
-        if (char === '"' || char === "'" || char === "`") {
-          quote = char;
-        } else if (char === "[") {
-          depth += 1;
-        } else if (char === "]") {
-          depth -= 1;
-          if (depth === 0) {
-            return new Function("return " + html.slice(arrayStart, i + 1))();
-          }
-        }
+    const QUICK_CATEGORY_ID_TO_SLUG = {
+      1: "home-purifiers",
+      2: "commercial-ro",
+      3: "filters-parts",
+      4: "water-treatment",
+      5: "accessories"
+    };
+    const QUICK_CATEGORY_LABELS = {
+      "home-purifiers": "Water Purifiers",
+      "commercial-ro": "Commercial RO",
+      "filters-parts": "Filters & Parts",
+      "water-treatment": "Water Treatment",
+      accessories: "Accessories"
+    };
+
+    function mapQuickProduct(product) {
+      if (!product || typeof product !== "object") {
+        throw new Error("Product API returned an invalid product.");
       }
-      throw new Error("Catalog data could not be parsed");
+
+      const category = QUICK_CATEGORY_ID_TO_SLUG[Number(product.category_id)];
+      const imagePath = typeof product.image === "string"
+        ? product.image.replace(/^(?:\.\.\/|\/)+/, "")
+        : "";
+      const price = Number(product.price);
+      const mrp = Number(product.mrp);
+      const rating = Number(product.rating);
+      const reviews = Number(product.reviews_count);
+      const newest = Number(product.newest_rank);
+
+      if (
+        typeof product.product_code !== "string" || !product.product_code.trim() ||
+        typeof product.name !== "string" ||
+        !category ||
+        typeof product.subcategory !== "string" ||
+        !imagePath ||
+        ![price, mrp, rating, reviews, newest].every(Number.isFinite)
+      ) {
+        throw new Error("Product API returned an invalid product record.");
+      }
+
+      return {
+        id: product.product_code,
+        name: product.name,
+        category,
+        categoryLabel: QUICK_CATEGORY_LABELS[category],
+        subcategory: product.subcategory,
+        price,
+        mrp,
+        rating,
+        reviews,
+        image: new URL(imagePath, new URL("../", window.location.href)).href,
+        newest
+      };
     }
 
     function getQuickCart() {
@@ -445,11 +467,16 @@
 
     async function loadQuickCatalog() {
       try {
-        const response = await fetch("../shop_all_aquasoft_enterprises/code.html");
-        if (!response.ok) throw new Error("Catalog page could not be loaded");
-        quickCatalog = extractExistingCatalog(await response.text());
+        const response = await fetch("../api/products.php", { cache: "no-store" });
+        if (!response.ok) throw new Error(`Product API returned HTTP ${response.status}`);
+        const data = await response.json();
+        if (!data || data.success !== true || !Array.isArray(data.products)) {
+          throw new Error("Product API returned invalid data.");
+        }
+        quickCatalog = data.products.map(mapQuickProduct);
         renderQuickProducts();
       } catch (error) {
+        console.error("Unable to load Quick Delivery products:", error);
         document.getElementById("quick-product-grid").innerHTML = `
           <div class="col-span-full rounded-xl border border-[#dce6ee] bg-white p-8 text-center">
             <p class="font-semibold text-[#003562]">Catalog products could not be loaded.</p>

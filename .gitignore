@@ -1,0 +1,9 @@
+shop_all_aquasoft_enterprises/code-backup.html
+config/test-db.php
+.env
+.env.*
+!.env.example
+vendor/
+node_modules/
+*.log
+config/db.php

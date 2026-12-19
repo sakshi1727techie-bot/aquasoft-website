@@ -1,0 +1,1821 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Customer Login — AquaSoft Enterprises</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;family=Wix+Madefor+Display:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0,1&amp;display=block" rel="stylesheet">
+  <link rel="stylesheet" href="../shared-navigation.css">
+  <script src="../shared-header.js?v=20261217" defer></script>
+  <style>
+    .auth-page {
+      background:
+        radial-gradient(circle at 50% 0, rgba(0, 163, 224, 0.08), transparent 34rem),
+        #f4f8fc;
+    }
+
+    .auth-page .auth-main {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .auth-page .auth-layout {
+      width: 100%;
+      max-width: 560px;
+      margin: 0 auto;
+    }
+
+    .auth-page .auth-intro {
+      margin-bottom: 22px;
+      text-align: center;
+    }
+
+    .auth-page .auth-card,
+    .auth-page .signed-in-panel {
+      border: 1px solid #d6e2eb;
+      border-radius: 18px;
+      background: rgba(255, 255, 255, 0.98);
+      box-shadow: 0 18px 48px rgba(7, 42, 74, 0.09);
+    }
+
+    .auth-page .auth-tablist {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 4px;
+      padding: 4px;
+      border: 1px solid #e1eaf0;
+      border-radius: 12px;
+      background: #f2f6f9;
+    }
+
+    .auth-page .auth-tab {
+      min-width: 0;
+      min-height: 44px;
+      padding: 8px 10px;
+      border: 0;
+      border-radius: 9px;
+      background: transparent;
+      color: #53616d;
+      font: 600 14px/1.2 "Instrument Sans", sans-serif;
+      cursor: pointer;
+      transition: background-color 150ms ease, color 150ms ease, box-shadow 150ms ease;
+    }
+
+    .auth-page .auth-tab.is-active {
+      background: #fff;
+      color: #003562;
+      box-shadow: 0 2px 8px rgba(7, 42, 74, 0.1);
+    }
+
+    .auth-page .auth-tab:focus-visible,
+    .auth-page button:focus-visible,
+    .auth-page a:focus-visible,
+    .auth-page .auth-input:focus-visible {
+      outline: 3px solid rgba(0, 163, 224, 0.3);
+      outline-offset: 2px;
+    }
+
+    .auth-page .auth-message {
+      border-radius: 9px;
+      padding: 10px 12px;
+      font-size: 13px;
+      line-height: 1.45;
+    }
+
+    .auth-page .auth-message.is-error {
+      border-color: #efc3c0;
+      background: #fff3f2;
+      color: #8c1d18;
+    }
+
+    .auth-page .auth-message.is-success {
+      border-color: #b9ddc0;
+      background: #f0f8f1;
+      color: #137333;
+    }
+
+    .auth-page .auth-panel {
+      margin-top: 20px;
+    }
+
+    .auth-page .auth-form {
+      display: grid;
+      gap: 16px;
+    }
+
+    .auth-page .auth-field {
+      display: grid;
+      min-width: 0;
+      gap: 6px;
+      color: #263746;
+      font-size: 13px;
+      font-weight: 600;
+      line-height: 1.35;
+    }
+
+    .auth-page .auth-input {
+      box-sizing: border-box;
+      width: 100%;
+      min-width: 0;
+      min-height: 44px;
+      border: 1px solid #c5d2dc;
+      border-radius: 9px;
+      background: #fbfdff;
+      padding: 10px 12px;
+      color: #171c1f;
+      font: 400 14px/1.4 "Instrument Sans", sans-serif;
+      transition: border-color 150ms ease, box-shadow 150ms ease, background-color 150ms ease;
+    }
+
+    .auth-page .auth-input:focus {
+      border-color: #00658a;
+      background: #fff;
+      outline: none;
+      box-shadow: 0 0 0 3px rgba(0, 101, 138, 0.13);
+    }
+
+    .auth-page .auth-input::placeholder {
+      color: #7a8791;
+    }
+
+    .auth-page .auth-hint {
+      color: #6d7a85;
+      font-size: 11px;
+      font-weight: 400;
+      line-height: 1.35;
+    }
+
+    .auth-page .auth-primary-button,
+    .auth-page .auth-secondary-button {
+      display: inline-flex;
+      min-height: 46px;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      border-radius: 9px;
+      padding: 10px 18px;
+      font: 600 14px/1.2 "Instrument Sans", sans-serif;
+      text-decoration: none;
+      cursor: pointer;
+      transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease, transform 150ms ease;
+    }
+
+    .auth-page .auth-primary-button {
+      border: 1px solid #00658a;
+      background: #00658a;
+      color: #fff;
+    }
+
+    .auth-page .auth-primary-button:hover {
+      border-color: #003562;
+      background: #003562;
+    }
+
+    .auth-page .auth-secondary-button {
+      border: 1px solid #c5d2dc;
+      background: #fff;
+      color: #003562;
+    }
+
+    .auth-page .auth-secondary-button:hover {
+      border-color: #9dcce0;
+      background: #f1f9fd;
+    }
+
+    .auth-page button:disabled {
+      cursor: wait;
+      opacity: 0.6;
+    }
+
+    .auth-page .signup-step {
+      display: contents;
+    }
+
+    .auth-page .signup-step-indicator {
+      display: none;
+    }
+
+    .auth-page .signup-step-actions {
+      display: contents;
+    }
+
+    .auth-page #signup-back,
+    .auth-page #signup-continue {
+      display: none;
+    }
+
+    .auth-page .auth-footer {
+      background: #073b63;
+    }
+
+    @media (max-width: 767px) {
+      .auth-page {
+        height: 100vh;
+        height: 100dvh;
+        min-height: 0;
+        overflow: hidden;
+        padding-bottom: 0 !important;
+      }
+
+      .auth-page .auth-utility-bar,
+      .auth-page .auth-footer,
+      .auth-page .mobile-bottom-nav {
+        display: none !important;
+      }
+
+      .auth-page .site-header {
+        position: relative;
+        top: 0 !important;
+        z-index: 40;
+        flex: 0 0 auto;
+      }
+
+      .auth-page .site-main-header-row {
+        min-height: 60px;
+        gap: 8px;
+        padding: 8px 14px;
+      }
+
+      .auth-page .auth-logo-link {
+        min-width: 0;
+        flex: 0 1 auto;
+      }
+
+      .auth-page .site-header-logo {
+        width: min(132px, 38vw);
+        height: 38px;
+      }
+
+      .auth-page .auth-header-actions {
+        min-width: 0;
+        flex: 0 0 auto;
+        gap: 4px;
+      }
+
+      .auth-page .auth-header-actions .auth-cart-link {
+        display: none !important;
+      }
+
+      .auth-page .auth-header-actions .auth-continue-link {
+        display: inline-flex;
+        min-height: 40px;
+        align-items: center;
+        justify-content: center;
+        padding: 8px 10px;
+        border: 1px solid #d8e5ee;
+        border-radius: 9px;
+        background: #fff;
+        font-size: 12px;
+        white-space: nowrap;
+      }
+
+      .auth-page .auth-main {
+        min-height: 0;
+        overflow: hidden;
+        padding: 10px 12px;
+      }
+
+      .auth-page .auth-layout {
+        display: flex;
+        height: 100%;
+        min-height: 0;
+        flex-direction: column;
+        justify-content: center;
+        overflow: hidden;
+      }
+
+      .auth-page .auth-intro {
+        flex: 0 0 auto;
+        margin-bottom: 12px;
+      }
+
+      .auth-page .auth-intro .auth-eyebrow {
+        font-size: 10px;
+        line-height: 1.25;
+      }
+
+      .auth-page .auth-intro h1 {
+        margin-top: 3px;
+        font-size: 22px;
+        line-height: 1.18;
+      }
+
+      .auth-page .auth-intro .auth-description {
+        margin-top: 4px;
+        font-size: 12px;
+        line-height: 1.35;
+      }
+
+      .auth-page[data-auth-mode="signup"] .auth-intro {
+        display: none;
+      }
+
+      .auth-page .auth-card,
+      .auth-page .signed-in-panel {
+        width: 100%;
+        min-height: 0;
+        max-height: 100%;
+        flex: 0 1 auto;
+        overflow-x: hidden;
+        overflow-y: auto;
+        overscroll-behavior: contain;
+        padding: 14px;
+        border-radius: 15px;
+      }
+
+      .auth-page .auth-tab {
+        min-height: 42px;
+        padding: 8px 6px;
+        font-size: 13px;
+      }
+
+      .auth-page .auth-message {
+        margin-top: 10px;
+        padding: 8px 10px;
+        font-size: 12px;
+      }
+
+      .auth-page .auth-panel {
+        margin-top: 14px;
+      }
+
+      .auth-page .auth-panel > h2 {
+        font-size: 18px;
+        line-height: 1.25;
+      }
+
+      .auth-page .auth-panel > p {
+        margin-top: 3px;
+        font-size: 12px;
+        line-height: 1.4;
+      }
+
+      .auth-page .auth-form {
+        gap: 11px;
+        margin-top: 14px;
+      }
+
+      .auth-page .auth-field {
+        gap: 4px;
+        font-size: 12px;
+      }
+
+      .auth-page .auth-input {
+        min-height: 40px;
+        border-radius: 8px;
+        padding: 8px 10px;
+        font-size: 16px;
+      }
+
+      .auth-page textarea.auth-input {
+        min-height: 62px;
+        resize: vertical;
+      }
+
+      .auth-page .auth-hint {
+        font-size: 10px;
+      }
+
+      .auth-page .auth-primary-button,
+      .auth-page .auth-secondary-button {
+        min-height: 42px;
+        padding: 9px 12px;
+        font-size: 13px;
+      }
+
+      .auth-page .signup-step-indicator {
+        display: grid;
+        gap: 7px;
+        margin-top: 12px;
+        color: #526371;
+        font-size: 11px;
+      }
+
+      .auth-page .signup-step-indicator__text {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+      }
+
+      .auth-page .signup-step-indicator__text strong {
+        color: #003562;
+        font-size: 12px;
+      }
+
+      .auth-page .signup-step-track {
+        height: 5px;
+        overflow: hidden;
+        border-radius: 99px;
+        background: #e5edf3;
+      }
+
+      .auth-page .signup-step-track > span {
+        display: block;
+        width: 50%;
+        height: 100%;
+        border-radius: inherit;
+        background: #00a3e0;
+        transition: width 180ms ease;
+      }
+
+      .auth-page .auth-signup-form {
+        gap: 8px;
+        margin-top: 12px;
+      }
+
+      .auth-page #signup-step-1,
+      .auth-page #signup-step-2,
+      .auth-page #signup-step-actions {
+        grid-column: 1 / -1;
+      }
+
+      .auth-page .signup-step {
+        display: none;
+        min-width: 0;
+        gap: 8px;
+      }
+
+      .auth-page #signup-form[data-step="1"] #signup-step-1,
+      .auth-page #signup-form[data-step="2"] #signup-step-2 {
+        display: grid;
+      }
+
+      .auth-page #signup-step-2 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .auth-page #signup-address-field,
+      .auth-page #signup-state-field {
+        grid-column: 1 / -1;
+      }
+
+      .auth-page .signup-step-actions {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        margin-top: 4px;
+      }
+
+      .auth-page #signup-form[data-step="1"] #signup-back,
+      .auth-page #signup-form[data-step="1"] #signup-submit,
+      .auth-page #signup-form[data-step="2"] #signup-continue {
+        display: none;
+      }
+
+      .auth-page #signup-form[data-step="1"] #signup-continue,
+      .auth-page #signup-form[data-step="2"] #signup-back,
+      .auth-page #signup-form[data-step="2"] #signup-submit {
+        display: inline-flex;
+      }
+
+      .auth-page #signup-continue,
+      .auth-page #signup-submit {
+        flex: 0 1 auto;
+      }
+
+      .auth-page #signup-back {
+        flex: 0 0 auto;
+      }
+    }
+
+    @media (max-width: 767px) and (max-height: 680px) {
+      .auth-page .auth-main {
+        padding-top: 6px;
+        padding-bottom: 6px;
+      }
+
+      .auth-page .auth-card,
+      .auth-page .signed-in-panel {
+        padding: 11px;
+      }
+
+      .auth-page .auth-panel {
+        margin-top: 10px;
+      }
+
+      .auth-page .auth-form {
+        gap: 8px;
+        margin-top: 10px;
+      }
+
+      .auth-page .auth-signup-form {
+        gap: 6px;
+        margin-top: 9px;
+      }
+
+      .auth-page .signup-step {
+        gap: 6px;
+      }
+
+      .auth-page .auth-input {
+        min-height: 36px;
+        padding-top: 6px;
+        padding-bottom: 6px;
+      }
+    }
+
+    .auth-page {
+      min-height: 100vh;
+      background:
+        radial-gradient(ellipse at 10% 18%, rgba(0, 163, 224, 0.16), transparent 28rem),
+        radial-gradient(ellipse at 92% 78%, rgba(0, 101, 138, 0.12), transparent 24rem),
+        linear-gradient(145deg, #f8fcff 4%, #eaf8fc 54%, #f6fbfd 100%);
+    }
+
+    .auth-page .auth-utility-bar {
+      display: none !important;
+    }
+
+    .auth-page .site-header {
+      position: relative;
+      top: 0 !important;
+      z-index: 40;
+      flex: 0 0 auto;
+      border: 0;
+      background: transparent;
+    }
+
+    .auth-page .site-main-header-row {
+      box-sizing: border-box;
+      width: calc(100% - 48px);
+      max-width: 640px;
+      min-height: 64px;
+      margin: 20px auto 0;
+      padding: 10px 20px;
+      border: 1px solid #d6e8f0;
+      border-bottom: 0;
+      border-radius: 20px 20px 0 0;
+      background: rgba(255, 255, 255, 0.96);
+      box-shadow: 0 14px 35px rgba(7, 42, 74, 0.08);
+    }
+
+    .auth-page .site-header-logo {
+      width: min(150px, 30vw);
+      height: 42px;
+    }
+
+    .auth-page .auth-header-actions {
+      gap: 8px;
+    }
+
+    .auth-page .auth-continue-link {
+      display: inline-flex;
+      min-height: 40px;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      border: 1px solid transparent;
+      border-radius: 9px;
+      padding: 8px 10px;
+      color: #00658a;
+      font-size: 13px;
+      font-weight: 600;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .auth-page .auth-continue-link:hover {
+      border-color: #cce8f1;
+      background: #f0fbff;
+    }
+
+    .auth-page .auth-continue-link svg {
+      width: 16px;
+      height: 16px;
+    }
+
+    .auth-page .auth-main {
+      min-height: 0;
+      align-items: stretch;
+      padding: 0 24px 20px;
+    }
+
+    .auth-page .auth-layout {
+      position: relative;
+      display: flex;
+      width: 100%;
+      max-width: 640px;
+      flex-direction: column;
+      align-self: center;
+      overflow: hidden;
+      border: 1px solid #d6e8f0;
+      border-top: 0;
+      border-radius: 0 0 20px 20px;
+      background: #fff;
+      box-shadow: 0 24px 72px rgba(7, 42, 74, 0.14);
+    }
+
+    .auth-page .auth-intro {
+      position: relative;
+      display: grid;
+      justify-items: center;
+      overflow: hidden;
+      margin: 0;
+      padding: 24px 24px 38px;
+      background:
+        radial-gradient(circle at 84% 38%, rgba(0, 163, 224, 0.17) 0 2px, transparent 3px),
+        radial-gradient(circle at 88% 28%, rgba(0, 163, 224, 0.22) 0 1px, transparent 3px),
+        radial-gradient(circle at 93% 53%, rgba(0, 163, 224, 0.18) 0 3px, transparent 4px),
+        linear-gradient(135deg, #eafaff 0%, #dff6ff 54%, #f1fcff 100%);
+      text-align: center;
+    }
+
+    .auth-page .auth-intro::before,
+    .auth-page .auth-intro::after {
+      position: absolute;
+      z-index: 0;
+      border: 1px solid rgba(0, 163, 224, 0.15);
+      border-radius: 50%;
+      content: "";
+      pointer-events: none;
+    }
+
+    .auth-page .auth-intro::before {
+      top: -74px;
+      right: -42px;
+      width: 190px;
+      height: 190px;
+      box-shadow: 0 0 0 13px rgba(0, 163, 224, 0.035), 0 0 0 27px rgba(0, 163, 224, 0.025);
+    }
+
+    .auth-page .auth-intro::after {
+      bottom: -96px;
+      left: -45px;
+      width: 185px;
+      height: 140px;
+      border-color: rgba(0, 163, 224, 0.12);
+      transform: rotate(-12deg);
+    }
+
+    .auth-page .auth-hero-symbol,
+    .auth-page .auth-intro > p,
+    .auth-page .auth-intro > h1 {
+      position: relative;
+      z-index: 1;
+    }
+
+    .auth-page .auth-hero-symbol {
+      display: grid;
+      width: 52px;
+      height: 52px;
+      place-items: center;
+      margin-bottom: 8px;
+      border: 1px solid rgba(0, 163, 224, 0.18);
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.62);
+      color: #00a3c7;
+      box-shadow: 0 6px 16px rgba(0, 101, 138, 0.09);
+    }
+
+    .auth-page .auth-hero-symbol svg {
+      width: 33px;
+      height: 33px;
+    }
+
+    .auth-page .auth-intro .auth-eyebrow {
+      margin: 0;
+      color: #00658a;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      line-height: 1.4;
+      text-transform: uppercase;
+    }
+
+    .auth-page .auth-intro h1 {
+      margin: 3px 0 0;
+      color: #003562;
+      font-family: "Wix Madefor Display", "Instrument Sans", sans-serif;
+      font-size: 24px;
+      font-weight: 700;
+      line-height: 1.18;
+    }
+
+    .auth-page .auth-intro .auth-description {
+      max-width: 360px;
+      margin: 5px 0 0;
+      color: #526371;
+      font-size: 13px;
+      line-height: 1.45;
+    }
+
+    .auth-page .auth-card,
+    .auth-page .signed-in-panel {
+      position: relative;
+      z-index: 2;
+      width: calc(100% - 44px);
+      min-width: 0;
+      margin: 0 auto 14px;
+      padding: 18px;
+      border: 1px solid #e0edf3;
+      border-radius: 18px;
+      background: #fff;
+      box-shadow: 0 12px 28px rgba(7, 42, 74, 0.11);
+    }
+
+    .auth-page .auth-tablist {
+      gap: 4px;
+      padding: 4px;
+      border-color: #dceaf1;
+      border-radius: 12px;
+      background: #f3f8fb;
+    }
+
+    .auth-page .auth-tab {
+      display: inline-flex;
+      min-height: 44px;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      border-radius: 9px;
+      color: #31536a;
+      font-size: 13px;
+    }
+
+    .auth-page .auth-tab svg {
+      width: 17px;
+      height: 17px;
+      flex: 0 0 auto;
+    }
+
+    .auth-page .auth-tab.is-active {
+      background: linear-gradient(135deg, #00899a, #00658a);
+      color: #fff;
+      box-shadow: 0 4px 11px rgba(0, 101, 138, 0.22);
+    }
+
+    .auth-page .auth-tab:focus-visible,
+    .auth-page button:focus-visible,
+    .auth-page a:focus-visible,
+    .auth-page .auth-input:focus-visible {
+      outline-color: rgba(0, 163, 224, 0.55);
+      outline-offset: 2px;
+    }
+
+    .auth-page .auth-panel {
+      margin-top: 0;
+    }
+
+    .auth-page .auth-panel > h2 {
+      color: #003562;
+      font-family: "Wix Madefor Display", "Instrument Sans", sans-serif;
+      font-size: 21px;
+      font-weight: 700;
+      line-height: 1.25;
+      text-align: center;
+    }
+
+    .auth-page #signup-submit,
+    .auth-page #signup-switch-login {
+      width: 100%;
+    }
+
+    .auth-page #signup-switch-login {
+      margin-top: 12px;
+    }
+
+    .auth-page .auth-panel > p {
+      margin-top: 4px;
+      color: #64727e;
+      font-size: 12px;
+      line-height: 1.45;
+      text-align: center;
+    }
+
+    .auth-page .auth-form {
+      gap: 13px;
+      margin-top: 17px;
+    }
+
+    .auth-page .auth-field {
+      gap: 5px;
+      color: #24465d;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .auth-page .auth-input-wrap {
+      position: relative;
+      display: flex;
+      min-width: 0;
+      align-items: center;
+    }
+
+    .auth-page .auth-field-icon {
+      position: absolute;
+      z-index: 1;
+      left: 12px;
+      width: 17px;
+      height: 17px;
+      color: #78909f;
+      pointer-events: none;
+    }
+
+    .auth-page .auth-textarea-wrap .auth-field-icon {
+      top: 12px;
+    }
+
+    .auth-page .auth-input {
+      min-height: 44px;
+      border-color: #cbd9e2;
+      border-radius: 9px;
+      background: #fcfeff;
+      padding: 10px 12px 10px 40px;
+      font-size: 14px;
+    }
+
+    .auth-page .auth-password-wrap .auth-input {
+      padding-right: 44px;
+    }
+
+    .auth-page .auth-input:focus {
+      border-color: #00a3c7;
+      box-shadow: 0 0 0 3px rgba(0, 163, 199, 0.13);
+    }
+
+    .auth-page .password-toggle {
+      position: absolute;
+      right: 4px;
+      display: grid;
+      width: 36px;
+      height: 36px;
+      place-items: center;
+      border: 0;
+      border-radius: 7px;
+      background: transparent;
+      color: #738592;
+      cursor: pointer;
+    }
+
+    .auth-page .password-toggle:hover {
+      background: #eef8fb;
+      color: #00658a;
+    }
+
+    .auth-page .password-toggle svg {
+      width: 18px;
+      height: 18px;
+    }
+
+    .auth-page .password-toggle__slash {
+      transition: opacity 120ms ease;
+    }
+
+    .auth-page .password-toggle.is-visible .password-toggle__slash {
+      opacity: 0;
+    }
+
+    .auth-page .auth-hint {
+      font-size: 10px;
+    }
+
+    .auth-page .auth-primary-button,
+    .auth-page .auth-secondary-button {
+      min-height: 46px;
+      border-radius: 9px;
+      font-size: 14px;
+    }
+
+    .auth-page .auth-primary-button {
+      border-color: #007f91;
+      background: linear-gradient(100deg, #008b98, #00658a);
+      box-shadow: 0 5px 13px rgba(0, 101, 138, 0.17);
+      color: #fff;
+    }
+
+    .auth-page .auth-primary-button:hover {
+      border-color: #003562;
+      background: linear-gradient(100deg, #00788a, #003f70);
+      transform: translateY(-1px);
+    }
+
+    .auth-page .auth-primary-button svg,
+    .auth-page .auth-secondary-button svg {
+      width: 17px;
+      height: 17px;
+    }
+
+    .auth-page .auth-login-form > .auth-primary-button {
+      width: 100%;
+      margin-top: 0;
+    }
+
+    .auth-page .auth-switch-prompt {
+      display: grid;
+      justify-items: center;
+      gap: 9px;
+      margin-top: 14px;
+      color: #687783;
+      font-size: 12px;
+      text-align: center;
+    }
+
+    .auth-page .auth-switch-prompt__label {
+      display: flex;
+      width: 100%;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .auth-page .auth-switch-prompt__label::before,
+    .auth-page .auth-switch-prompt__label::after {
+      height: 1px;
+      flex: 1;
+      background: #dce7ed;
+      content: "";
+    }
+
+    .auth-page .auth-switch-button {
+      display: inline-flex;
+      min-height: 40px;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      border: 1px solid #7bbccc;
+      border-radius: 9px;
+      background: #fff;
+      color: #00778c;
+      font: 600 13px/1.2 "Instrument Sans", sans-serif;
+      cursor: pointer;
+    }
+
+    .auth-page .auth-switch-button:hover {
+      background: #f1fbfe;
+    }
+
+    .auth-page .auth-switch-button svg {
+      width: 17px;
+      height: 17px;
+      flex: 0 0 auto;
+    }
+
+    .auth-page .auth-trust-strip {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 4px;
+      margin-top: 0;
+      padding: 10px 18px 14px;
+      border-top: 1px solid #e8f1f5;
+      background: linear-gradient(180deg, #f7fcfe, #eff9fc);
+    }
+
+    .auth-page .auth-trust-item {
+      display: grid;
+      min-width: 0;
+      justify-items: center;
+      align-content: center;
+      gap: 4px;
+      color: #37576b;
+      font-size: 10px;
+      font-weight: 500;
+      line-height: 1.2;
+      text-align: center;
+    }
+
+    .auth-page .auth-trust-item svg {
+      width: 18px;
+      height: 18px;
+      color: #00869a;
+    }
+
+    .auth-page .auth-footer {
+      flex: 0 0 auto;
+      border: 0;
+      background: transparent;
+      color: #647783;
+    }
+
+    .auth-page .auth-footer span {
+      color: #647783;
+    }
+
+    .auth-page .auth-footer > div {
+      justify-content: center;
+      padding: 12px 16px;
+      font-size: 11px;
+    }
+
+    @media (max-width: 767px) {
+      .auth-page {
+        height: 100vh;
+        height: 100dvh;
+        min-height: 0;
+        overflow: hidden;
+      }
+
+      .auth-page .auth-footer,
+      .auth-page .mobile-bottom-nav,
+      .auth-page .auth-utility-bar {
+        display: none !important;
+      }
+
+      .auth-page .site-main-header-row {
+        width: calc(100% - 24px);
+        min-height: 58px;
+        margin-top: 8px;
+        padding: 7px 12px;
+        border-radius: 17px 17px 0 0;
+      }
+
+      .auth-page .site-header-logo {
+        width: min(145px, 36vw);
+        height: 40px;
+      }
+
+      .auth-page .auth-header-actions {
+        gap: 0;
+      }
+
+      .auth-page .auth-header-actions .auth-cart-link {
+        display: none !important;
+      }
+
+      .auth-page .auth-continue-link {
+        min-height: 38px;
+        gap: 4px;
+        padding: 7px 8px;
+        font-size: 12px;
+      }
+
+      .auth-page .auth-main {
+        display: flex;
+        min-height: 0;
+        overflow: hidden;
+        align-items: center;
+        padding: 0 12px 12px;
+      }
+
+      .auth-page .auth-layout {
+        height: auto;
+        max-height: 100%;
+        min-height: 0;
+        align-self: center;
+        border-radius: 0 0 17px 17px;
+      }
+
+      .auth-page .auth-intro {
+        flex: 0 0 auto;
+        padding: 13px 12px 30px;
+      }
+
+      .auth-page .auth-hero-symbol {
+        width: 40px;
+        height: 40px;
+        margin-bottom: 5px;
+      }
+
+      .auth-page .auth-hero-symbol svg {
+        width: 27px;
+        height: 27px;
+      }
+
+      .auth-page .auth-intro .auth-eyebrow {
+        font-size: 9px;
+        letter-spacing: 0.1em;
+      }
+
+      .auth-page .auth-intro h1 {
+        margin-top: 2px;
+        font-size: 20px;
+      }
+
+      .auth-page .auth-intro .auth-description {
+        margin-top: 3px;
+        font-size: 11px;
+        line-height: 1.35;
+      }
+
+      .auth-page[data-auth-mode="signup"] .auth-intro {
+        display: grid;
+        padding: 10px 12px 27px;
+      }
+
+      .auth-page[data-auth-mode="signup"] .auth-hero-symbol {
+        width: 36px;
+        height: 36px;
+        margin-bottom: 4px;
+      }
+
+      .auth-page[data-auth-mode="signup"] .auth-intro h1 {
+        font-size: 18px;
+      }
+
+      .auth-page[data-auth-mode="signup"] .auth-intro .auth-description {
+        display: block;
+        font-size: 10px;
+      }
+
+      .auth-page .auth-card,
+      .auth-page .signed-in-panel {
+        width: calc(100% - 20px);
+        min-height: 0;
+        max-height: none;
+        flex: 0 1 auto;
+        overflow-x: hidden;
+        overflow-y: auto;
+        overscroll-behavior: contain;
+        margin: 0 auto 10px;
+        padding: 12px;
+        border-radius: 14px;
+      }
+
+      .auth-page .auth-tab {
+        min-height: 40px;
+        gap: 5px;
+        padding: 7px 4px;
+        font-size: 12px;
+      }
+
+      .auth-page .auth-tab svg {
+        width: 15px;
+        height: 15px;
+      }
+
+      .auth-page .auth-panel {
+        margin-top: 0;
+      }
+
+      .auth-page .auth-panel > h2 {
+        font-size: 18px;
+      }
+
+      .auth-page .auth-panel > p {
+        font-size: 11px;
+      }
+
+      .auth-page .auth-form {
+        gap: 10px;
+        margin-top: 12px;
+      }
+
+      .auth-page .auth-field {
+        gap: 4px;
+        font-size: 11px;
+      }
+
+      .auth-page .auth-input {
+        min-height: 40px;
+        border-radius: 8px;
+        padding: 8px 10px 8px 38px;
+        font-size: 16px;
+      }
+
+      .auth-page .auth-password-wrap .auth-input {
+        padding-right: 40px;
+      }
+
+      .auth-page .auth-field-icon {
+        left: 11px;
+        width: 16px;
+        height: 16px;
+      }
+
+      .auth-page .auth-primary-button,
+      .auth-page .auth-secondary-button {
+        min-height: 42px;
+        padding: 9px 12px;
+        font-size: 13px;
+      }
+
+      .auth-page .auth-switch-prompt {
+        gap: 7px;
+        margin-top: 11px;
+        font-size: 11px;
+      }
+
+      .auth-page .auth-switch-button {
+        width: 100%;
+        min-height: 37px;
+        font-size: 12px;
+      }
+
+      .auth-page .signup-step-indicator {
+        gap: 5px;
+        margin-top: 8px;
+      }
+
+      .auth-page .auth-signup-form {
+        gap: 6px;
+        margin-top: 9px;
+      }
+
+      .auth-page #signup-step-actions {
+        width: 100%;
+      }
+
+      .auth-page #signup-form[data-step="1"] #signup-continue {
+        width: 100%;
+        flex: 1 1 100%;
+      }
+
+      .auth-page #signup-form[data-step="2"] #signup-submit {
+        width: 100%;
+        flex: 1 1 100%;
+      }
+
+      .auth-page #signup-switch-login {
+        display: none;
+        margin-top: 8px;
+      }
+
+      .auth-page #signup-form[data-step="2"] + #signup-switch-login {
+        display: inline-flex;
+      }
+
+      .auth-page #signup-step-2 #signup-back {
+        grid-column: 1 / -1;
+        justify-self: start;
+      }
+
+      .auth-page .signup-step {
+        gap: 6px;
+      }
+
+      .auth-page .auth-hint {
+        font-size: 9px;
+      }
+
+      .auth-page textarea.auth-input {
+        min-height: 58px;
+        padding-top: 10px;
+      }
+
+      .auth-page .auth-trust-strip {
+        flex: 0 0 auto;
+        margin-top: 0;
+        gap: 2px;
+        padding: 8px 9px 11px;
+      }
+
+      .auth-page .auth-trust-item {
+        gap: 3px;
+        font-size: 9px;
+      }
+
+      .auth-page .auth-trust-item svg {
+        width: 16px;
+        height: 16px;
+      }
+    }
+
+    @media (max-width: 767px) and (max-height: 680px) {
+      .auth-page .site-main-header-row {
+        min-height: 52px;
+        margin-top: 4px;
+        padding-top: 5px;
+        padding-bottom: 5px;
+      }
+
+      .auth-page .site-header-logo {
+        height: 36px;
+      }
+
+      .auth-page .auth-intro {
+        padding-top: 8px;
+        padding-bottom: 25px;
+      }
+
+      .auth-page[data-auth-mode="signup"] .auth-hero-symbol {
+        display: none;
+      }
+
+      .auth-page[data-auth-mode="signup"] .auth-intro {
+        padding-top: 8px;
+        padding-bottom: 23px;
+      }
+
+      .auth-page[data-auth-mode="signup"] .auth-intro .auth-description {
+        display: none;
+      }
+
+      .auth-page .auth-trust-strip {
+        padding-top: 5px;
+        padding-bottom: 7px;
+      }
+    }
+
+    .auth-page .auth-tablist {
+      display: flex;
+      justify-content: center;
+    }
+
+    .auth-page .auth-tablist .auth-tab {
+      flex: 0 1 50%;
+      max-width: 240px;
+    }
+
+    .auth-page #login-panel {
+      margin-top: 14px;
+    }
+
+    .auth-page[data-auth-mode="signup"] #auth-intro,
+    .auth-page[data-auth-mode="signup"] #auth-tablist {
+      display: none !important;
+    }
+
+    .auth-page[data-auth-mode="login"] .auth-card {
+      margin: -22px auto 14px;
+    }
+
+    @media (max-width: 767px) {
+      .auth-page #login-panel {
+        margin-top: 11px;
+      }
+
+      .auth-page[data-auth-mode="login"] .auth-card {
+        margin: -18px auto 10px;
+      }
+    }
+  </style>
+</head>
+<body class="auth-page min-h-screen flex flex-col bg-[#f6fafd] font-[Instrument_Sans] text-[#171c1f]" data-auth-mode="login">
+  <div id="auth-announcement" class="auth-utility-bar bg-[#072a4a] text-white">
+    <div class="mx-auto flex max-w-[1360px] items-center justify-between gap-3 px-4 py-2 text-xs lg:px-6">
+      <span class="font-semibold tracking-wide">AquaSoft Enterprises</span>
+      <a href="../contact_us_aquasoft_enterprises/code.html" class="hover:text-[#18b8c4]">Need help? Contact us</a>
+    </div>
+  </div>
+
+  <header id="auth-header" class="site-header sticky top-0 z-40 border-b bg-white">
+    <div class="site-main-header-row mx-auto flex max-w-[1360px] items-center justify-between gap-4 px-4 py-2 lg:px-6">
+      <a id="auth-logo-link" href="../home_aquasoft_enterprises/code.html" class="auth-logo-link inline-flex shrink-0 items-center">
+        <img src="../home_aquasoft_enterprises/images/aquasoft-logo.png" alt="AquaSoft Enterprises Logo" class="site-header-logo h-[40px] w-auto object-contain">
+      </a>
+      <div id="auth-header-actions" class="auth-header-actions site-header-actions flex items-center gap-2">
+        <a href="../home_aquasoft_enterprises/code.html" class="auth-continue-link rounded px-3 py-2 text-sm font-semibold text-[#003562] hover:bg-[#e3f3ff]">
+          Continue Shopping
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+        </a>
+        <a href="../shopping_cart_aquasoft_enterprises/code.html" class="auth-cart-link inline-flex h-9 items-center gap-2 rounded bg-[#E3F3FF] px-3 text-[#00344A]">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">shopping_cart</span>
+          Cart
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main id="auth-main" class="auth-main flex-1 px-4 py-8 md:py-12">
+    <section id="auth-layout" class="auth-layout mx-auto w-full max-w-[620px]">
+      <div id="auth-intro" class="auth-intro mb-6 text-center">
+        <div class="auth-hero-symbol" aria-hidden="true">
+          <svg viewBox="0 0 48 48" fill="none">
+            <path d="M24 4.5c-5.8 7.4-14.3 14.8-14.3 24.1A14.3 14.3 0 0 0 24 42.9a14.3 14.3 0 0 0 14.3-14.3C38.3 19.3 29.8 11.9 24 4.5Z" fill="currentColor" opacity=".14"/>
+            <path d="M24 4.5c-5.8 7.4-14.3 14.8-14.3 24.1A14.3 14.3 0 0 0 24 42.9a14.3 14.3 0 0 0 14.3-14.3C38.3 19.3 29.8 11.9 24 4.5Z" stroke="currentColor" stroke-width="2"/>
+            <circle cx="24" cy="21" r="5" fill="currentColor"/>
+            <path d="M15.5 34c1.3-4.1 4.3-6.2 8.5-6.2s7.2 2.1 8.5 6.2" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <p class="auth-eyebrow text-sm font-semibold uppercase tracking-wider text-[#00658A]">Your AquaSoft Account</p>
+        <h1 id="auth-hero-title" class="mt-1 text-3xl font-bold text-[#003562]">Login or Create an Account</h1>
+        <p class="auth-description mt-2 text-sm leading-6 text-[#424750]">Access your account for a better shopping experience with AquaSoft.</p>
+      </div>
+
+      <section id="signed-in-panel" class="signed-in-panel hidden rounded-xl border border-[#dce6ee] bg-white p-6 shadow-sm md:p-8" aria-labelledby="signed-in-title">
+        <p class="text-sm font-semibold uppercase tracking-wider text-[#00658A]">Account</p>
+        <h2 id="signed-in-title" class="mt-1 text-2xl font-bold text-[#003562]">You are signed in</h2>
+        <dl class="mt-5 grid gap-3 rounded-lg bg-[#f6fafd] p-4 text-sm">
+          <div>
+            <dt class="text-xs font-semibold uppercase tracking-wide text-[#727781]">Full name</dt>
+            <dd id="signed-in-name" class="mt-1 font-semibold text-[#171c1f]"></dd>
+          </div>
+          <div>
+            <dt class="text-xs font-semibold uppercase tracking-wide text-[#727781]">Mobile number</dt>
+            <dd id="signed-in-phone" class="mt-1 font-semibold text-[#171c1f]"></dd>
+          </div>
+        </dl>
+        <p class="mt-4 text-sm leading-6 text-[#424750]">Order placement is not enabled yet. You can continue shopping or return to your cart.</p>
+        <div class="mt-5 flex flex-wrap gap-3">
+          <a href="../shopping_cart_aquasoft_enterprises/code.html" class="inline-flex h-11 items-center justify-center rounded-md bg-[#00658a] px-5 text-sm font-semibold text-white hover:bg-[#003562]">Go to Cart</a>
+          <button id="logout-button" type="button" class="inline-flex h-11 items-center justify-center rounded-md border border-[#003562] px-5 text-sm font-semibold text-[#003562] hover:bg-[#e3f3ff]">Sign Out</button>
+        </div>
+      </section>
+
+      <section id="auth-card" class="auth-card rounded-xl border border-[#dce6ee] bg-white p-5 shadow-sm sm:p-7 md:p-8">
+        <div id="auth-tablist" class="auth-tablist" role="tablist" aria-label="Account access">
+          <button id="login-tab" type="button" role="tab" aria-selected="true" aria-controls="login-panel" class="auth-tab is-active">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M4.5 20a7.5 7.5 0 0 1 15 0"/></svg>
+            Login
+          </button>
+        </div>
+        <div id="auth-message" class="auth-message mt-4 hidden border" role="status" aria-live="polite"></div>
+
+        <section id="login-panel" class="auth-panel" role="tabpanel" aria-labelledby="login-tab">
+          <h2 id="login-heading" class="text-xl font-bold text-[#003562]">Welcome Back!</h2>
+          <p class="mt-1 text-sm text-[#424750]">Login to continue your shopping journey.</p>
+          <form id="login-form" class="auth-form auth-login-form mt-5 grid gap-4" novalidate>
+            <label class="auth-field">
+              Mobile Number
+              <span class="auth-input-wrap">
+                <svg class="auth-field-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.6 3.5h2.7l1.2 4.1-1.8 1.8a15 15 0 0 0 5.9 5.9l1.8-1.8 4.1 1.2v2.7a2 2 0 0 1-2.2 2A16.5 16.5 0 0 1 4.6 5.7a2 2 0 0 1 2-2.2Z"/></svg>
+                <input name="phone" type="tel" required autocomplete="tel" inputmode="tel" maxlength="24" placeholder="Enter your 10-digit mobile number" class="auth-input">
+              </span>
+            </label>
+            <label class="auth-field">
+              Password
+              <span class="auth-input-wrap auth-password-wrap">
+                <svg class="auth-field-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
+                <input name="password" type="password" required autocomplete="current-password" maxlength="72" placeholder="Enter your password" class="auth-input">
+                <button type="button" class="password-toggle" data-password-toggle aria-label="Show password" aria-pressed="false">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 12s3.4-6 9.5-6 9.5 6 9.5 6-3.4 6-9.5 6-9.5-6-9.5-6Z"/><circle cx="12" cy="12" r="2.5"/><path class="password-toggle__slash" d="m4 20 16-16"/></svg>
+                </button>
+              </span>
+            </label>
+            <button type="submit" class="auth-primary-button mt-1">
+              Login
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+            </button>
+          </form>
+          <div class="auth-switch-prompt">
+            <span class="auth-switch-prompt__label">New to AquaSoft?</span>
+            <button id="login-switch-signup" type="button" class="auth-switch-button">
+              Create an Account
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+            </button>
+          </div>
+        </section>
+
+        <section id="signup-panel" class="auth-panel hidden" aria-labelledby="signup-heading" hidden>
+          <h2 id="signup-heading" class="text-xl font-bold text-[#003562]">Create Your Account</h2>
+          <p class="mt-1 text-sm text-[#424750]">Enter your details and one delivery address.</p>
+          <div id="signup-step-indicator" class="signup-step-indicator" aria-live="polite">
+            <div class="signup-step-indicator__text">
+              <strong id="signup-step-label">Step 1 of 2</strong>
+              <span id="signup-step-caption">Your account details</span>
+            </div>
+            <div class="signup-step-track" role="progressbar" aria-label="Signup progress" aria-valuemin="1" aria-valuemax="2" aria-valuenow="1">
+              <span id="signup-step-progress"></span>
+            </div>
+          </div>
+          <form id="signup-form" class="auth-form auth-signup-form mt-5 grid gap-4 sm:grid-cols-2" data-step="1" novalidate>
+            <div id="signup-step-1" class="signup-step">
+              <label class="auth-field sm:col-span-2">
+                Full Name
+                <span class="auth-input-wrap">
+                  <svg class="auth-field-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M4.5 20a7.5 7.5 0 0 1 15 0"/></svg>
+                  <input name="name" type="text" required autocomplete="name" maxlength="120" class="auth-input">
+                </span>
+              </label>
+              <label class="auth-field sm:col-span-2">
+                Mobile Number
+                <span class="auth-input-wrap">
+                  <svg class="auth-field-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.6 3.5h2.7l1.2 4.1-1.8 1.8a15 15 0 0 0 5.9 5.9l1.8-1.8 4.1 1.2v2.7a2 2 0 0 1-2.2 2A16.5 16.5 0 0 1 4.6 5.7a2 2 0 0 1 2-2.2Z"/></svg>
+                  <input name="phone" type="tel" required autocomplete="tel" inputmode="tel" maxlength="24" placeholder="10-digit mobile number" class="auth-input">
+                </span>
+                <span class="auth-hint">Indian 10-digit numbers are saved with the +91 country code.</span>
+              </label>
+              <label class="auth-field">
+                Password
+                <span class="auth-input-wrap auth-password-wrap">
+                  <svg class="auth-field-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
+                  <input name="password" type="password" required autocomplete="new-password" minlength="12" maxlength="72" class="auth-input">
+                  <button type="button" class="password-toggle" data-password-toggle aria-label="Show password" aria-pressed="false">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 12s3.4-6 9.5-6 9.5 6 9.5 6-3.4 6-9.5 6-9.5-6-9.5-6Z"/><circle cx="12" cy="12" r="2.5"/><path class="password-toggle__slash" d="m4 20 16-16"/></svg>
+                  </button>
+                </span>
+                <span class="auth-hint">Use at least 12 characters.</span>
+              </label>
+              <label class="auth-field">
+                Confirm Password
+                <span class="auth-input-wrap auth-password-wrap">
+                  <svg class="auth-field-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
+                  <input name="confirm_password" type="password" required autocomplete="new-password" minlength="12" maxlength="72" class="auth-input">
+                  <button type="button" class="password-toggle" data-password-toggle aria-label="Show password" aria-pressed="false">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 12s3.4-6 9.5-6 9.5 6 9.5 6-3.4 6-9.5 6-9.5-6-9.5-6Z"/><circle cx="12" cy="12" r="2.5"/><path class="password-toggle__slash" d="m4 20 16-16"/></svg>
+                  </button>
+                </span>
+              </label>
+              <label class="auth-field sm:col-span-2">
+                <span>Email <span class="auth-hint">Optional</span></span>
+                <span class="auth-input-wrap">
+                  <svg class="auth-field-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></svg>
+                  <input name="email" type="email" autocomplete="email" maxlength="150" class="auth-input">
+                </span>
+              </label>
+            </div>
+            <div id="signup-step-2" class="signup-step">
+              <button id="signup-back" type="button" class="auth-secondary-button">Back</button>
+              <label id="signup-address-field" class="auth-field sm:col-span-2">
+                Full Delivery Address
+                <span class="auth-input-wrap auth-textarea-wrap">
+                  <svg class="auth-field-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg>
+                  <textarea name="address_line" required autocomplete="street-address" maxlength="255" rows="2" class="auth-input"></textarea>
+                </span>
+              </label>
+              <label class="auth-field">
+                PIN Code
+                <span class="auth-input-wrap">
+                  <svg class="auth-field-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg>
+                  <input name="pincode" type="text" required autocomplete="postal-code" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" class="auth-input">
+                </span>
+              </label>
+              <label class="auth-field">
+                City
+                <span class="auth-input-wrap">
+                  <svg class="auth-field-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18"/><path d="M5 21V7l7-4 7 4v14"/><path d="M9 21v-5h6v5M9 9h.01M15 9h.01M9 12h.01M15 12h.01"/></svg>
+                  <input name="city" type="text" required autocomplete="address-level2" maxlength="100" class="auth-input">
+                </span>
+              </label>
+              <label id="signup-state-field" class="auth-field sm:col-span-2">
+                State
+                <span class="auth-input-wrap">
+                  <svg class="auth-field-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6.5 8.5 4l7 3L21 4.5v13L15.5 20l-7-3L3 19.5v-13Z"/><path d="M8.5 4v13M15.5 7v13"/></svg>
+                  <input name="state" type="text" required autocomplete="address-level1" maxlength="100" class="auth-input">
+                </span>
+              </label>
+            </div>
+            <div id="signup-step-actions" class="signup-step-actions sm:col-span-2">
+              <button id="signup-continue" type="button" class="auth-primary-button">
+                Continue
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+              </button>
+              <button id="signup-submit" type="submit" class="auth-primary-button sm:col-span-2" aria-label="Create account">
+                Create Account
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+              </button>
+            </div>
+          </form>
+          <button id="signup-switch-login" type="button" class="auth-secondary-button">
+            Already have an account? Login
+          </button>
+        </section>
+      </section>
+      <div id="auth-trust-strip" class="auth-trust-strip" aria-label="AquaSoft shopping benefits">
+        <div class="auth-trust-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11Z"/><path d="m8.5 12 2.3 2.3 4.7-4.7"/></svg>
+          <span>Secure Login</span>
+        </div>
+        <div class="auth-trust-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h18l-1.5 14h-15L3 7Z"/><path d="M8 7a4 4 0 0 1 8 0"/><path d="m9.5 13 2 2 3.5-3.5"/></svg>
+          <span>Safe &amp; Easy Shopping</span>
+        </div>
+        <div class="auth-trust-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 13v-2a8 8 0 0 1 16 0v2"/><path d="M4 12H3a2 2 0 0 0-2 2v3a2 2 0 0 0 2 2h3v-8H4ZM20 12h1a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2h-3v-8h2ZM17 19a5 5 0 0 1-5 3"/></svg>
+          <span>Dedicated Support</span>
+        </div>
+        <div class="auth-trust-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 2 2.2 2.1 3-.1 1.2 2.8 2.6 1.5-.6 3 1 2.8-2.3 2-1 2.9-3-.2L12 21l-2.5-2.1-3 .2-1-2.9-2.3-2 1-2.8-.6-3 2.6-1.5 1.2-2.8 3 .1L12 2Z"/><path d="m9 12 2 2 4-4"/></svg>
+          <span>Trusted Brand</span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="auth-footer" class="auth-footer site-footer mt-auto border-t">
+    <div class="mx-auto flex max-w-[1360px] flex-wrap items-center justify-between gap-2 px-4 py-5 text-xs lg:px-6">
+      <span>© 2026 AquaSoft Enterprises. All Rights Reserved.</span>
+      <span>Pure Hydration. Trusted Quality.</span>
+    </div>
+  </footer>
+
+  <script>
+    const authEndpoint = "../api/auth.php";
+    let csrfToken = "";
+    const checkoutParameters = new URLSearchParams(window.location.search);
+    const checkoutProduct = checkoutParameters.get("product") || "";
+    const checkoutQuantityText = checkoutParameters.get("quantity") || "";
+    const checkoutQuantity = Number(checkoutQuantityText);
+    const checkoutRequested = checkoutParameters.get("next") === "checkout";
+    const cartCheckoutRequested = checkoutRequested && checkoutParameters.get("source") === "cart";
+    const checkoutContextIsValid = cartCheckoutRequested || (checkoutRequested
+      && /^[a-z0-9][a-z0-9-]{0,99}$/.test(checkoutProduct)
+      && /^[1-9][0-9]*$/.test(checkoutQuantityText)
+      && Number.isSafeInteger(checkoutQuantity));
+
+    const loginTab = document.getElementById("login-tab");
+    const loginPanel = document.getElementById("login-panel");
+    const signupPanel = document.getElementById("signup-panel");
+    const authMessage = document.getElementById("auth-message");
+
+    function showMessage(message, isError) {
+      authMessage.textContent = message;
+      authMessage.classList.remove("hidden", "is-error", "is-success");
+      authMessage.classList.add(isError ? "is-error" : "is-success");
+    }
+
+    function clearMessage() {
+      authMessage.textContent = "";
+      authMessage.classList.remove("is-error", "is-success");
+      authMessage.classList.add("hidden");
+    }
+
+    function showAuthMode(mode) {
+      const loginSelected = mode === "login";
+      loginTab.setAttribute("aria-selected", String(loginSelected));
+      loginTab.classList.toggle("is-active", loginSelected);
+      document.body.dataset.authMode = loginSelected ? "login" : "signup";
+      loginPanel.hidden = !loginSelected;
+      signupPanel.hidden = loginSelected;
+      loginPanel.classList.toggle("hidden", !loginSelected);
+      signupPanel.classList.toggle("hidden", loginSelected);
+      setSignupStep(1);
+      clearMessage();
+    }
+
+    function showAuthenticated(customer) {
+      document.getElementById("auth-card").classList.add("hidden");
+      document.getElementById("signed-in-panel").classList.remove("hidden");
+      document.getElementById("signed-in-name").textContent = customer.name;
+      document.getElementById("signed-in-phone").textContent = customer.phone;
+    }
+
+    function continueAfterAuthentication(customer) {
+      if (cartCheckoutRequested) {
+        const checkoutUrl = new URL("../checkout_aquasoft_enterprises/code.html", window.location.href);
+        checkoutUrl.searchParams.set("source", "cart");
+        window.location.replace(checkoutUrl.href);
+        return;
+      }
+
+      if (checkoutRequested && checkoutContextIsValid) {
+        const checkoutUrl = new URL("../checkout_aquasoft_enterprises/code.html", window.location.href);
+        checkoutUrl.searchParams.set("product", checkoutProduct);
+        checkoutUrl.searchParams.set("quantity", checkoutQuantityText);
+        window.location.replace(checkoutUrl.href);
+        return;
+      }
+
+      showAuthenticated(customer);
+      if (checkoutRequested) {
+        showMessage("The selected product or quantity is invalid. Return to Product Details and try again.", true);
+      }
+    }
+
+    async function sendRequest(action, values) {
+      const response = await fetch(authEndpoint, {
+        method: "POST",
+        credentials: "same-origin",
+        headers: {
+          "Content-Type": "application/json",
+          "X-CSRF-Token": csrfToken
+        },
+        body: JSON.stringify({ action, ...values })
+      });
+      const result = await response.json().catch(() => null);
+      if (!result || !response.ok || result.success !== true) {
+        const message = result && typeof result.message === "string"
+          ? result.message
+          : "Unable to contact AquaSoft. Please try again.";
+        throw new Error(message);
+      }
+      if (typeof result.csrf_token === "string") csrfToken = result.csrf_token;
+      return result;
+    }
+
+    function setFormBusy(form, busy) {
+      const submit = form.querySelector('button[type="submit"]');
+      if (!submit) return;
+      submit.disabled = busy;
+      submit.setAttribute("aria-busy", String(busy));
+    }
+
+    function setSignupStep(step) {
+      const form = document.getElementById("signup-form");
+      const progress = document.querySelector(".signup-step-track");
+      form.dataset.step = String(step);
+      document.getElementById("signup-step-label").textContent = `Step ${step} of 2`;
+      document.getElementById("signup-step-caption").textContent =
+        step === 1 ? "Your account details" : "Your delivery address";
+      progress.setAttribute("aria-valuenow", String(step));
+      document.getElementById("signup-step-progress").style.width = step === 1 ? "50%" : "100%";
+    }
+
+    function validateSignupStep(step) {
+      const section = document.getElementById(`signup-step-${step}`);
+      for (const field of section.querySelectorAll("input, textarea")) {
+        if (!field.checkValidity()) {
+          field.reportValidity();
+          return false;
+        }
+      }
+
+      if (step === 1) {
+        const password = section.querySelector('[name="password"]');
+        const confirmPassword = section.querySelector('[name="confirm_password"]');
+        if (password.value !== confirmPassword.value) {
+          showMessage("The passwords do not match.", true);
+          confirmPassword.focus();
+          return false;
+        }
+      }
+
+      return true;
+    }
+
+    setSignupStep(1);
+
+    loginTab.addEventListener("click", () => showAuthMode("login"));
+    document.getElementById("login-switch-signup").addEventListener("click", () => showAuthMode("signup"));
+    document.getElementById("signup-switch-login").addEventListener("click", () => showAuthMode("login"));
+
+    document.querySelectorAll("[data-password-toggle]").forEach((button) => {
+      button.addEventListener("click", () => {
+        const password = button.parentElement.querySelector("input");
+        const visible = password.type === "password";
+        password.type = visible ? "text" : "password";
+        button.classList.toggle("is-visible", visible);
+        button.setAttribute("aria-pressed", String(visible));
+        button.setAttribute("aria-label", visible ? "Hide password" : "Show password");
+      });
+    });
+
+    document.getElementById("signup-continue").addEventListener("click", () => {
+      clearMessage();
+      if (!validateSignupStep(1)) return;
+      setSignupStep(2);
+      document.querySelector('#signup-step-2 [name="address_line"]').focus();
+    });
+
+    document.getElementById("signup-back").addEventListener("click", () => {
+      clearMessage();
+      setSignupStep(1);
+      document.querySelector('#signup-step-1 [name="name"]').focus();
+    });
+
+    document.getElementById("login-form").addEventListener("submit", async (event) => {
+      event.preventDefault();
+      clearMessage();
+      const form = event.currentTarget;
+      setFormBusy(form, true);
+      try {
+        const values = Object.fromEntries(new FormData(form).entries());
+        const result = await sendRequest("login", values);
+        continueAfterAuthentication(result.customer);
+      } catch (error) {
+        showMessage(error.message, true);
+      } finally {
+        setFormBusy(form, false);
+      }
+    });
+
+    document.getElementById("signup-form").addEventListener("submit", async (event) => {
+      event.preventDefault();
+      clearMessage();
+      const form = event.currentTarget;
+      if (window.matchMedia("(max-width: 767px)").matches) {
+        const step = Number(form.dataset.step);
+        if (step === 1) {
+          if (!validateSignupStep(1)) return;
+          setSignupStep(2);
+          document.querySelector('#signup-step-2 [name="address_line"]').focus();
+          return;
+        }
+        if (!validateSignupStep(2)) return;
+      }
+      const values = Object.fromEntries(new FormData(form).entries());
+      if (values.password !== values.confirm_password) {
+        showMessage("The passwords do not match.", true);
+        return;
+      }
+      setFormBusy(form, true);
+      try {
+        const result = await sendRequest("signup", values);
+        continueAfterAuthentication(result.customer);
+      } catch (error) {
+        showMessage(error.message, true);
+      } finally {
+        setFormBusy(form, false);
+      }
+    });
+
+    document.getElementById("logout-button").addEventListener("click", async () => {
+      clearMessage();
+      try {
+        const result = await sendRequest("logout", {});
+        document.getElementById("signed-in-panel").classList.add("hidden");
+        document.getElementById("auth-card").classList.remove("hidden");
+        showAuthMode("login");
+        showMessage(result.message, false);
+      } catch (error) {
+        showMessage(error.message, true);
+      }
+    });
+
+    async function loadSession() {
+      try {
+        const response = await fetch(authEndpoint, { credentials: "same-origin", cache: "no-store" });
+        const result = await response.json();
+        if (!response.ok || result.success !== true) throw new Error("Unable to load account status.");
+        csrfToken = result.csrf_token;
+        if (result.authenticated) continueAfterAuthentication(result.customer);
+        else if (checkoutRequested && !checkoutContextIsValid) {
+          showMessage("The selected product or quantity is invalid. Return to Product Details and try again.", true);
+        }
+      } catch (error) {
+        showMessage("Account service is temporarily unavailable. Please try again later.", true);
+        document.querySelectorAll("#auth-card form button[type='submit']").forEach((button) => {
+          button.disabled = true;
+        });
+      }
+    }
+
+    loadSession();
+  </script>
+</body>
+</html>

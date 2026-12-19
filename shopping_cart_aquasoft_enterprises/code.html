@@ -159,6 +159,158 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;family=Source+Code+Pro:wght@500&amp;family=Wix+Madefor+Display:wght@600;700&amp;display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
   <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+  <style>
+    .cart-order-actions {
+      display: contents;
+    }
+
+    .cart-place-order,
+    .cart-whatsapp-label-mobile {
+      display: none;
+    }
+
+    @media (max-width: 767px) {
+      .cart-order-actions {
+        display: flex;
+        width: 100%;
+        gap: 8px;
+      }
+
+      .cart-order-actions .cart-place-order,
+      .cart-order-actions #wa-order-btn {
+        box-sizing: border-box;
+        display: inline-flex;
+        width: auto;
+        min-width: 0;
+        height: 48px;
+        flex: 1 1 0;
+        align-items: center;
+        justify-content: center;
+        gap: 5px;
+        padding: 6px 5px;
+        border-radius: 9px;
+        font-size: 11px;
+        line-height: 1.15;
+        text-align: center;
+        white-space: nowrap;
+      }
+
+      .cart-order-actions .cart-place-order {
+        border: 1px solid #00658a;
+        background: linear-gradient(100deg, #008b98, #00658a);
+        color: #fff;
+        font-weight: 700;
+      }
+
+      .cart-order-actions .cart-place-order:hover:not(:disabled) {
+        background: linear-gradient(100deg, #00788a, #003f70);
+      }
+
+      .cart-order-actions .cart-place-order:disabled {
+        border-color: #c2c6d1;
+        background: #e5e9ec;
+        color: #65717a;
+        cursor: not-allowed;
+      }
+
+      .cart-order-actions #wa-order-btn {
+        border: 1px solid transparent;
+        background: #0e766a;
+        color: #fff;
+        font-size: 10px;
+      }
+
+      .cart-order-actions #wa-order-btn .material-symbols-outlined,
+      .cart-order-actions .cart-place-order svg {
+        width: 17px;
+        height: 17px;
+        flex: 0 0 17px;
+      }
+
+      .cart-order-actions .cart-whatsapp-label-desktop {
+        display: none;
+      }
+
+      .cart-order-actions .cart-whatsapp-label-mobile {
+        display: inline;
+      }
+
+      #cart-order-status:not(.hidden) {
+        margin-top: 0;
+        color: #8c1d18;
+        font-size: 12px;
+        line-height: 1.45;
+      }
+    }
+
+    @media (min-width: 768px) {
+      .cart-order-actions {
+        display: grid;
+        grid-template-columns: repeat(2, calc(50% - 4px));
+        width: 100%;
+        gap: 8px;
+      }
+
+      .cart-order-actions .cart-place-order,
+      .cart-order-actions #wa-order-btn {
+        box-sizing: border-box;
+        display: inline-flex;
+        width: auto;
+        min-width: 0;
+        height: 48px;
+        flex: none;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        padding: 8px;
+        border: 1px solid transparent;
+        border-radius: 9px;
+        font-size: clamp(10px, 0.9vw, 12px);
+        font-weight: 600;
+        line-height: 1.15;
+        text-align: center;
+        white-space: nowrap;
+      }
+
+      .cart-order-actions .cart-place-order {
+        border-color: #00658a;
+        background: linear-gradient(100deg, #008b98, #00658a);
+        color: #fff;
+        cursor: pointer;
+      }
+
+      .cart-order-actions .cart-place-order:hover:not(:disabled) {
+        background: linear-gradient(100deg, #00788a, #003f70);
+      }
+
+      .cart-order-actions .cart-place-order:disabled {
+        border-color: #c2c6d1;
+        background: #e5e9ec;
+        color: #65717a;
+        cursor: not-allowed;
+      }
+
+      .cart-order-actions #wa-order-btn {
+        background: #0e766a;
+        color: #fff;
+      }
+
+      .cart-order-actions .cart-place-order svg,
+      .cart-order-actions #wa-order-btn .material-symbols-outlined {
+        width: 17px;
+        height: 17px;
+        flex: 0 0 17px;
+      }
+
+      .cart-order-actions .cart-whatsapp-label-desktop {
+        display: none;
+      }
+
+      .cart-order-actions .cart-whatsapp-label-mobile {
+        display: inline;
+      }
+    }
+  </style>
   <link rel="stylesheet" href="../shared-navigation.css">
   <script src="../shared-header.js?v=20261217" defer></script>
   <script src="../shared-wishlist.js?v=20261215"></script>
@@ -311,10 +463,18 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           <span id="sum-subtotal" class="font-headline text-headline-md text-light-primary tabular-nums">₹0</span>
         </div>
 
-        <a id="wa-order-btn" href="https://wa.me/919653276353" target="_blank" rel="noopener" class="w-full inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded bg-whatsapp text-on-whatsapp text-label-lg hover:opacity-90 transition-opacity">
-          <span class="material-symbols-outlined text-[20px]">chat</span>
-          <span>Send Order Enquiry on WhatsApp</span>
-        </a>
+        <div class="cart-order-actions">
+          <button id="place-order-btn" type="button" class="cart-place-order" disabled>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 7h12l1 14H5L6 7Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/><path d="M9 13h6"/></svg>
+            <span>Place Order</span>
+          </button>
+          <a id="wa-order-btn" href="https://wa.me/919653276353" target="_blank" rel="noopener" aria-label="Send Order Enquiry on WhatsApp" class="w-full inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded bg-whatsapp text-on-whatsapp text-label-lg hover:opacity-90 transition-opacity">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">chat</span>
+            <span class="cart-whatsapp-label-desktop">Send Order Enquiry on WhatsApp</span>
+            <span class="cart-whatsapp-label-mobile" aria-hidden="true">WhatsApp Enquiry</span>
+          </a>
+        </div>
+        <p id="cart-order-status" class="hidden text-body-sm text-light-error" role="status" aria-live="polite"></p>
         <p class="text-body-sm text-light-on-surface-variant text-center">No online payment required. Our team confirms availability, delivery timeline, and GST invoice directly on WhatsApp.</p>
       </aside>
     </div>
@@ -425,6 +585,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       const mrpTotal = cart.reduce((s, i) => s + i.mrp * i.qty, 0);
       const subtotal = cart.reduce((s, i) => s + i.price * i.qty, 0);
       const disc = mrpTotal - subtotal;
+      document.getElementById("place-order-btn").disabled = cart.length === 0;
       document.getElementById("sum-count").textContent = String(totalCount);
       document.getElementById("sum-mrp").textContent = "₹" + mrpTotal.toLocaleString("en-IN");
       document.getElementById("sum-discount").textContent = "-₹" + disc.toLocaleString("en-IN");
@@ -434,6 +595,55 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       const waText = `Hello AquaSoft Enterprises, I would like to place an order enquiry:\n\n${msgLines}\n\nSubtotal: ₹${subtotal.toLocaleString("en-IN")}`;
       document.getElementById("wa-order-btn").href = "https://wa.me/919653276353?text=" + encodeURIComponent(waText);
     }
+
+    document.getElementById("place-order-btn").addEventListener("click", async () => {
+      const button = document.getElementById("place-order-btn");
+      const status = document.getElementById("cart-order-status");
+      button.disabled = true;
+      status.classList.add("hidden");
+      status.textContent = "";
+
+      try {
+        const rawCart = localStorage.getItem("aquasoft_cart");
+        if (!rawCart) throw new Error("Your cart is empty. Add a product before placing an order.");
+        const persistedCart = JSON.parse(rawCart);
+        if (!Array.isArray(persistedCart) || persistedCart.length === 0) {
+          throw new Error("Your cart is empty. Add a product before placing an order.");
+        }
+        const validCart = persistedCart.every(item =>
+          item &&
+          typeof item.id === "string" &&
+          /^[a-z0-9][a-z0-9-]{0,99}$/i.test(item.id) &&
+          Number.isSafeInteger(item.qty) &&
+          item.qty > 0
+        );
+        if (!validCart) throw new Error("Your cart contains invalid product information. Please review your cart.");
+
+        const response = await fetch("../api/auth.php", {
+          credentials: "same-origin",
+          cache: "no-store"
+        });
+        if (!response.ok) throw new Error("We couldn't verify your account. Please try again.");
+        const session = await response.json();
+        if (!session || session.success !== true || typeof session.authenticated !== "boolean") {
+          throw new Error("We couldn't verify your account. Please try again.");
+        }
+
+        const destination = session.authenticated
+          ? "../checkout_aquasoft_enterprises/code.html"
+          : "../customer_auth_aquasoft_enterprises/code.html";
+        const target = new URL(destination, window.location.href);
+        target.searchParams.set("source", "cart");
+        if (!session.authenticated) target.searchParams.set("next", "checkout");
+        window.location.assign(target.href);
+      } catch (error) {
+        status.textContent = error instanceof Error
+          ? error.message
+          : "We couldn't continue to checkout. Please try again.";
+        status.classList.remove("hidden");
+        button.disabled = getCart().length === 0;
+      }
+    });
 
     document.getElementById("header-search-form").addEventListener("submit", (e) => {
       e.preventDefault();
